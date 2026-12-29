@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+const themes = [
+  {
+    key: 'editorial',
+    name: 'Editorial',
+    blurb: 'Portfolio, essays, résumé. Oxblood on parchment, Fraunces-led, generous space.',
+    href: '/examples/portfolio',
+  },
+  {
+    key: 'engineering',
+    name: 'Engineering',
+    blurb: 'Dashboards and developer tools. Midnight petrol, brass accents, dense and exact.',
+    href: '/examples/infrastructure',
+  },
+  {
+    key: 'institutional',
+    name: 'Institutional',
+    blurb: 'Civic tools and research. Heritage olive, authoritative type, accessible charts.',
+    href: '/examples/affordability',
+  },
+];
+---
+
+<Base title="Orchestral Modernism">
+  <div class="om-container om-container--wide om-stack om-stack--section">
+    <section class="docs-hero om-stack" aria-labelledby="hero">
+      <p class="om-overline">Design system · @lafronzt · v0.1</p>
+      <h1 id="hero" class="om-display docs-hero__title">
+        Expressive by nature. Engineered by design.
+      </h1>
+      <p class="om-body-lg om-container--prose" style="padding:0">
+        Orchestral Modernism is a shared visual and engineering foundation: mid-century structure,
+        Swiss typography, a railway timetable's clarity, and a warm, metropolitan palette —
+        delivered as tokens, plain CSS, React components, and an agent skill.
+      </p>
+      <div class="om-cluster">
+        <a class="om-button om-button--lg" href="/install">Get started</a>
+        <a class="om-button om-button--secondary om-button--lg" href="/components"
+          >Browse components</a
+        >
+      </div>
+    </section>
+
+    <hr class="om-divider om-divider--double" />
+
+    <section class="om-stack" aria-labelledby="themes-h">
+      <div class="om-grid">
+        <h2 id="themes-h" style="--om-span-md: 4">One foundation, three voices</h2>
+        <p class="om-body-lg" style="--om-span-md: 7">
+          Themes override semantic tokens — never component code. Each works in light and dark,
+          independently.
+        </p>
+      </div>
+      <div class="om-grid om-grid--auto">
+        {
+          themes.map((t) => (
+            <article class="theme-panel om-stack" data-theme={t.key} data-sync-mode>
+              <p class="om-overline">{t.name}</p>
+              <h3 class="om-h2">The quick brown fox</h3>
+              <p>{t.blurb}</p>
+              <div class="om-cluster">
+                <span class="om-button">Primary</span>
+                <span class="om-badge om-badge--success">Healthy</span>
+                <span class="om-badge om-badge--accent">Accent</span>
+              </div>
+              <a class="om-link" href={t.href}>
+                See the {t.name.toLowerCase()} example
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="om-stack" aria-labelledby="pillars">
+      <h2 id="pillars">Built to be consumed</h2>
+      <div class="om-grid om-grid--auto">
+        <div class="om-card om-card--accent">
+          <h3 class="om-card__title">Tokens first</h3><p>
+            DTCG source of truth. CSS variables, JS, TypeScript and JSON generated — never
+            hand-edited.
+          </p>
+        </div>
+        <div class="om-card om-card--accent">
+          <h3 class="om-card__title">CSS without React</h3><p>
+            Layered, framework-free CSS for Astro, Hugo, static HTML and Workers. React and Tailwind
+            are optional adapters.
+          </p>
+        </div>
+        <div class="om-card om-card--accent">
+          <h3 class="om-card__title">Verified contrast</h3><p>
+            Hundreds of foreground/background pairs checked across every theme and mode on every
+            build.
+          </p>
+        </div>
+        <div class="om-card om-card--accent">
+          <h3 class="om-card__title">Agent-native</h3><p>
+            A portable skill for Codex and Claude Code teaches theme choice, tokens, reuse and
+            validation.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

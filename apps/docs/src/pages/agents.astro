@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="AI agent integration"
+  description="A portable Agent Skill for Codex and Claude Code, with a safe installer."
+>
+  <div class="om-container om-container--wide om-stack om-stack--loose">
+    <header class="om-stack">
+      <p class="om-overline">Build</p><h1>AI agent integration</h1>
+      <p class="om-body-lg prose">
+        The system ships an <strong>Agent Skill</strong> (<code>skills/orchestral-modernism</code>)
+        using the open Agent Skills format, so Codex and Claude Code follow the same rules you do:
+        choose the right theme, use tokens, reuse components, validate, and contribute back. It
+        works offline — nothing is fetched at invocation time.
+      </p>
+    </header>
+
+    <section class="om-stack" aria-labelledby="what">
+      <h2 id="what" class="om-h3">What the skill teaches</h2>
+      <ol class="prose">
+        <li>Identify purpose and audience</li><li>Select a theme and expression level</li><li>
+          Locate and consume tokens (offline <code>token-reference.md</code>)
+        </li><li>Reuse components; design new ones consistently</li><li>
+          Build accessible, responsive interfaces
+        </li><li>Validate with the bundled <code>audit.mjs</code> and tests</li><li>
+          Document deviations (<code>om-deviation:</code>)
+        </li><li>Contribute improvements upstream</li>
+      </ol>
+      <p class="prose">
+        Progressive disclosure: <code>SKILL.md</code> stays under 150 lines and links to references for
+        visual identity, typography, colour, layout, motion, accessibility, content design, data visualisation
+        and components.
+      </p>
+    </section>
+
+    <section class="om-stack" aria-labelledby="inst">
+      <h2 id="inst" class="om-h3">Install</h2>
+      <pre
+        tabindex="0"><code>{`# from this repository
+node scripts/install-skill.mjs install --scope user            # ~/.agents/skills + ~/.claude/skills
+node scripts/install-skill.mjs install --scope project --agent claude --project-dir ../my-app
+node scripts/install-skill.mjs status          # versions + local drift
+node scripts/install-skill.mjs update          # upgrade managed copies
+node scripts/install-skill.mjs verify          # non-zero if outdated or modified
+node scripts/install-skill.mjs uninstall       # removes only files it installed
+node scripts/install-skill.mjs agents-md --scope project --theme engineering   # create/append AGENTS.md block`}</code></pre>
+      <div class="om-table-wrap" tabindex="0" role="region" aria-label="Install locations">
+        <table class="om-table">
+          <caption class="om-visually-hidden">Install locations</caption><thead
+            ><tr
+              ><th scope="col">Agent</th><th scope="col">User scope</th><th scope="col"
+                >Project scope</th
+              ></tr
+            ></thead
+          ><tbody>
+            <tr
+              ><th scope="row">Codex</th><td><code>~/.agents/skills/orchestral-modernism</code></td
+              ><td><code>.agents/skills/orchestral-modernism</code></td></tr
+            >
+            <tr
+              ><th scope="row">Claude Code</th><td
+                ><code>~/.claude/skills/orchestral-modernism</code></td
+              ><td><code>.claude/skills/orchestral-modernism</code></td></tr
+            ></tbody
+          >
+        </table>
+      </div>
+      <div class="om-alert om-alert--info" role="note">
+        <span class="om-alert__icon" aria-hidden="true">i</span><div class="om-alert__body">
+          <p class="om-alert__title">Safety</p><p>
+            The installer never overwrites a directory it did not create, never edits <code
+              >AGENTS.md</code
+            > without confirmation, records a manifest with file hashes, detects local edits, and refuses
+            to uninstall unmanaged directories. Use <code>--dry-run</code> to preview and <code
+              >--yes</code
+            > to confirm non-interactively.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="om-stack" aria-labelledby="agentsmd">
+      <h2 id="agentsmd" class="om-h3">AGENTS.md for your projects</h2>
+      <p class="prose">
+        This repository keeps one canonical <code>AGENTS.md</code>; <code>CLAUDE.md</code> simply imports
+        it (<code>@AGENTS.md</code>). For consuming projects, copy a template from <code
+          >skills/orchestral-modernism/assets/agents-templates/</code
+        > (<code>editorial.md</code>, <code>engineering.md</code>, <code>institutional.md</code>) or
+        let the installer append it as a delimited block.
+      </p>
+      <pre
+        tabindex="0"><code>{`## Design system: Orchestral Modernism (Engineering theme)
+- Set <html data-theme="engineering">; import @lafronzt/core CSS.
+- Never hard-code colours, spacing, radii, shadows or font sizes — use --om-* tokens.
+- Run the skill's audit script before finishing; accessibility is required.`}</code></pre>
+    </section>
+
+    <section class="om-stack" aria-labelledby="audit">
+      <h2 id="audit" class="om-h3">Audit script</h2>
+      <pre
+        tabindex="0"><code>{`node .claude/skills/orchestral-modernism/scripts/audit.mjs src          # fail on findings
+node .claude/skills/orchestral-modernism/scripts/audit.mjs src --warn   # report only`}</code></pre>
+      <p class="prose">
+        Flags hard-coded hex/RGB colours, raw px/rem spacing, radii, shadows, z-index, pill radii,
+        removed focus outlines, literal font stacks, images without <code>alt</code>, click handlers
+        on non-interactive elements, and <code>!important</code>. Annotate a justified exception
+        with <code>om-deviation: reason</code>.
+      </p>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers static assets. NOT deployed automatically — see docs/DEPLOYMENT.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "orchestral-modernism-docs",
+  "compatibility_date": "2026-12-01",
+  // Serve on the custom domain. Requires the lafronz.com zone in the same Cloudflare account.
+  // Deploying (`wrangler deploy`) creates the DNS record and certificate automatically.
+  "routes": [{ "pattern": "brand.lafronz.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+}

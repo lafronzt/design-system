@@ -1,0 +1,168 @@
+---
+const snippetTitles: Record<string, string> = {
+  html: 'Static HTML',
+  react: 'React / Next.js',
+  astro: 'Astro',
+  hugo: 'Hugo',
+  tailwind: 'Tailwind CSS v4 (optional)',
+  worker: 'Cloudflare Workers / Pages',
+};
+import Base from '../layouts/Base.astro';
+const snippets = {
+  html: `<!doctype html>
+<html lang="en" data-theme="editorial">
+<head>
+  <link rel="stylesheet" href="/vendor/om/fonts.css">
+  <link rel="stylesheet" href="/vendor/om/orchestral.css">
+</head>
+<body>
+  <button class="om-button">Hello</button>
+</body>
+</html>`,
+  react: `// main.tsx
+import '@lafronzt/core/fonts.css';
+import '@lafronzt/core/orchestral.css';
+import { Button, Stack } from '@lafronzt/react';
+
+export const App = () => <Stack><Button>Hello</Button></Stack>;`,
+  astro: `---
+// Layout.astro
+import '@lafronzt/core/fonts.css';
+import '@lafronzt/core/orchestral.css';
+import { themeInitScript } from '@lafronzt/themes';
+---
+<html lang="en" data-theme="institutional">
+  <head><script is:inline set:html={themeInitScript('institutional')} /></head>
+  <body><slot /></body>
+</html>`,
+  hugo: `{{/* layouts/_default/baseof.html */}}
+<html lang="{{ site.Language.Lang }}" data-theme="editorial">
+<head>
+  <link rel="stylesheet" href="{{ "om/fonts.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "om/orchestral.css" | relURL }}">
+</head>
+{{/* copy node_modules/@lafronzt/core/dist/* to static/om/ during your build */}}`,
+  tailwind: `/* app.css (Tailwind v4) */
+@import "tailwindcss";
+@import "@lafronzt/core/orchestral.css";
+@import "@lafronzt/tailwind/theme.css";
+
+/* <div class="bg-surface-raised text-ink-primary border border-rule-default rounded-container p-6"> */`,
+  worker: `# Cloudflare Workers static assets: wrangler.jsonc
+{ "name": "my-site", "compatibility_date": "2026-12-01", "assets": { "directory": "./dist" } }`,
+};
+---
+
+<Base
+  title="Installation"
+  description="Install the packages and consume them from HTML, React, Astro, Hugo, Tailwind or Cloudflare."
+>
+  <div class="om-container om-container--wide om-stack om-stack--loose">
+    <header class="om-stack">
+      <p class="om-overline">Build</p><h1>Installation</h1>
+      <p class="om-body-lg prose">
+        Packages are prepared for the <code>@lafronzt</code> namespace but <strong
+          >not yet published</strong
+        >. Until Tyler approves a release, consume them from a checkout of the repository (workspace
+        or <code>pnpm pack</code> tarballs). See <a href="/contributing">Contributing</a> and <code
+          >docs/RELEASING.md</code
+        >.
+      </p>
+    </header>
+
+    <section class="om-stack" aria-labelledby="pk">
+      <h2 id="pk" class="om-h3">Packages</h2>
+      <div class="om-table-wrap" tabindex="0" role="region" aria-label="Package list">
+        <table class="om-table">
+          <caption class="om-visually-hidden">Packages</caption><thead
+            ><tr
+              ><th scope="col">Package</th><th scope="col">Purpose</th><th scope="col"
+                >Needs React</th
+              ></tr
+            ></thead
+          ><tbody>
+            <tr
+              ><th scope="row"><code>@lafronzt/tokens</code></th><td
+                >DTCG source → CSS variables, JS, TS, JSON</td
+              ><td>No</td></tr
+            >
+            <tr
+              ><th scope="row"><code>@lafronzt/themes</code></th><td
+                >Per-theme CSS and runtime (<code>applyPreference</code>, <code
+                  >themeInitScript</code
+                >)</td
+              ><td>No</td></tr
+            >
+            <tr
+              ><th scope="row"><code>@lafronzt/core</code></th><td
+                >Layered CSS, components, layout, self-hosted fonts</td
+              ><td>No</td></tr
+            >
+            <tr
+              ><th scope="row"><code>@lafronzt/icons</code></th><td
+                >Curated Lucide icons as SVG strings and a sprite</td
+              ><td>No</td></tr
+            >
+            <tr
+              ><th scope="row"><code>@lafronzt/react</code></th><td
+                >Accessible components (Radix + core CSS)</td
+              ><td>Yes (≥18)</td></tr
+            >
+            <tr
+              ><th scope="row"><code>@lafronzt/tailwind</code></th><td
+                >Optional Tailwind v4 <code>@theme</code> bridge</td
+              ><td>No</td></tr
+            >
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="om-stack" aria-labelledby="dev">
+      <h2 id="dev" class="om-h3">From a checkout</h2>
+      <pre
+        tabindex="0"><code>{`git clone <repo> design-system && cd design-system
+corepack enable && pnpm install
+pnpm build:packages          # tokens → core CSS → icons → tailwind → package builds
+pnpm dev                     # docs at http://localhost:4321`}</code></pre>
+    </section>
+
+    <section class="om-stack" aria-labelledby="use">
+      <h2 id="use" class="om-h3">Using it</h2>
+      <p class="prose">
+        Set <code>data-theme</code> (<code>editorial</code>, <code>engineering</code>, <code
+          >institutional</code
+        >) and optionally <code>data-mode</code> (<code>light</code>, <code>dark</code>; omit to
+        follow the OS) on <code>&lt;html&gt;</code>.
+      </p>
+      {
+        Object.entries(snippets).map(([k, v]) => (
+          <div class="om-stack om-stack--tight">
+            <>
+              <h3 class="om-h6">{snippetTitles[k] ?? k}</h3>
+              <pre tabindex="0">
+                <code>{v}</code>
+              </pre>
+            </>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="om-stack" aria-labelledby="layers">
+      <h2 id="layers" class="om-h3">Cascade layers</h2>
+      <p class="prose">
+        All system CSS lives in <code
+          >@layer om.reset, om.tokens, om.base, om.layout, om.components, om.utilities</code
+        >. Your own unlayered CSS always wins, so overriding never needs <code>!important</code>;
+        prefer overriding tokens (<code>--om-color-…</code>) in your own rules.
+      </p>
+      <p class="prose">
+        <strong>Next.js:</strong> import the CSS in the root layout and render <code
+          >themeInitScript()</code
+        > in a <code>&lt;script dangerouslySetInnerHTML&gt;</code> inside <code>&lt;head&gt;</code>;
+        mark the theme switcher as a client component.
+      </p>
+    </section>
+  </div>
+</Base>

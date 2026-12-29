@@ -1,0 +1,206 @@
+---
+import Base from '../layouts/Base.astro';
+const roles = [
+  ['display', 'Display', 'Orchestral maximalism'],
+  ['h1', 'Heading 1', 'The score and the schedule'],
+  ['h2', 'Heading 2', 'Structure you can read at a glance'],
+  ['h3', 'Heading 3', 'Precision without sterility'],
+  ['h4', 'Heading 4', 'Confident, never loud'],
+  ['h5', 'Heading 5', 'Small headings keep their weight'],
+  ['h6', 'Heading 6', 'The finest heading level'],
+] as const;
+const sizes = ['2xs', 'xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', '6xl', '7xl'];
+---
+
+<Base
+  title="Typography"
+  description="Fraunces, IBM Plex Sans and IBM Plex Mono: scale, roles, numerals and reading."
+>
+  <div class="om-container om-container--wide om-stack om-stack--loose">
+    <header class="om-stack">
+      <p class="om-overline">Foundations</p><h1>Typography</h1>
+      <p class="om-body-lg prose">
+        Three families, each with one job. All are self-hosted under the SIL Open Font License 1.1
+        and shipped in <code>@lafronzt/core/fonts.css</code>.
+      </p>
+    </header>
+
+    <section class="om-stack" aria-labelledby="fam">
+      <h2 id="fam" class="om-h3">Families</h2>
+      <div class="om-grid om-grid--auto">
+        <div class="om-card om-card--accent">
+          <p class="om-overline">Fraunces · editorial and display</p><p
+            style="font-family: var(--om-font-family-serif); font-size: var(--om-font-size-5xl); line-height: 1; font-weight: var(--om-font-weight-medium)"
+          >
+            Aa Gg
+          </p><p
+            style="font-family: var(--om-font-family-serif); font-size: var(--om-font-size-xl)"
+          >
+            Expressive by nature. Engineered by design.
+          </p>
+        </div>
+        <div class="om-card om-card--accent">
+          <p class="om-overline">IBM Plex Sans · interface and body</p><p
+            style="font-family: var(--om-font-family-sans); font-size: var(--om-font-size-5xl); line-height: 1"
+          >
+            Aa Gg
+          </p><p style="font-family: var(--om-font-family-sans); font-size: var(--om-font-size-xl)">
+            Navigation, forms, documentation and body copy.
+          </p>
+        </div>
+        <div class="om-card om-card--accent">
+          <p class="om-overline">IBM Plex Mono · code and metrics</p><p
+            style="font-family: var(--om-font-family-mono); font-size: var(--om-font-size-5xl); line-height: 1"
+          >
+            Aa 09
+          </p><p style="font-family: var(--om-font-family-mono); font-size: var(--om-font-size-lg)">
+            p95 182ms · acct_0001 · 12,480
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="roles">
+      <h2 id="roles" class="om-h3">Roles</h2>
+      <p class="prose">
+        Roles are tokens (<code>--om-type-h1-size</code>…) so themes can retune them. Engineering
+        swaps headings to Plex Sans 600; Institutional raises body text to 19px.
+      </p>
+      {
+        roles.map(([k, name, sample]) => (
+          <div class="specimen-row">
+            <>
+              <p class="om-caption">
+                <code>.om-{k === 'display' ? 'display' : k}</code> · {name}
+              </p>
+              <p class={`om-${k}`}>{sample}</p>
+            </>
+          </div>
+        ))
+      }
+      <div class="specimen-row">
+        <p class="om-caption"><code>.om-body-lg</code></p><p class="om-body-lg">
+          Body large for introductions: sophisticated without being pretentious.
+        </p>
+      </div>
+      <div class="specimen-row">
+        <p class="om-caption">Body (default)</p><p>
+          Body copy is IBM Plex Sans at 16px with a 1.65 line height, set ragged-right with a
+          measure of roughly 66 characters.
+        </p>
+      </div>
+      <div class="specimen-row">
+        <p class="om-caption"><code>.om-label</code></p><p class="om-label">
+          Label — 14px, medium, +2% tracking
+        </p>
+      </div>
+      <div class="specimen-row">
+        <p class="om-caption"><code>.om-overline</code></p><p class="om-overline">
+          Overline — timetable-style section label
+        </p>
+      </div>
+      <div class="specimen-row">
+        <p class="om-caption"><code>.om-metric</code></p><p class="om-metric">
+          182.4<span class="om-stat__unit">ms</span>
+        </p>
+      </div>
+      <div class="specimen-row">
+        <p class="om-caption"><code>code</code></p><p>
+          Run <code>pnpm tokens:build</code> then inspect <code>--om-color-surface-page</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="om-stack" aria-labelledby="scale">
+      <h2 id="scale" class="om-h3">Fluid scale</h2>
+      <p class="prose">
+        Sizes interpolate between a 360px and a 1280px viewport with <code>clamp()</code>, using rem
+        so user font settings and zoom always work.
+      </p>
+      <div class="om-table-wrap" tabindex="0" role="region" aria-label="Type scale">
+        <table class="om-table">
+          <caption class="om-visually-hidden">Font size tokens</caption><thead
+            ><tr><th scope="col">Token</th><th scope="col">Sample</th></tr></thead
+          >
+          <tbody
+            >{
+              sizes.map((s) => (
+                <tr>
+                  <>
+                    <th scope="row">
+                      <code>--om-font-size-{s}</code>
+                    </th>
+                    <td>
+                      <span
+                        style={`font-size: var(--om-font-size-${s}); line-height: 1.1; font-family: var(--om-type-family-display)`}
+                      >
+                        Hamburgefonstiv
+                      </span>
+                    </td>
+                  </>
+                </tr>
+              ))
+            }</tbody
+          >
+        </table>
+      </div>
+    </section>
+
+    <section class="om-stack" aria-labelledby="num">
+      <h2 id="num" class="om-h3">Numerals</h2>
+      <p class="prose">
+        Compare numbers in columns with tabular, lining figures (<code>.om-tabular</code>).
+        Proportional figures drift.
+      </p>
+      <div class="om-grid">
+        <div class="om-card om-card--flat" style="--om-span-md: 6">
+          <p class="om-overline">Proportional</p><p style="font-variant-numeric: proportional-nums">
+            1,111.11<br />8,888.88<br />1,111.11
+          </p>
+        </div>
+        <div class="om-card om-card--flat" style="--om-span-md: 6">
+          <p class="om-overline">Tabular, lining</p><p class="om-tabular">
+            1,111.11<br />8,888.88<br />1,111.11
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="om-stack" aria-labelledby="read">
+      <h2 id="read" class="om-h3">Readability</h2>
+      <p class="prose">
+        Comfortable reading mode raises line height and letter and word spacing. Set <code
+          >data-reading="comfortable"</code
+        > on any container — expose it to users as a setting.
+      </p>
+      <div class="om-cluster">
+        <button
+          type="button"
+          class="om-button om-button--secondary"
+          id="reading-toggle"
+          aria-pressed="false">Comfortable reading: off</button
+        >
+      </div>
+      <div class="preview prose" id="reading-sample">
+        <p>
+          Dyslexia and low vision are well served by generous spacing, left alignment, short lines,
+          and distinct letterforms. Plex Sans separates capital I, lowercase l and numeral 1. Avoid
+          justified text, long italic runs and paragraphs in capitals.
+        </p>
+      </div>
+    </section>
+  </div>
+  <script is:inline>
+    (function () {
+      var b = document.getElementById('reading-toggle'),
+        s = document.getElementById('reading-sample');
+      b.addEventListener('click', function () {
+        var on = s.getAttribute('data-reading') === 'comfortable';
+        if (on) s.removeAttribute('data-reading');
+        else s.setAttribute('data-reading', 'comfortable');
+        b.setAttribute('aria-pressed', String(!on));
+        b.textContent = 'Comfortable reading: ' + (on ? 'off' : 'on');
+      });
+    })();
+  </script>
+</Base>

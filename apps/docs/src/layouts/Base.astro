@@ -1,0 +1,146 @@
+---
+import '@lafronzt/core/fonts.css';
+import '@lafronzt/core/orchestral.css';
+import '../styles/docs.css';
+import { themeInitScript, type ThemeName } from '@lafronzt/themes';
+import ThemeSwitcher from '../components/ThemeSwitcher';
+import { nav } from '../data/nav';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Pin a theme (examples). Omit to let the visitor choose. */
+  theme?: ThemeName;
+  /** Render without the docs sidebar (full-bleed examples keep header only). */
+  bare?: boolean;
+}
+const {
+  title,
+  description = 'Orchestral Modernism: expressive by nature, engineered by design.',
+  theme,
+  bare = false,
+} = Astro.props;
+// build.format is 'file', so built pathnames end in .html (and /index.html); normalise to the public URL.
+const path =
+  Astro.url.pathname
+    .replace(/\.html$/, '')
+    .replace(/\/index$/, '')
+    .replace(/\/$/, '') || '/';
+const isCurrent = (href: string) =>
+  href === '/'
+    ? path === '/'
+    : path === href || (href !== '/examples' && path.startsWith(`${href}/`));
+// Canonical origin (astro.config `site`), so the *.workers.dev address is not treated as a duplicate.
+const canonical = new URL(path, Astro.site).href;
+const init = theme
+  ? `(function(){var d=document.documentElement;d.setAttribute('data-theme','${theme}');try{var p=JSON.parse(localStorage.getItem('om-preference')||'null');if(p&&(p.mode==='light'||p.mode==='dark'))d.setAttribute('data-mode',p.mode)}catch(e){}})();`
+  : themeInitScript('editorial');
+---
+
+<!doctype html>
+<html lang="en" data-theme={theme ?? 'editorial'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === 'Orchestral Modernism' ? title : `${title} · Orchestral Modernism`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline set:html={init} />
+  </head>
+  <body>
+    <div class={bare ? 'om-shell' : 'om-shell om-shell--sidebar'}>
+      <a class="om-skip-link" href="#main">Skip to content</a>
+      <header class="om-shell__header">
+        <div class="om-container om-container--wide docs-header">
+          <a class="docs-wordmark" href="/" aria-label="Orchestral Modernism, home">
+            <span class="docs-wordmark__name">Orchestral Modernism</span>
+            <span class="docs-wordmark__rule" aria-hidden="true"></span>
+          </a>
+          <ThemeSwitcher client:load lockedTheme={theme} />
+        </div>
+      </header>
+      {
+        !bare && (
+          <div class="om-shell__nav">
+            <nav aria-label="Documentation">
+              {nav.map((g) => (
+                <>
+                  <h2 class="om-nav__heading om-overline">{g.heading}</h2>
+                  <ul class="om-nav" role="list">
+                    {g.items.map((i) => (
+                      <li>
+                        <a
+                          class="om-nav__link"
+                          href={i.href}
+                          aria-current={isCurrent(i.href) ? 'page' : undefined}
+                        >
+                          {i.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ))}
+            </nav>
+          </div>
+        )
+      }
+      <main id="main" class="om-shell__main" tabindex="-1">
+        {
+          !bare && (
+            <details class="docs-mobile-nav om-container om-container--wide">
+              <summary class="om-accordion__trigger">Menu</summary>
+              <nav aria-label="Documentation (mobile)">
+                <ul class="om-nav" role="list">
+                  {nav
+                    .flatMap((g) => g.items)
+                    .map((i) => (
+                      <li>
+                        <a
+                          class="om-nav__link"
+                          href={i.href}
+                          aria-current={isCurrent(i.href) ? 'page' : undefined}
+                        >
+                          {i.label}
+                        </a>
+                      </li>
+                    ))}
+                </ul>
+              </nav>
+            </details>
+          )
+        }
+        <slot />
+      </main>
+      <footer class="om-shell__footer">
+        <div class="om-container om-container--wide om-cluster om-cluster--between">
+          <p class="om-caption">
+            Orchestral Modernism v0.1 · Tyler La Fronz · Expressive by nature. Engineered by design.
+          </p>
+          <p class="om-caption">Fonts: Fraunces and IBM Plex (SIL OFL 1.1) · Icons: Lucide (ISC)</p>
+        </div>
+      </footer>
+    </div>
+    <script is:inline>
+      // Keep [data-sync-mode] panels (e.g. side-by-side theme previews) in step with the page's mode.
+      (function () {
+        var root = document.documentElement;
+        function sync() {
+          var m = root.getAttribute('data-mode');
+          document.querySelectorAll('[data-sync-mode]').forEach(function (el) {
+            if (m) el.setAttribute('data-mode', m);
+            else el.removeAttribute('data-mode');
+          });
+        }
+        new MutationObserver(sync).observe(root, {
+          attributes: true,
+          attributeFilter: ['data-mode'],
+        });
+        document.addEventListener('DOMContentLoaded', sync);
+        sync();
+      })();
+    </script>
+  </body>
+</html>

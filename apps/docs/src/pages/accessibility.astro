@@ -1,0 +1,41 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const entry = (await getEntry('brand', '10-accessibility'))!;
+const { Content } = await render(entry);
+---
+
+<Base
+  title="Accessibility"
+  description="Accessibility guidelines and the manual checks that tools cannot replace."
+>
+  <div class="om-container om-container--wide om-stack om-stack--loose">
+    <article class="prose prose--wide"><Content /></article>
+    <section class="om-stack" aria-labelledby="tested">
+      <h2 id="tested" class="om-h3">What is tested automatically</h2>
+      <ul class="prose">
+        <li>
+          WCAG contrast for hundreds of declared pairs across 3 themes × 2 modes (<a href="/color"
+            >details</a
+          >).
+        </li><li>
+          axe-core on every docs and example page, in every theme and mode, at mobile, tablet and
+          desktop widths.
+        </li><li>
+          Keyboard operation of dialogs, tabs, menus, accordions and forms; focus visibility;
+          interactive target size; reduced-motion handling.
+        </li><li>Component semantics via Testing Library (roles, names, states).</li>
+      </ul>
+      <div class="om-alert om-alert--warning" role="note">
+        <span class="om-alert__icon" aria-hidden="true">!</span><div class="om-alert__body">
+          <p class="om-alert__title">Not a conformance claim</p><p>
+            Automated checks cover a portion of WCAG. Screen-reader behaviour, cognitive load,
+            content quality and many interaction criteria require people. Follow the <a
+              href="/accessibility-checks">manual checks</a
+            > before each release.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

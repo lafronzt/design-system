@@ -1,0 +1,190 @@
+---
+import Base from '../../layouts/Base.astro';
+import ComponentDemo from '../../components/ComponentDemo';
+import { components } from '../../data/components';
+
+export function getStaticPaths() {
+  return components.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const idx = components.findIndex((x) => x.slug === c.slug);
+const prev = components[idx - 1];
+const next = components[idx + 1];
+const reactImport = `import { ${c.name.replace(/[^A-Za-z]/g, '')} } from '@lafronzt/react';`;
+---
+
+<Base title={c.name} description={c.summary}>
+  <div class="om-container om-container--wide om-stack om-stack--loose">
+    <nav class="om-breadcrumbs" aria-label="Page location">
+      <ol>
+        <li><a href="/components">Components</a></li><li>
+          <span aria-current="page">{c.name}</span>
+        </li>
+      </ol>
+    </nav>
+    <header class="om-stack">
+      <p class="om-overline">{c.group}</p>
+      <h1>{c.name}</h1>
+      <p class="om-body-lg prose">{c.summary}</p>
+      <div class="om-cluster">
+        <span class="om-badge"
+          >{
+            c.role === 'interactive'
+              ? 'Interactive'
+              : c.role === 'structural'
+                ? 'Structural'
+                : 'Informational'
+          }</span
+        >
+        <span
+          class={c.support === 'css-only'
+            ? 'om-badge om-badge--success'
+            : 'om-badge om-badge--info'}
+          >{
+            c.support === 'css-only'
+              ? 'Works with CSS only'
+              : 'Needs React/Radix or a headless library'
+          }</span
+        >
+      </div>
+    </header>
+
+    <section class="om-stack" aria-labelledby="demo-h">
+      <h2 id="demo-h" class="om-h3">Example</h2>
+      <div class="preview"><ComponentDemo client:load slug={c.slug} /></div>
+      <div class="codeblock"><pre tabindex="0"><code>{c.code}</code></pre></div>
+    </section>
+
+    {
+      c.html && (
+        <section class="om-stack" aria-labelledby="html-h">
+          <h2 id="html-h" class="om-h3">
+            Plain HTML
+          </h2>
+          <div class="codeblock">
+            <pre tabindex="0">
+              <code>{c.html}</code>
+            </pre>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="om-stack" aria-labelledby="api-h">
+      <h2 id="api-h" class="om-h3">API</h2>
+      <p class="om-caption">
+        <code>{reactImport}</code> — all components also accept the underlying element's native props.
+      </p>
+      <div class="om-table-wrap" tabindex="0" role="region" aria-label={`${c.name} props`}>
+        <table class="om-table">
+          <caption class="om-visually-hidden">{c.name} props</caption>
+          <thead
+            ><tr
+              ><th scope="col">Prop</th><th scope="col">Type</th><th scope="col">Default</th><th
+                scope="col">Description</th
+              ></tr
+            ></thead
+          >
+          <tbody>
+            {
+              c.props.map((p) => (
+                <tr>
+                  <>
+                    <th scope="row">
+                      <code>{p.name}</code>
+                    </th>
+                    <td>
+                      <code>{p.type}</code>
+                    </td>
+                    <td>{p.default ? <code>{p.default}</code> : '—'}</td>
+                    <td>{p.description}</td>
+                  </>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="om-grid">
+      {
+        c.keyboard && (
+          <section class="om-stack" style="--om-span-md: 5" aria-labelledby="kb-h">
+            <h2 id="kb-h" class="om-h3">
+              Keyboard
+            </h2>
+            <div
+              class="om-table-wrap"
+              tabindex="0"
+              role="region"
+              aria-label={`${c.name} keyboard interactions`}
+            >
+              <div
+                class="om-table-wrap"
+                tabindex="0"
+                role="region"
+                aria-label="Keyboard interactions (scrollable)"
+              >
+                <table class="om-table">
+                  <>
+                    <caption class="om-visually-hidden">Keyboard interactions</caption>
+                    <thead>
+                      <tr>
+                        <>
+                          <th scope="col">Key</th>
+                          <th scope="col">Action</th>
+                        </>
+                      </tr>
+                    </thead>
+                  </>
+                  <tbody>
+                    {c.keyboard.map(([k, a]) => (
+                      <tr>
+                        <th scope="row">
+                          <kbd>{k}</kbd>
+                        </th>
+                        <td>{a}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        )
+      }
+      <section
+        class="om-stack"
+        style={`--om-span-md: ${c.keyboard ? 7 : 12}`}
+        aria-labelledby="a11y-h"
+      >
+        <h2 id="a11y-h" class="om-h3">Accessibility</h2>
+        <ul class="prose">{c.a11y.map((t) => <li>{t}</li>)}</ul>
+        <h2 class="om-h3">Guidance</h2>
+        <ul class="prose">{c.guidance.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    </div>
+
+    <nav class="om-cluster om-cluster--between" aria-label="Component pagination">
+      {
+        prev ? (
+          <a class="om-link" href={`/components/${prev.slug}`}>
+            ← {prev.name}
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next ? (
+          <a class="om-link" href={`/components/${next.slug}`}>
+            {next.name} →
+          </a>
+        ) : (
+          <span />
+        )
+      }
+    </nav>
+  </div>
+</Base>

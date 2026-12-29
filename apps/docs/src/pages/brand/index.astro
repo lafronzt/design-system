@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const entries = (await getCollection('brand')).sort((a, b) => a.data.order - b.data.order);
+const overview = entries.find((e) => e.data.order === 0)!;
+const { Content } = await render(overview);
+const rest = entries.filter((e) => e.data.order > 0);
+---
+
+<Base
+  title="Brand guidelines"
+  description="Philosophy, architecture, logo, typography, color, voice and more. Provisional until approved."
+>
+  <div class="om-container om-container--wide om-stack om-stack--loose">
+    <article class="prose prose--wide"><Content /></article>
+    <section class="om-stack" aria-labelledby="chapters">
+      <h2 id="chapters" class="om-h3">Chapters</h2>
+      <ol class="prose">
+        {
+          rest.map((e) => (
+            <li>
+              <a href={`/brand/${e.id}`}>{e.data.title}</a>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </div>
+</Base>

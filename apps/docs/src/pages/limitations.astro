@@ -1,0 +1,13 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const entry = (await getEntry('repo', 'docs/limitations'))!;
+const { Content } = await render(entry);
+---
+
+<Base title="Limitations" description="Known limits and open questions.">
+  <div class="om-container om-container--wide om-stack om-stack--loose">
+    <header class="om-stack"><p class="om-overline">Project</p></header>
+    <article class="prose prose--wide"><Content /></article>
+  </div>
+</Base>

@@ -1,0 +1,1189 @@
+import { useState, type ReactNode } from 'react';
+import { Inbox, Plus, Settings, Trash2 } from 'lucide-react';
+import {
+  Accordion,
+  Alert,
+  Badge,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardFooter,
+  CardTitle,
+  Checkbox,
+  Cluster,
+  Container,
+  Dialog,
+  DialogClose,
+  Divider,
+  DropdownMenu,
+  EmptyState,
+  FormField,
+  Grid,
+  GridItem,
+  IconButton,
+  Input,
+  Link,
+  LoadingState,
+  Metric,
+  Navigation,
+  Pagination,
+  Progress,
+  RadioGroup,
+  RadioItem,
+  Select,
+  Skeleton,
+  Stack,
+  Switch,
+  Table,
+  Tabs,
+  Textarea,
+  Tooltip,
+} from '@lafronzt/react';
+
+export type Group =
+  'Actions' | 'Forms' | 'Feedback' | 'Overlays' | 'Navigation' | 'Data display' | 'Layout';
+export interface PropDoc {
+  name: string;
+  type: string;
+  default?: string;
+  description: string;
+}
+export interface ComponentDoc {
+  slug: string;
+  name: string;
+  group: Group;
+  summary: string;
+  /** interactive = receives focus/input; decorative = structural/visual only */
+  role: 'interactive' | 'structural' | 'informational';
+  /** css-only: works with core CSS alone (plain HTML). needs-js: requires React/Radix or a headless lib. */
+  support: 'css-only' | 'needs-js';
+  html?: string;
+  props: PropDoc[];
+  keyboard?: [string, string][];
+  a11y: string[];
+  guidance: string[];
+  code: string;
+  Demo: () => ReactNode;
+}
+
+const Pager = () => {
+  const [p, setP] = useState(4);
+  return <Pagination page={p} pageCount={12} hrefFor={(n) => `#page-${n}`} onPageChange={setP} />;
+};
+const ControlledSwitch = () => {
+  const [on, setOn] = useState(true);
+  return <Switch label={on ? 'Alerts on' : 'Alerts off'} checked={on} onCheckedChange={setOn} />;
+};
+
+export const components: ComponentDoc[] = [
+  {
+    slug: 'button',
+    name: 'Button',
+    group: 'Actions',
+    role: 'interactive',
+    support: 'css-only',
+    summary: 'Triggers an action. One primary per view; verb + object labels.',
+    html: '<button class="om-button om-button--secondary" type="button">Save changes</button>',
+    props: [
+      {
+        name: 'variant',
+        type: "'primary' | 'secondary' | 'ghost' | 'danger'",
+        default: "'primary'",
+        description: 'Visual emphasis.',
+      },
+      {
+        name: 'size',
+        type: "'sm' | 'md' | 'lg'",
+        default: "'md'",
+        description:
+          'sm = 24px (AA minimum), md = theme control height (44px, 32px in Engineering), lg = 48px.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Shows a spinner, sets aria-busy and swallows clicks.',
+      },
+      {
+        name: 'leadingIcon / trailingIcon',
+        type: 'ReactNode',
+        description: 'Decorative icon beside the label (aria-hidden by Lucide).',
+      },
+    ],
+    keyboard: [['Enter / Space', 'Activate']],
+    a11y: [
+      'Native <button>; type defaults to "button" to avoid accidental submits.',
+      'Disabled uses the native attribute. Prefer explaining why an action is unavailable over disabling.',
+      'Contrast of every variant verified in all themes and modes.',
+    ],
+    guidance: [
+      'One primary action per view.',
+      'Labels: verb + object ("Download report"). Sentence case.',
+      'Use Link for navigation, Button for actions.',
+    ],
+    code: `<Cluster>\n  <Button>Primary</Button>\n  <Button variant="secondary">Secondary</Button>\n  <Button variant="ghost">Ghost</Button>\n  <Button variant="danger" leadingIcon={<Trash2 size={16} />}>Delete</Button>\n  <Button loading>Saving</Button>\n</Cluster>`,
+    Demo: () => (
+      <Cluster>
+        <Button>Primary</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="ghost">Ghost</Button>
+        <Button variant="danger" leadingIcon={<Trash2 size={16} />}>
+          Delete
+        </Button>
+        <Button loading>Saving</Button>
+        <Button disabled>Disabled</Button>
+      </Cluster>
+    ),
+  },
+  {
+    slug: 'icon-button',
+    name: 'Icon button',
+    group: 'Actions',
+    role: 'interactive',
+    support: 'css-only',
+    summary: 'A button with only an icon. The accessible name is mandatory.',
+    html: '<button class="om-button om-button--ghost om-button--icon" aria-label="Settings">…svg…</button>',
+    props: [
+      {
+        name: 'label',
+        type: 'string',
+        description:
+          'Required accessible name (aria-label). Also use a Tooltip when meaning is not obvious.',
+      },
+      { name: 'icon', type: 'ReactNode', description: 'Lucide icon.' },
+      { name: 'variant, size', type: 'as Button', default: "'ghost', 'md'", description: '' },
+    ],
+    keyboard: [['Enter / Space', 'Activate']],
+    a11y: ['TypeScript requires `label`.', 'Target size matches Button (≥24px, default 44px).'],
+    guidance: [
+      'Prefer a text label when space allows.',
+      'Wrap in <Tooltip> for discoverability, never as the only name.',
+    ],
+    code: `<Tooltip content="Settings">\n  <IconButton label="Settings" icon={<Settings size={20} />} />\n</Tooltip>`,
+    Demo: () => (
+      <Cluster>
+        <Tooltip content="Settings">
+          <IconButton label="Settings" icon={<Settings size={20} />} />
+        </Tooltip>
+        <IconButton label="Add item" variant="secondary" icon={<Plus size={20} />} />
+        <IconButton label="Delete" variant="danger" icon={<Trash2 size={20} />} />
+      </Cluster>
+    ),
+  },
+  {
+    slug: 'link',
+    name: 'Link',
+    group: 'Actions',
+    role: 'interactive',
+    support: 'css-only',
+    summary: 'Navigates. Always underlined in running text.',
+    html: '<a class="om-link" href="/docs">Read the docs</a>',
+    props: [
+      {
+        name: 'external',
+        type: 'boolean',
+        description:
+          'Adds rel="noopener noreferrer", target=_blank and a screen-reader "(opens in a new tab)" hint.',
+      },
+    ],
+    keyboard: [['Enter', 'Follow link']],
+    a11y: [
+      'Link text describes the destination; never "click here".',
+      'Underline is the non-colour cue and is not removed.',
+    ],
+    guidance: ['Use sparingly for external links; most links should stay in the same tab.'],
+    code: `<p>Read the <Link href="/install">installation guide</Link> or <Link external href="https://example.com">an external source</Link>.</p>`,
+    Demo: () => (
+      <p>
+        Read the <Link href="#link">installation guide</Link> or{' '}
+        <Link external href="https://example.com">
+          an external source
+        </Link>
+        .
+      </p>
+    ),
+  },
+  {
+    slug: 'form-field',
+    name: 'Form field',
+    group: 'Forms',
+    role: 'structural',
+    support: 'css-only',
+    summary: 'Wires label, hint and error message to any control.',
+    html: '<div class="om-field"><label class="om-field__label" for="e">Email</label><input class="om-input" id="e" aria-describedby="e-h"><span class="om-field__hint" id="e-h">…</span></div>',
+    props: [
+      { name: 'label', type: 'ReactNode', description: 'Visible label (required).' },
+      { name: 'hint', type: 'ReactNode', description: 'Help text, linked by aria-describedby.' },
+      {
+        name: 'error',
+        type: 'ReactNode',
+        description: 'Marks control invalid and renders icon + message.',
+      },
+      {
+        name: 'required',
+        type: 'boolean',
+        description: 'Adds aria-required and a visible asterisk + hidden "(required)".',
+      },
+      {
+        name: 'children',
+        type: '(props) => ReactNode | Element',
+        description: 'Control, or render prop receiving id/aria-*.',
+      },
+    ],
+    a11y: [
+      'Label is programmatically associated (for/id).',
+      'Error text is not colour-only: icon + message, and a thicker start border.',
+      'Never use placeholder as a label.',
+    ],
+    guidance: [
+      'Write errors as help: what happened and how to fix it.',
+      'Validate on blur or submit, not on every keystroke.',
+    ],
+    code: `<FormField label="Email" hint="We reply within two working days." error={error} required>\n  <Input type="email" autoComplete="email" />\n</FormField>`,
+    Demo: () => (
+      <Stack>
+        <FormField label="Email" hint="We reply within two working days." required>
+          <Input type="email" autoComplete="email" />
+        </FormField>
+        <FormField label="Postcode" error="Enter a five-digit ZIP code, like 10001.">
+          <Input mono inputMode="numeric" defaultValue="1000" />
+        </FormField>
+      </Stack>
+    ),
+  },
+  {
+    slug: 'input',
+    name: 'Input',
+    group: 'Forms',
+    role: 'interactive',
+    support: 'css-only',
+    summary: 'Single-line text entry. Use `mono` for identifiers and numbers.',
+    html: '<input class="om-input om-input--mono" aria-label="Account ID">',
+    props: [{ name: 'mono', type: 'boolean', description: 'IBM Plex Mono with tabular numerals.' }],
+    a11y: [
+      'Native input; pair with FormField for label and messages.',
+      'Border ≥3:1 against surface in every theme.',
+      'Set `autocomplete`, `inputMode`, `type` correctly.',
+    ],
+    guidance: ['Do not restrict input unnecessarily; accept formats users type.'],
+    code: `<FormField label="Account ID"><Input mono placeholder="acct_0001" /></FormField>`,
+    Demo: () => (
+      <FormField label="Account ID">
+        <Input mono placeholder="acct_0001" />
+      </FormField>
+    ),
+  },
+  {
+    slug: 'textarea',
+    name: 'Textarea',
+    group: 'Forms',
+    role: 'interactive',
+    support: 'css-only',
+    summary: 'Multi-line text entry; vertically resizable.',
+    html: '<textarea class="om-textarea"></textarea>',
+    props: [
+      { name: '…native props', type: 'TextareaHTMLAttributes', description: 'Passes through.' },
+    ],
+    a11y: ['Resizable so users can enlarge it; do not disable resize.'],
+    guidance: ['Show a character count only when there is a limit, and announce it politely.'],
+    code: `<FormField label="Message"><Textarea rows={4} /></FormField>`,
+    Demo: () => (
+      <FormField label="Message">
+        <Textarea rows={3} />
+      </FormField>
+    ),
+  },
+  {
+    slug: 'select',
+    name: 'Select',
+    group: 'Forms',
+    role: 'interactive',
+    support: 'needs-js',
+    summary:
+      'Choose one option from a list (Radix listbox). A native `<select class="om-select">` is also styled.',
+    html: '<div class="om-select-wrap"><select class="om-select">…</select></div>',
+    props: [
+      { name: 'options', type: '{ value, label, disabled? }[]', description: 'Items.' },
+      {
+        name: 'value / defaultValue / onValueChange',
+        type: 'string',
+        description: 'Controlled or uncontrolled.',
+      },
+      { name: 'placeholder', type: 'string', description: 'Shown when no value.' },
+    ],
+    keyboard: [
+      ['Enter / Space / ↓', 'Open'],
+      ['↑ ↓', 'Move'],
+      ['Type', 'Typeahead'],
+      ['Esc', 'Close'],
+    ],
+    a11y: [
+      'role=combobox trigger with listbox popup (Radix).',
+      'Use a native select for ≤7 simple options on mobile where the OS picker is better.',
+    ],
+    guidance: ['Prefer radios for 2–5 options so choices are visible.'],
+    code: `<FormField label="Borough">\n  {(p) => <Select {...p} placeholder="Choose…" options={[{ value: 'bk', label: 'Brooklyn' }, { value: 'qn', label: 'Queens' }]} />}\n</FormField>`,
+    Demo: () => (
+      <FormField label="Borough">
+        {(p) => (
+          <Select
+            {...p}
+            placeholder="Choose…"
+            options={[
+              { value: 'bk', label: 'Brooklyn' },
+              { value: 'qn', label: 'Queens' },
+              { value: 'bx', label: 'The Bronx' },
+              { value: 'mn', label: 'Manhattan' },
+              { value: 'si', label: 'Staten Island' },
+            ]}
+          />
+        )}
+      </FormField>
+    ),
+  },
+  {
+    slug: 'checkbox',
+    name: 'Checkbox',
+    group: 'Forms',
+    role: 'interactive',
+    support: 'css-only',
+    summary: 'Select any number of options, or one independent yes/no that is submitted later.',
+    html: '<label class="om-choice"><input class="om-checkbox" type="checkbox"><span class="om-choice__label">Agree</span></label>',
+    props: [
+      { name: 'label', type: 'ReactNode', description: 'Associated label.' },
+      {
+        name: 'checked / onCheckedChange',
+        type: "boolean | 'indeterminate'",
+        description: 'Controlled state.',
+      },
+    ],
+    keyboard: [['Space', 'Toggle']],
+    a11y: ['24px box (≥ target minimum); label is part of the click target.'],
+    guidance: ['Phrase labels positively. Use a Switch for settings that apply immediately.'],
+    code: `<Checkbox label="Send me product updates" defaultChecked />`,
+    Demo: () => (
+      <Stack gap="tight">
+        <Checkbox label="Send me product updates" defaultChecked />
+        <Checkbox label="Accept terms" />
+      </Stack>
+    ),
+  },
+  {
+    slug: 'radio-group',
+    name: 'Radio group',
+    group: 'Forms',
+    role: 'interactive',
+    support: 'css-only',
+    summary: 'Choose exactly one of a small set of visible options.',
+    html: '<fieldset><legend>Plan</legend><label class="om-choice"><input class="om-radio" type="radio" name="p"> …</label></fieldset>',
+    props: [
+      {
+        name: 'RadioGroup',
+        type: 'value, defaultValue, onValueChange, aria-label',
+        description: 'Container.',
+      },
+      { name: 'RadioItem', type: 'value, label', description: 'Option.' },
+    ],
+    keyboard: [
+      ['↑ ↓ ← →', 'Move selection'],
+      ['Tab', 'Enter / leave group'],
+    ],
+    a11y: ['Always give the group an accessible name (legend or aria-label).'],
+    guidance: ['2–5 options; otherwise use Select.'],
+    code: `<RadioGroup aria-label="Billing" defaultValue="monthly">\n  <RadioItem value="monthly" label="Monthly" />\n  <RadioItem value="annual" label="Annual" />\n</RadioGroup>`,
+    Demo: () => (
+      <RadioGroup aria-label="Billing" defaultValue="monthly">
+        <RadioItem value="monthly" label="Monthly" />
+        <RadioItem value="annual" label="Annual" />
+      </RadioGroup>
+    ),
+  },
+  {
+    slug: 'switch',
+    name: 'Switch',
+    group: 'Forms',
+    role: 'interactive',
+    support: 'css-only',
+    summary: 'Turns a setting on or off with immediate effect.',
+    html: '<label class="om-choice"><input class="om-switch" type="checkbox" role="switch"> …</label>',
+    props: [
+      { name: 'label', type: 'ReactNode', description: 'Associated label.' },
+      { name: 'checked / onCheckedChange', type: 'boolean', description: 'Controlled state.' },
+    ],
+    keyboard: [['Space', 'Toggle']],
+    a11y: [
+      'role=switch with aria-checked.',
+      'State is conveyed by position and fill, not colour alone.',
+    ],
+    guidance: ['Label describes the setting, not the action ("Alerts", not "Toggle alerts").'],
+    code: `<Switch label="Alerts" defaultChecked />`,
+    Demo: ControlledSwitch,
+  },
+  {
+    slug: 'card',
+    name: 'Card',
+    group: 'Data display',
+    role: 'structural',
+    support: 'css-only',
+    summary: 'Groups related content on a single surface. Never nest cards.',
+    html: '<article class="om-card om-card--accent"><h3 class="om-card__title">Title</h3>…</article>',
+    props: [
+      {
+        name: 'variant',
+        type: "'default' | 'accent' | 'flat'",
+        default: "'default'",
+        description: 'Accent adds a 4px top rule.',
+      },
+      {
+        name: 'interactive',
+        type: 'boolean',
+        description:
+          'Border emphasis on hover/focus-within. Make one primary link cover it via CSS, not nested links.',
+      },
+    ],
+    a11y: ['Set the heading level with `CardTitle as="h2"` to keep the outline correct.'],
+    guidance: [
+      'Prefer whitespace and rules to extra containers.',
+      'Do not put cards inside cards.',
+    ],
+    code: `<Card variant="accent">\n  <p className="om-overline">Essay</p>\n  <CardTitle as="h2">Designing for the timetable</CardTitle>\n  <p>Why railway signage still teaches us about hierarchy.</p>\n  <CardFooter><Link href="#">Read</Link></CardFooter>\n</Card>`,
+    Demo: () => (
+      <Card variant="accent">
+        <p className="om-overline">Essay</p>
+        <CardTitle as="h2">Designing for the timetable</CardTitle>
+        <p>Why railway signage still teaches us about hierarchy.</p>
+        <CardFooter>
+          <Link href="#card">Read</Link>
+        </CardFooter>
+      </Card>
+    ),
+  },
+  {
+    slug: 'badge',
+    name: 'Badge',
+    group: 'Data display',
+    role: 'informational',
+    support: 'css-only',
+    summary: 'A short status or category label. Always contains text.',
+    html: '<span class="om-badge om-badge--success">Healthy</span>',
+    props: [
+      {
+        name: 'tone',
+        type: "'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'accent' | 'signature' | 'expression'",
+        default: "'neutral'",
+        description:
+          'Semantic tone. `signature` (La Fronz Red, identity) and `expression` (Oxblood, editorial voice) are fixed brand tones that look the same in every theme.',
+      },
+    ],
+    a11y: [
+      'Not interactive. Meaning is in the text; colour is reinforcement.',
+      'Square-cornered (2px), not a pill.',
+    ],
+    guidance: [
+      'One or two words. Do not use badges as buttons.',
+      'Use `signature` and `expression` sparingly to mark identity or editorial voice, and never rely on one red contrasting with the other to carry meaning: they are deliberately close in value. Each badge must say what it means in its text.',
+    ],
+    code: `<Cluster>\n  <Badge tone="success">Healthy</Badge>\n  <Badge tone="warning">Degraded</Badge>\n  <Badge tone="danger">Down</Badge>\n</Cluster>`,
+    Demo: () => (
+      <Cluster>
+        <Badge>Draft</Badge>
+        <Badge tone="success">Healthy</Badge>
+        <Badge tone="warning">Degraded</Badge>
+        <Badge tone="danger">Down</Badge>
+        <Badge tone="info">Beta</Badge>
+        <Badge tone="accent">New</Badge>
+        <Badge tone="signature">Signature</Badge>
+        <Badge tone="expression">Expression</Badge>
+      </Cluster>
+    ),
+  },
+  {
+    slug: 'alert',
+    name: 'Alert',
+    group: 'Feedback',
+    role: 'informational',
+    support: 'css-only',
+    summary: 'Communicates important, in-context information.',
+    html: '<div class="om-alert om-alert--warning" role="alert">…</div>',
+    props: [
+      {
+        name: 'tone',
+        type: "'info' | 'success' | 'warning' | 'danger'",
+        default: "'info'",
+        description: 'Also picks the icon.',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Short heading.' },
+    ],
+    a11y: [
+      'danger/warning → role="alert" (assertive); info/success → role="status" (polite).',
+      'Icon + title + body convey severity; the coloured bar is extra.',
+    ],
+    guidance: ['Use sparingly; one alert per concern. Explain the next step.'],
+    code: `<Alert tone="danger" title="Payment failed">Your card was declined. Try another card.</Alert>`,
+    Demo: () => (
+      <Stack gap="tight">
+        <Alert tone="info" title="Scheduled maintenance">
+          Saturday 02:00–03:00 UTC.
+        </Alert>
+        <Alert tone="success" title="Saved">
+          Your changes are live.
+        </Alert>
+        <Alert tone="warning" title="Approaching limit">
+          You have used 90% of your quota.
+        </Alert>
+        <Alert tone="danger" title="Payment failed">
+          Your card was declined. Try another card.
+        </Alert>
+      </Stack>
+    ),
+  },
+  {
+    slug: 'dialog',
+    name: 'Dialog',
+    group: 'Overlays',
+    role: 'interactive',
+    support: 'css-only',
+    summary: 'A modal task or decision. Native `<dialog>` works with core CSS; React uses Radix.',
+    html: '<dialog class="om-dialog__content" aria-labelledby="t">…</dialog>',
+    props: [
+      {
+        name: 'trigger',
+        type: 'ReactNode',
+        description: 'Element that opens it (focus returns here).',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Required; labels the dialog.' },
+      { name: 'description', type: 'ReactNode', description: 'Linked via aria-describedby.' },
+      { name: 'actions', type: 'ReactNode', description: 'Right-aligned buttons.' },
+    ],
+    keyboard: [
+      ['Esc', 'Close'],
+      ['Tab / Shift+Tab', 'Cycle within dialog'],
+    ],
+    a11y: [
+      'Focus trapped; background inert; focus returns to trigger.',
+      'Title is required by the API.',
+    ],
+    guidance: [
+      'Use for decisions that need attention; prefer inline UI otherwise.',
+      'Confirm destructive actions with a specific verb ("Delete project").',
+    ],
+    code: `<Dialog\n  trigger={<Button variant="danger">Delete project</Button>}\n  title="Delete this project?"\n  description="This cannot be undone."\n  actions={<>\n    <DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose>\n    <DialogClose asChild><Button variant="danger">Delete project</Button></DialogClose>\n  </>}\n/>`,
+    Demo: () => (
+      <Dialog
+        trigger={<Button variant="danger">Delete project</Button>}
+        title="Delete this project?"
+        description="This cannot be undone."
+        actions={
+          <>
+            <DialogClose asChild>
+              <Button variant="ghost">Cancel</Button>
+            </DialogClose>
+            <DialogClose asChild>
+              <Button variant="danger">Delete project</Button>
+            </DialogClose>
+          </>
+        }
+      />
+    ),
+  },
+  {
+    slug: 'tooltip',
+    name: 'Tooltip',
+    group: 'Overlays',
+    role: 'interactive',
+    support: 'needs-js',
+    summary: 'Short supplementary label on hover and keyboard focus.',
+    props: [
+      { name: 'content', type: 'ReactNode', description: 'Plain text only.' },
+      {
+        name: 'side',
+        type: "'top' | 'right' | 'bottom' | 'left'",
+        default: "'top'",
+        description: 'Preferred side.',
+      },
+    ],
+    keyboard: [
+      ['Focus', 'Show'],
+      ['Esc', 'Dismiss'],
+    ],
+    a11y: [
+      'Never place essential information or interactive content inside a tooltip.',
+      'Trigger must be focusable.',
+    ],
+    guidance: ['Prefer visible text. Use for icon-only controls and abbreviations.'],
+    code: `<Tooltip content="Copy to clipboard"><IconButton label="Copy" icon={<Copy />} /></Tooltip>`,
+    Demo: () => (
+      <Tooltip content="Copy to clipboard">
+        <Button variant="secondary">Hover or focus me</Button>
+      </Tooltip>
+    ),
+  },
+  {
+    slug: 'tabs',
+    name: 'Tabs',
+    group: 'Navigation',
+    role: 'interactive',
+    support: 'needs-js',
+    summary: 'Switch between peer views of the same content.',
+    props: [
+      {
+        name: 'items',
+        type: '{ value, label, content, disabled? }[]',
+        description: 'Tabs and panels.',
+      },
+      { name: 'label', type: 'string', description: 'Accessible name for the tab list.' },
+    ],
+    keyboard: [
+      ['← →', 'Move between tabs'],
+      ['Home / End', 'First / last'],
+      ['Tab', 'Move into the panel'],
+    ],
+    a11y: [
+      'Roving tabindex; tabpanel labelled by its tab.',
+      'Not for page navigation — use Navigation.',
+    ],
+    guidance: ['Keep labels short; avoid more than six.'],
+    code: `<Tabs label="Usage" items={[{ value: 'css', label: 'CSS', content: '…' }, { value: 'react', label: 'React', content: '…' }]} />`,
+    Demo: () => (
+      <Tabs
+        label="Usage"
+        items={[
+          {
+            value: 'css',
+            label: 'CSS',
+            content: (
+              <p>
+                Link <code>orchestral.css</code> and use <code>.om-*</code> classes.
+              </p>
+            ),
+          },
+          {
+            value: 'react',
+            label: 'React',
+            content: (
+              <p>
+                Import components from <code>@lafronzt/react</code>.
+              </p>
+            ),
+          },
+          { value: 'tw', label: 'Tailwind', content: <p>Add the optional theme bridge.</p> },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: 'accordion',
+    name: 'Accordion',
+    group: 'Navigation',
+    role: 'interactive',
+    support: 'css-only',
+    summary: 'Progressively discloses sections. Native `<details>` works with core CSS.',
+    html: '<details class="om-accordion__item"><summary class="om-accordion__trigger">Question</summary>…</details>',
+    props: [
+      { name: 'type', type: "'single' | 'multiple'", description: 'Required.' },
+      { name: 'collapsible', type: 'boolean', description: 'single only.' },
+      { name: 'items', type: '{ value, title, content }[]', description: 'Sections.' },
+    ],
+    keyboard: [
+      ['Enter / Space', 'Toggle'],
+      ['↑ ↓', 'Move between triggers'],
+      ['Home / End', 'First / last'],
+    ],
+    a11y: ['Triggers are buttons in headings with aria-expanded/aria-controls.'],
+    guidance: ['Use for FAQs and secondary detail, not primary content.'],
+    code: `<Accordion type="single" collapsible items={[{ value: 'a', title: 'Is it accessible?', content: 'Designed to WCAG 2.2 AA.' }]} />`,
+    Demo: () => (
+      <Accordion
+        type="single"
+        collapsible
+        defaultValue="a"
+        items={[
+          {
+            value: 'a',
+            title: 'Is it accessible?',
+            content: 'Designed to WCAG 2.2 AA; manual checks are documented.',
+          },
+          {
+            value: 'b',
+            title: 'Does it need React?',
+            content: 'No. Core is CSS; React is an adapter.',
+          },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: 'dropdown-menu',
+    name: 'Dropdown menu',
+    group: 'Overlays',
+    role: 'interactive',
+    support: 'needs-js',
+    summary: 'A menu of actions revealed from a trigger.',
+    props: [
+      { name: 'trigger', type: 'ReactNode', description: 'Focusable element.' },
+      {
+        name: 'items',
+        type: '{ label, onSelect, disabled?, danger?, icon?, separatorBefore? }[]',
+        description: 'Actions.',
+      },
+    ],
+    keyboard: [
+      ['Enter / Space / ↓', 'Open'],
+      ['↑ ↓', 'Move'],
+      ['Type', 'Typeahead'],
+      ['Esc', 'Close'],
+    ],
+    a11y: [
+      'role=menu / menuitem with managed focus (Radix).',
+      'For navigation, use links, not a menu.',
+    ],
+    guidance: ['Order by frequency; put destructive items last behind a separator.'],
+    code: `<DropdownMenu trigger={<Button variant="secondary">Actions</Button>} items={[{ label: 'Rename' }, { label: 'Delete', danger: true, separatorBefore: true }]} />`,
+    Demo: () => (
+      <DropdownMenu
+        trigger={<Button variant="secondary">Actions</Button>}
+        label="Project"
+        items={[
+          { label: 'Rename' },
+          { label: 'Duplicate' },
+          { label: 'Delete', danger: true, separatorBefore: true, icon: <Trash2 size={16} /> },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: 'navigation',
+    name: 'Navigation',
+    group: 'Navigation',
+    role: 'interactive',
+    support: 'css-only',
+    summary: 'A labelled list of links; the current page is marked.',
+    html: '<nav aria-label="Primary"><ul class="om-nav"><li><a class="om-nav__link" aria-current="page" href="/">Home</a></li></ul></nav>',
+    props: [
+      { name: 'aria-label', type: 'string', description: 'Required to distinguish landmarks.' },
+      { name: 'items', type: '{ label, href, current? }[]', description: 'Links.' },
+      {
+        name: 'orientation',
+        type: "'vertical' | 'horizontal'",
+        default: "'vertical'",
+        description: '',
+      },
+    ],
+    keyboard: [['Tab', 'Move between links']],
+    a11y: ['aria-current="page" plus a heavier weight and an accent bar (not colour alone).'],
+    guidance: ['Keep to ≤7 top-level items.'],
+    code: `<Navigation aria-label="Primary" orientation="horizontal" items={[{ label: 'Work', href: '/work', current: true }, { label: 'Writing', href: '/writing' }]} />`,
+    Demo: () => (
+      <Navigation
+        aria-label="Primary (demo)"
+        orientation="horizontal"
+        items={[
+          { label: 'Work', href: '#navigation', current: true },
+          { label: 'Writing', href: '#navigation' },
+          { label: 'About', href: '#navigation' },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: 'breadcrumbs',
+    name: 'Breadcrumbs',
+    group: 'Navigation',
+    role: 'interactive',
+    support: 'css-only',
+    summary: 'Shows location in a hierarchy.',
+    html: '<nav class="om-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Page</span></li></ol></nav>',
+    props: [
+      { name: 'items', type: '{ label, href? }[]', description: 'Last item is the current page.' },
+    ],
+    a11y: ['Ordered list in a labelled nav; last item has aria-current="page".'],
+    guidance: ['Use on deep hierarchies only.'],
+    code: `<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Components', href: '/components' }, { label: 'Breadcrumbs' }]} />`,
+    Demo: () => (
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '#breadcrumbs' },
+          { label: 'Components', href: '#breadcrumbs' },
+          { label: 'Breadcrumbs' },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: 'pagination',
+    name: 'Pagination',
+    group: 'Navigation',
+    role: 'interactive',
+    support: 'css-only',
+    summary: 'Moves through a paged set of results.',
+    html: '<nav class="om-pagination" aria-label="Pagination"><ul>…<a class="om-pagination__link" aria-current="page">1</a>…</ul></nav>',
+    props: [
+      { name: 'page, pageCount', type: 'number', description: '1-based.' },
+      { name: 'hrefFor', type: '(page) => string', description: 'Link mode (crawlable).' },
+      { name: 'onPageChange', type: '(page) => void', description: 'Enhance or use button mode.' },
+    ],
+    keyboard: [
+      ['Tab', 'Move between pages'],
+      ['Enter', 'Go'],
+    ],
+    a11y: [
+      'Each page has an aria-label ("Page 4"); the current page uses aria-current.',
+      'Previous/Next are disabled with aria-disabled at the edges.',
+    ],
+    guidance: ['Prefer links so results are shareable.'],
+    code: `<Pagination page={4} pageCount={12} hrefFor={(p) => \`?page=\${p}\`} />`,
+    Demo: Pager,
+  },
+  {
+    slug: 'table',
+    name: 'Table',
+    group: 'Data display',
+    role: 'informational',
+    support: 'css-only',
+    summary:
+      'Legible tabular data, timetable-style: overline headers, hairline rules, tabular numerals.',
+    html: '<div class="om-table-wrap" tabindex="0" role="region" aria-label="…"><table class="om-table om-table--hover"><caption>…</caption>…</table></div>',
+    props: [
+      { name: 'caption', type: 'ReactNode', description: 'Required.' },
+      { name: 'hover, striped, compact, stickyHeader', type: 'boolean', description: 'Variants.' },
+      { name: 'hideCaption', type: 'boolean', description: 'Visually hide but keep for AT.' },
+    ],
+    a11y: [
+      'Caption + `th scope`. Numeric columns use `className="om-num"` (right-aligned, tabular).',
+      'Scroll region is focusable and labelled so keyboard users can pan.',
+      'Sort state via aria-sort on the header.',
+    ],
+    guidance: [
+      'Use real tables for data; never for layout.',
+      'Right-align numbers; keep units in headers.',
+    ],
+    code: `<Table caption="Services by region" hover>\n  <thead><tr><th scope="col">Service</th><th scope="col" className="om-num">Requests/s</th></tr></thead>\n  <tbody><tr><th scope="row">gateway</th><td className="om-num">12,480</td></tr></tbody>\n</Table>`,
+    Demo: () => (
+      <Table caption="Services by region" hover>
+        <thead>
+          <tr>
+            <th scope="col">Service</th>
+            <th scope="col">Region</th>
+            <th scope="col">Status</th>
+            <th scope="col" className="om-num">
+              Requests/s
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">gateway</th>
+            <td>us-east</td>
+            <td>
+              <Badge tone="success">Healthy</Badge>
+            </td>
+            <td className="om-num">12,480</td>
+          </tr>
+          <tr>
+            <th scope="row">ledger</th>
+            <td>eu-west</td>
+            <td>
+              <Badge tone="warning">Degraded</Badge>
+            </td>
+            <td className="om-num">3,204</td>
+          </tr>
+        </tbody>
+      </Table>
+    ),
+  },
+  {
+    slug: 'metric',
+    name: 'Metric display',
+    group: 'Data display',
+    role: 'informational',
+    support: 'css-only',
+    summary: 'A single key figure with label, unit and change.',
+    html: '<div class="om-stat"><p class="om-stat__label om-overline">p95</p><p class="om-stat__value om-metric">182<span class="om-stat__unit">ms</span></p></div>',
+    props: [
+      { name: 'label, value, unit', type: 'ReactNode', description: '' },
+      { name: 'delta', type: 'ReactNode', description: 'Describe direction in words.' },
+      {
+        name: 'trend',
+        type: "'up' | 'down' | 'flat'",
+        description: 'Arrow is decorative; the delta text carries meaning.',
+      },
+    ],
+    a11y: [
+      'Value and label read in order; arrow glyphs are aria-hidden.',
+      'Trend colour is reinforcement; "improved/worsened" belongs in the text.',
+    ],
+    guidance: [
+      '"Up" is not always good — colour reflects outcome, set tone explicitly in your data layer.',
+    ],
+    code: `<Metric label="p95 latency" value="182" unit="ms" delta="4.1% faster than last week" trend="up" />`,
+    Demo: () => (
+      <Grid columns="auto">
+        <Metric
+          label="p95 latency"
+          value="182"
+          unit="ms"
+          delta="4.1% faster than last week"
+          trend="up"
+        />
+        <Metric
+          label="Error rate"
+          value="0.07"
+          unit="%"
+          delta="2 bp worse than last week"
+          trend="down"
+        />
+      </Grid>
+    ),
+  },
+  {
+    slug: 'progress',
+    name: 'Progress indicator',
+    group: 'Feedback',
+    role: 'informational',
+    support: 'css-only',
+    summary: 'Shows completion of a task or a quantity against a limit.',
+    html: '<progress class="om-progress" max="100" value="64" aria-label="Capacity used"></progress>',
+    props: [
+      { name: 'value', type: 'number | null', description: '0–100; null = indeterminate.' },
+      { name: 'label', type: 'string', description: 'Required accessible name.' },
+    ],
+    a11y: ['role=progressbar with aria-valuenow and a name.', 'Show the number as text nearby.'],
+    guidance: ['Use for >1s operations; use LoadingState otherwise.'],
+    code: `<Progress label="Upload" value={64} />`,
+    Demo: () => (
+      <Stack gap="tight">
+        <Progress label="Upload" value={64} />
+        <span className="om-caption om-tabular">64% complete</span>
+      </Stack>
+    ),
+  },
+  {
+    slug: 'skeleton',
+    name: 'Skeleton',
+    group: 'Feedback',
+    role: 'structural',
+    support: 'css-only',
+    summary: 'A decorative placeholder shaped like content that is loading.',
+    html: '<span class="om-skeleton" aria-hidden="true" style="inline-size: 12rem"></span>',
+    props: [{ name: 'width, height', type: 'CSS length', description: '' }],
+    a11y: [
+      'aria-hidden: pair with a LoadingState or aria-busy region so assistive tech knows something is loading.',
+      'Shimmer stops under reduced motion.',
+    ],
+    guidance: ['Match the final layout to avoid shift.'],
+    code: `<Skeleton width="60%" height="1.5rem" />`,
+    Demo: () => (
+      <Stack gap="tight">
+        <Skeleton width="40%" height="1.5rem" />
+        <Skeleton />
+        <Skeleton width="85%" />
+      </Stack>
+    ),
+  },
+  {
+    slug: 'empty-state',
+    name: 'Empty state',
+    group: 'Feedback',
+    role: 'informational',
+    support: 'css-only',
+    summary: 'Explains absence and offers the next action.',
+    html: '<div class="om-empty"><h3 class="om-empty__title">No results</h3>…</div>',
+    props: [
+      { name: 'icon', type: 'ReactNode', description: 'Decorative.' },
+      { name: 'title', type: 'ReactNode', description: 'Heading.' },
+      { name: 'description, action', type: 'ReactNode', description: '' },
+      {
+        name: 'headingLevel',
+        type: '2 | 3 | 4',
+        default: '3',
+        description: 'Keep the outline correct.',
+      },
+    ],
+    a11y: ['Real heading; icon hidden from AT.'],
+    guidance: ['Say what is missing and why, then what to do.'],
+    code: `<EmptyState icon={<Inbox size={32} />} title="No projects yet" description="Create a project to begin." action={<Button>Create project</Button>} />`,
+    Demo: () => (
+      <EmptyState
+        icon={<Inbox size={32} />}
+        title="No projects yet"
+        description="Create a project to start tracking its services."
+        action={<Button>Create project</Button>}
+      />
+    ),
+  },
+  {
+    slug: 'loading-state',
+    name: 'Loading state',
+    group: 'Feedback',
+    role: 'informational',
+    support: 'css-only',
+    summary: 'A polite status announcement with a spinner.',
+    html: '<div class="om-loading" role="status"><span class="om-spinner" aria-hidden="true"></span><span>Loading…</span></div>',
+    props: [
+      { name: 'children', type: 'ReactNode', default: "'Loading…'", description: 'Status text.' },
+    ],
+    a11y: [
+      'role=status announces once, politely.',
+      'Static ring under reduced motion; text carries meaning.',
+    ],
+    guidance: ['Be specific: "Loading services…"'],
+    code: `<LoadingState>Loading services…</LoadingState>`,
+    Demo: () => <LoadingState>Loading services…</LoadingState>,
+  },
+  {
+    slug: 'container',
+    name: 'Container',
+    group: 'Layout',
+    role: 'structural',
+    support: 'css-only',
+    summary: 'Centres content to a max width with theme-controlled gutters.',
+    html: '<div class="om-container om-container--narrow">…</div>',
+    props: [
+      {
+        name: 'size',
+        type: "'default' | 'narrow' | 'wide' | 'prose'",
+        default: "'default'",
+        description: '72 / 48 / 90 / 40rem.',
+      },
+      { name: 'as', type: 'ElementType', description: 'Rendered element.' },
+    ],
+    a11y: ['Purely structural.'],
+    guidance: ['Use `prose` for long reading; cap text at 45–75 characters.'],
+    code: `<Container size="prose"><p>Readable measure.</p></Container>`,
+    Demo: () => (
+      <Container size="prose">
+        <p>
+          Readable measure: this paragraph is constrained to the prose width so lines stay
+          comfortable.
+        </p>
+      </Container>
+    ),
+  },
+  {
+    slug: 'grid',
+    name: 'Grid',
+    group: 'Layout',
+    role: 'structural',
+    support: 'css-only',
+    summary: 'A 12-column grid, or an intrinsic auto-fit grid for collections.',
+    html: '<div class="om-grid"><div style="--om-span-md: 4">…</div><div style="--om-span-md: 8">…</div></div>',
+    props: [
+      { name: 'columns', type: "12 | 'auto'", default: '12', description: '' },
+      {
+        name: 'GridItem span / md / lg',
+        type: 'number',
+        description: 'Column spans, mobile-first.',
+      },
+    ],
+    a11y: ['Source order is reading order; visual reordering is avoided.'],
+    guidance: ['Use asymmetric splits (4/8, 3/9) for editorial layouts.'],
+    code: `<Grid>\n  <GridItem md={4}>Aside</GridItem>\n  <GridItem md={8}>Main</GridItem>\n</Grid>`,
+    Demo: () => (
+      <Grid>
+        <GridItem md={4}>
+          <Card variant="flat">4 columns</Card>
+        </GridItem>
+        <GridItem md={8}>
+          <Card variant="flat">8 columns</Card>
+        </GridItem>
+      </Grid>
+    ),
+  },
+  {
+    slug: 'stack',
+    name: 'Stack',
+    group: 'Layout',
+    role: 'structural',
+    support: 'css-only',
+    summary: 'Vertical rhythm from density tokens. Also `Cluster` for wrapping rows.',
+    html: '<div class="om-stack om-stack--loose">…</div>',
+    props: [
+      {
+        name: 'gap',
+        type: "'tight' | 'default' | 'loose' | 'section'",
+        default: "'default'",
+        description: 'Resolved through the theme, so Engineering is denser.',
+      },
+    ],
+    a11y: ['Purely structural.'],
+    guidance: ['Prefer Stack over margins on children.'],
+    code: `<Stack gap="loose"><h2>Title</h2><p>Body</p></Stack>`,
+    Demo: () => (
+      <Stack gap="loose">
+        <h3>Loose rhythm</h3>
+        <p>
+          Gaps come from <code>--om-density-*</code>.
+        </p>
+      </Stack>
+    ),
+  },
+  {
+    slug: 'divider',
+    name: 'Divider',
+    group: 'Layout',
+    role: 'structural',
+    support: 'css-only',
+    summary: 'Decorative rules: hairline, strong, heavy, and the ledger-style double rule.',
+    html: '<hr class="om-divider om-divider--double">',
+    props: [
+      {
+        name: 'variant',
+        type: "'default' | 'strong' | 'heavy' | 'double'",
+        default: "'default'",
+        description: '',
+      },
+      {
+        name: 'orientation',
+        type: "'horizontal' | 'vertical'",
+        default: "'horizontal'",
+        description: '',
+      },
+    ],
+    a11y: ['Decorative (role=none). Use headings for structure.'],
+    guidance: ["A double rule closes a major section. Don't scatter ornaments."],
+    code: `<Divider variant="double" />`,
+    Demo: () => (
+      <Stack gap="loose">
+        <Divider />
+        <Divider variant="strong" />
+        <Divider variant="heavy" />
+        <Divider variant="double" />
+      </Stack>
+    ),
+  },
+  {
+    slug: 'page-shell',
+    name: 'Responsive page shell',
+    group: 'Layout',
+    role: 'structural',
+    support: 'css-only',
+    summary: 'Header, optional sidebar (≥lg) and aside (≥xl), main, footer, and a skip link.',
+    html: '<div class="om-shell om-shell--sidebar"><a class="om-skip-link" href="#main">Skip</a><header class="om-shell__header">…</header>…</div>',
+    props: [
+      { name: 'header, nav, aside, footer', type: 'ReactNode', description: 'Slots.' },
+      { name: 'skipLabel', type: 'string', default: "'Skip to content'", description: '' },
+    ],
+    a11y: [
+      'Skip link target is `main#main` (focusable).',
+      'Landmarks: header, nav, main, aside, footer.',
+    ],
+    guidance: ['This documentation site is built with it.'],
+    code: `<PageShell header={<Header />} nav={<SideNav />}>…</PageShell>`,
+    Demo: () => (
+      <p>
+        You are looking at it: the header, sidebar, main and footer of this site use{' '}
+        <code>PageShell</code>'s CSS.
+      </p>
+    ),
+  },
+];
+
+export const bySlug = Object.fromEntries(components.map((c) => [c.slug, c]));
+export const groups: Group[] = [
+  'Actions',
+  'Forms',
+  'Feedback',
+  'Overlays',
+  'Navigation',
+  'Data display',
+  'Layout',
+];

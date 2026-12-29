@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+const ex = [
+  {
+    href: '/examples/portfolio',
+    theme: 'Editorial',
+    title: 'Editorial portfolio',
+    body: 'An asymmetric personal site: display type, filterable projects, essays with a reading mode, and a validated contact form.',
+  },
+  {
+    href: '/examples/infrastructure',
+    theme: 'Engineering',
+    title: 'Infrastructure dashboard',
+    body: 'Sortable, filterable service table, pausable live metrics, charts with table alternatives, and an incident dialog. Data is simulated.',
+  },
+  {
+    href: '/examples/affordability',
+    theme: 'Institutional',
+    title: 'Affordability calculator',
+    body: 'A civic tool with plain-language results, accessible chart and table, a what-if slider, and explicit method and limits.',
+  },
+];
+---
+
+<Base title="Examples" description="Three working example applications.">
+  <div class="om-container om-container--wide om-stack om-stack--loose">
+    <header class="om-stack">
+      <p class="om-overline">Examples</p><h1>Working examples</h1>
+      <p class="om-body-lg prose">
+        Each is a real, interactive React application built only from the system's components and
+        tokens. They pin their theme; light/dark still follows the header.
+      </p>
+    </header>
+    <div class="om-grid om-grid--auto">
+      {
+        ex.map((e) => (
+          <article class="om-card om-card--accent om-card--interactive">
+            <>
+              <p class="om-overline">{e.theme}</p>
+              <h2 class="om-card__title">
+                <a class="om-link" href={e.href}>
+                  {e.title}
+                </a>
+              </h2>
+              <p>{e.body}</p>
+            </>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</Base>

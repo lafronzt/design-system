@@ -1,0 +1,377 @@
+---
+import Base from '../layouts/Base.astro';
+import CopyButton from '../components/CopyButton';
+import tokens from '../../../../packages/tokens/dist/json/tokens.json';
+import report from '../../../../packages/tokens/dist/json/contrast-report.json';
+
+const brand = [
+  [
+    'la-fronz-red',
+    'La Fronz Red',
+    'Canonical primary brand colour; personal and professional identity',
+  ],
+  ['parchment', 'Parchment', 'Page ground (light)'],
+  ['oxblood', 'Oxblood', 'Editorial expression: primary and links in the Editorial theme'],
+  ['carbon', 'Carbon', 'Text (light); ground (dark)'],
+  ['antique-brass', 'Antique Brass', 'Rules and accents; never small text on light'],
+  ['heritage-olive', 'Heritage Olive', 'Institutional primary; sequential data'],
+  ['midnight-petrol', 'Midnight Petrol', 'Engineering primary and dark ground'],
+  ['warm-stone', 'Warm Stone', 'Hairlines, quiet surfaces'],
+  ['dark-walnut', 'Dark Walnut', 'Editorial dark ground'],
+] as const;
+const brandVal = tokens.primitive.brand as Record<string, string>;
+const ramps = Object.keys(tokens.primitive.color) as (keyof typeof tokens.primitive.color)[];
+const steps = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
+type SemGroup = Record<string, any>;
+const flat = (o: SemGroup, p: string[] = []): [string, string][] =>
+  Object.entries(o).flatMap(([k, v]) =>
+    typeof v === 'string' ? [[[...p, k].join('.'), v] as [string, string]] : flat(v, [...p, k]),
+  );
+const semLight = flat(tokens.semantic.light.color as SemGroup, ['color']);
+const semDark = new Map(flat(tokens.semantic.dark.color as SemGroup, ['color']));
+const groupsSem = ['surface', 'text', 'border', 'action', 'brand', 'status', 'focus', 'dataviz'];
+const identities = [
+  ['Default (no theme): personal and professional identity', 'La Fronz Red', 'signature'],
+  ['Editorial', 'Oxblood', 'expression'],
+  ['Engineering', 'Midnight Petrol', ''],
+  ['Institutional', 'Heritage Olive', ''],
+] as const;
+const combos = [...new Set((report.rows as any[]).map((r) => `${r.theme}/${r.mode}`))];
+const summary = combos.map((c) => {
+  const rs = (report.rows as any[]).filter(
+    (r) => `${r.theme}/${r.mode}` === c && r.kind !== 'distinct',
+  );
+  return {
+    c,
+    n: rs.length,
+    fails: rs.filter((r) => !r.pass).length,
+    min: Math.min(...rs.map((r) => r.ratio)),
+  };
+});
+---
+
+<Base title="Color" description="Brand primitives, ramps, semantic tokens and verified contrast.">
+  <div class="om-container om-container--wide om-stack om-stack--loose">
+    <header class="om-stack">
+      <p class="om-overline">Foundations</p><h1>Color</h1>
+      <p class="om-body-lg prose">
+        Nine brand primitives anchor everything. Components read <strong>semantic</strong> tokens, which
+        themes and modes override. Click any token to copy it.
+      </p>
+    </header>
+
+    <section class="om-stack" aria-labelledby="brand-h">
+      <h2 id="brand-h" class="om-h3">Brand primitives</h2>
+      <div class="swatch-grid">
+        {
+          brand.map(([k, name, role]) => (
+            <div class="swatch">
+              <div class="swatch__chip" style={`background: var(--om-brand-${k})`} />
+              <div class="swatch__meta">
+                <>
+                  <strong>{name}</strong>
+                  <span>{role}</span>
+                </>
+                <CopyButton client:load value={brandVal[k].toUpperCase()} label={`${name} hex`} />
+                <CopyButton
+                  client:load
+                  value={`var(--om-brand-${k})`}
+                  label={`${name} CSS variable`}
+                  display={`--om-brand-${k}`}
+                />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <div class="om-alert om-alert--warning" role="note">
+        <span class="om-alert__icon" aria-hidden="true">!</span><div class="om-alert__body">
+          <p class="om-alert__title">Antique Brass on light surfaces</p><p>
+            Brass (#B58A4B) reaches only 2.76:1 on Parchment. Use it for rules, large display
+            accents and decoration, or as text on dark grounds. A test enforces this.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="om-stack" aria-labelledby="reds-h">
+      <h2 id="reds-h" class="om-h3">Two reds</h2>
+      <p class="om-body-lg prose">
+        <strong>La Fronz Red is the signature. Oxblood is the expression.</strong> La Fronz Red (#740000)
+        carries authority, heritage, confidence and professional identity: it is the signature of TylerLaFronz.com
+        and the default primary. Oxblood (#681F2D) carries sophistication, warmth, luxury and editorial
+        expression. Both are available in every theme and mode through <code
+          >--om-color-brand-signature-*</code
+        > and
+        <code>--om-color-brand-expression-*</code>.
+      </p>
+      <div class="om-grid">
+        <div class="om-stack om-stack--tight" style="--om-span-md: 6">
+          <div
+            class="om-card om-card--flat"
+            style="background: var(--om-color-brand-signature-bg); color: var(--om-color-brand-signature-fg)"
+          >
+            <p class="om-overline" style="color: inherit">Signature</p>
+            <p class="om-h4">La Fronz Red</p>
+            <p>Identity, wordmark, primary actions in the default identity.</p>
+          </div>
+          <p class="om-caption">
+            <span class="om-badge om-badge--signature">Signature</span>
+            <code>--om-color-brand-signature-bg</code>
+          </p>
+        </div>
+        <div class="om-stack om-stack--tight" style="--om-span-md: 6">
+          <div
+            class="om-card om-card--flat"
+            style="background: var(--om-color-brand-expression-bg); color: var(--om-color-brand-expression-fg)"
+          >
+            <p class="om-overline" style="color: inherit">Expression</p>
+            <p class="om-h4">Oxblood</p>
+            <p>Editorial voice, pull quotes, essay and feature accents.</p>
+          </div>
+          <p class="om-caption">
+            <span class="om-badge om-badge--expression">Expression</span>
+            <code>--om-color-brand-expression-bg</code>
+          </p>
+        </div>
+      </div>
+      <h3 class="om-h6">Default colour by identity</h3>
+      <div
+        class="om-table-wrap"
+        tabindex="0"
+        role="region"
+        aria-label="Default colour by identity (scrollable)"
+      >
+        <table class="om-table om-table--compact">
+          <caption class="om-visually-hidden">Default brand colour by identity</caption>
+          <thead><tr><th scope="col">Identity</th><th scope="col">Brand colour</th></tr></thead>
+          <tbody>
+            {
+              identities.map(([who, what]) => (
+                <tr>
+                  <>
+                    <th scope="row">{who}</th>
+                    <td>{what}</td>
+                  </>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="om-alert om-alert--warning" role="note">
+        <span class="om-alert__icon" aria-hidden="true">!</span><div class="om-alert__body">
+          <p class="om-alert__title">Never use the two reds against each other</p><p>
+            They are close in value, so one on the other cannot carry meaning (1.05:1 as fills in
+            light mode). Separate them with a neutral surface, and never put one red's text on the
+            other's fill. Tests enforce this in every theme and mode. Do not use both in the same
+            chart.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="om-stack" aria-labelledby="ramps-h">
+      <h2 id="ramps-h" class="om-h3">Ramps</h2>
+      <p class="prose">
+        Derived by OKLab mixing; the anchor step of each brand hue is exact. Primitives are for
+        defining semantic tokens, not for product code.
+      </p>
+      {
+        ramps.map((r) => (
+          <div class="om-stack om-stack--tight">
+            <h3 class="om-h6">{r}</h3>
+            <div class="ramp">
+              {steps.map((s) => (
+                <div class="ramp__step" style={`background: var(--om-color-${r}-${s})`}>
+                  <span class="ramp__label">{s}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="om-stack" aria-labelledby="sem-h">
+      <h2 id="sem-h" class="om-h3">Semantic tokens</h2>
+      <p class="prose">
+        The chip shows the live value for the <em>currently selected</em> theme and mode — switch them
+        in the header. Hex values are the base theme's light / dark values.
+      </p>
+      {
+        groupsSem.map((g) => (
+          <div class="om-stack om-stack--tight">
+            <h3 class="om-h6">{g}</h3>
+            <div class="om-table-wrap" tabindex="0" role="region" aria-label={`${g} tokens`}>
+              <table class="om-table om-table--compact">
+                <caption class="om-visually-hidden">{g} color tokens</caption>
+                <thead>
+                  <tr>
+                    <>
+                      <th scope="col">Chip</th>
+                      <th scope="col">Token</th>
+                      <th scope="col">Base light</th>
+                      <th scope="col">Base dark</th>
+                    </>
+                  </tr>
+                </thead>
+                <tbody>
+                  {semLight
+                    .filter(([p]) => p.startsWith(`color.${g}`))
+                    .map(([p, v]) => (
+                      <tr>
+                        <td>
+                          <span
+                            class="swatch__chip"
+                            style={`display:block;inline-size:var(--om-space-12);block-size:var(--om-space-6);background:var(--om-${p.replaceAll('.', '-')})`}
+                          />
+                        </td>
+                        <th scope="row">
+                          <CopyButton
+                            client:visible
+                            value={`var(--om-${p.replaceAll('.', '-')})`}
+                            label={p}
+                            display={`--om-${p.replaceAll('.', '-')}`}
+                          />
+                        </th>
+                        <td>
+                          <code>{v}</code>
+                        </td>
+                        <td>
+                          <code>{semDark.get(p)}</code>
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="om-stack" aria-labelledby="contrast-h">
+      <h2 id="contrast-h" class="om-h3">Verified contrast</h2>
+      <p class="prose">
+        Every declared foreground/background pair is computed on each build (<code
+          >pnpm tokens:contrast</code
+        >) against WCAG 2.2: text 4.5:1, UI components and graphics 3:1. This is a design-time
+        guarantee about the palette, not a claim that any page is conformant.
+      </p>
+      <div class="om-table-wrap" tabindex="0" role="region" aria-label="Contrast summary">
+        <table class="om-table">
+          <caption class="om-visually-hidden">Contrast summary by theme and mode</caption>
+          <thead
+            ><tr
+              ><th scope="col">Theme / mode</th><th scope="col" class="om-num">Pairs checked</th><th
+                scope="col"
+                class="om-num">Failures</th
+              ><th scope="col" class="om-num">Lowest ratio</th></tr
+            ></thead
+          >
+          <tbody
+            >{
+              summary.map((s) => (
+                <tr>
+                  <>
+                    <th scope="row">{s.c}</th>
+                    <td class="om-num">{s.n}</td>
+                    <td class="om-num">{s.fails}</td>
+                    <td class="om-num">{s.min.toFixed(2)}:1</td>
+                  </>
+                </tr>
+              ))
+            }</tbody
+          >
+        </table>
+      </div>
+      {
+        combos.map((c) => (
+          <details class="om-accordion__item">
+            <summary class="om-accordion__trigger">{c} — all pairs</summary>
+            <div
+              class="om-table-wrap"
+              tabindex="0"
+              role="region"
+              aria-label={`Contrast details ${c}`}
+            >
+              <div
+                class="om-table-wrap"
+                tabindex="0"
+                role="region"
+                aria-label={`Contrast ratios for ${c} (scrollable)`}
+              >
+                <table class="om-table om-table--compact">
+                  <caption class="om-visually-hidden">Contrast ratios for {c}</caption>
+                  <thead>
+                    <tr>
+                      <>
+                        <th scope="col">Foreground</th>
+                        <th scope="col">Background</th>
+                        <th scope="col" class="om-num">
+                          Ratio
+                        </th>
+                        <th scope="col" class="om-num">
+                          Need
+                        </th>
+                        <th scope="col">Result</th>
+                      </>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(report.rows as any[])
+                      .filter((r) => `${r.theme}/${r.mode}` === c && r.kind !== 'distinct')
+                      .map((r) => (
+                        <tr>
+                          <td>
+                            <code>{r.fg.replace('color.', '')}</code>
+                          </td>
+                          <td>
+                            <code>{r.bg.replace('color.', '')}</code>
+                          </td>
+                          <td class="om-num">{r.ratio.toFixed(2)}</td>
+                          <td class="om-num">{r.min}</td>
+                          <td>{r.pass ? 'Pass' : 'Fail'}</td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        ))
+      }
+    </section>
+
+    <section class="om-stack" aria-labelledby="viz-h">
+      <h2 id="viz-h" class="om-h3">Data visualization palettes</h2>
+      {
+        ['categorical', 'sequential', 'diverging'].map((k) => (
+          <div class="om-stack om-stack--tight">
+            <h3 class="om-h6">{k}</h3>
+            <div
+              class="ramp"
+              style={`grid-template-columns: repeat(${k === 'categorical' ? 8 : 7}, minmax(0, 1fr))`}
+            >
+              {Array.from({ length: k === 'categorical' ? 8 : 7 }, (_, i) => i + 1).map((i) => (
+                <div
+                  class="ramp__step"
+                  style={`background: var(--om-color-dataviz-${k}-${i}); color: var(--om-color-surface-page); mix-blend-mode: normal`}
+                >
+                  <span style="background: var(--om-color-surface-page); color: var(--om-color-text-primary); padding: 0 var(--om-space-1)">
+                    {i}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+      <p class="om-caption">
+        Categorical colours are ≥3:1 against surfaces and ≥10 ΔE₂₀₀₀ apart, and must still be paired
+        with labels, markers or dashes.
+      </p>
+    </section>
+  </div>
+</Base>

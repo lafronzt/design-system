@@ -1,0 +1,20 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const entry = (await getEntry('brand', '01-philosophy'))!;
+const { Content } = await render(entry);
+---
+
+<Base
+  title="Philosophy"
+  description="Maximalist in expression. Modernist in structure. Engineer in execution."
+>
+  <div class="om-container om-container--wide om-stack om-stack--loose">
+    <header class="om-stack">
+      <p class="om-overline">Foundations</p><p class="om-display" style="max-inline-size:12ch">
+        Orchestral Modernism
+      </p>
+    </header>
+    <article class="prose prose--wide"><Content /></article>
+  </div>
+</Base>

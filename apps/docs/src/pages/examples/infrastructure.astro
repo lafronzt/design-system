@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import App from '../../examples/InfraApp';
+---
+
+<Base
+  title="Infrastructure monitoring dashboard"
+  theme="engineering"
+  bare
+  description="A working example in the engineering theme."
+>
+  <nav
+    class="om-container om-container--wide"
+    aria-label="Example navigation"
+    style="padding-block: var(--om-space-3)"
+  >
+    <a class="om-link om-caption" href="/examples">← All examples</a>
+    <span class="om-caption"
+      >· Infrastructure monitoring dashboard (interactive example, engineering theme)</span
+    >
+  </nav>
+  <App client:load />
+</Base>

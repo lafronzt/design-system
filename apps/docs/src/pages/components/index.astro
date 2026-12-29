@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import { components, groups } from '../../data/components';
+---
+
+<Base
+  title="Components"
+  description="Accessible, themeable components: CSS-first with React adapters."
+>
+  <div class="om-container om-container--wide om-stack om-stack--loose">
+    <header class="om-stack">
+      <p class="om-overline">Build</p>
+      <h1>Components</h1>
+      <p class="om-body-lg prose">
+        {components.length} components. Everything works with core CSS (<code>.om-*</code> classes); behaviour-heavy
+        parts are provided by Radix through <code>@lafronzt/react</code>. Each page lists keyboard
+        behaviour and accessibility notes.
+      </p>
+    </header>
+    {
+      groups.map((g) => (
+        <section class="om-stack" aria-labelledby={`g-${g.replace(/\W/g, '')}`}>
+          <h2 id={`g-${g.replace(/\W/g, '')}`} class="om-h3">
+            {g}
+          </h2>
+          <div class="om-grid om-grid--auto">
+            {components
+              .filter((c) => c.group === g)
+              .map((c) => (
+                <article class="om-card om-card--interactive">
+                  <h3 class="om-card__title">
+                    <a class="om-link" href={`/components/${c.slug}`}>
+                      {c.name}
+                    </a>
+                  </h3>
+                  <p>{c.summary}</p>
+                  <div class="om-cluster">
+                    <span class="om-badge">{c.role}</span>
+                    <span
+                      class={
+                        c.support === 'css-only'
+                          ? 'om-badge om-badge--success'
+                          : 'om-badge om-badge--info'
+                      }
+                    >
+                      {c.support === 'css-only' ? 'CSS-only' : 'Needs JS'}
+                    </span>
+                  </div>
+                </article>
+              ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>

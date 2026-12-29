@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+const themes = [
+  {
+    key: 'editorial',
+    name: 'Editorial',
+    use: 'tylerlafronz.com, portfolio, essays, résumé, talks',
+    how: 'Oxblood and parchment (walnut in dark). Fraunces headings, generous whitespace, expressive composition. La Fronz Red stays available for signature elements.',
+  },
+  {
+    key: 'engineering',
+    name: 'Engineering',
+    use: 'CloudyByte, GracefulInfra, dashboards, developer tools, technical docs',
+    how: 'Midnight petrol and carbon, restrained brass, Plex Sans headings, 32px controls, higher density.',
+  },
+  {
+    key: 'institutional',
+    name: 'Institutional',
+    use: 'NYC Affordability, civic technology, calculators, policy and research',
+    how: 'Heritage olive and parchment, authoritative serif headings, 19px body, accessible charts.',
+  },
+];
+---
+
+<Base
+  title="Themes"
+  description="Editorial, Engineering and Institutional: one foundation, three voices."
+>
+  <div class="om-container om-container--wide om-stack om-stack--loose">
+    <header class="om-stack">
+      <p class="om-overline">Foundations</p><h1>Themes</h1>
+      <p class="om-body-lg prose">
+        Themes override <em>semantic</em> tokens (colour, density, shape, type families). Components are
+        written once. Colour mode (light/dark) is independent of theme. The panels below follow the mode
+        you choose in the header.
+      </p>
+    </header>
+    {
+      themes.map((t) => (
+        <section class="om-stack" aria-labelledby={`t-${t.key}`}>
+          <div class="om-grid">
+            <div class="om-stack om-stack--tight" style="--om-span-md: 4">
+              <>
+                <h2 id={`t-${t.key}`} class="om-h3">
+                  {t.name}
+                </h2>
+                <p>
+                  <strong>For:</strong> {t.use}
+                </p>
+                <p>{t.how}</p>
+                <p class="om-caption">
+                  <code>data-theme="{t.key}"</code>
+                </p>
+              </>
+            </div>
+            <div
+              class="theme-panel om-stack"
+              style="--om-span-md: 8"
+              data-theme={t.key}
+              data-sync-mode
+            >
+              <p class="om-overline">{t.name} preview</p>
+              <h3 class="om-h2">A headline in this theme</h3>
+              <p>
+                Body copy, a <a href="#themes">link</a>, and controls share one set of components.
+              </p>
+              <div class="om-cluster">
+                <>
+                  <button class="om-button" type="button">
+                    Primary
+                  </button>
+                  <button class="om-button om-button--secondary" type="button">
+                    Secondary
+                  </button>
+                  <button class="om-button om-button--ghost" type="button">
+                    Ghost
+                  </button>
+                  <span class="om-badge om-badge--success">Healthy</span>
+                  <span class="om-badge om-badge--accent">Accent</span>
+                </>
+              </div>
+              <div class="om-field">
+                <>
+                  <label class="om-field__label" for={`in-${t.key}`}>
+                    Field
+                  </label>
+                  <input class="om-input" id={`in-${t.key}`} placeholder="Type here" />
+                </>
+              </div>
+              <div class="om-alert om-alert--info" role="note">
+                <>
+                  <span class="om-alert__icon" aria-hidden="true">
+                    i
+                  </span>
+                  <div class="om-alert__body">
+                    <>
+                      <p class="om-alert__title">Information</p>
+                      <p>Status uses an icon and text.</p>
+                    </>
+                  </div>
+                </>
+              </div>
+              <div class="om-table-wrap">
+                <table class="om-table om-table--compact">
+                  <>
+                    <caption class="om-visually-hidden">{t.name} table sample</caption>
+                    <thead>
+                      <tr>
+                        <>
+                          <th scope="col">Item</th>
+                          <th scope="col" class="om-num">
+                            Value
+                          </th>
+                        </>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <>
+                        <tr>
+                          <>
+                            <th scope="row">Density</th>
+                            <td class="om-num">tuned</td>
+                          </>
+                        </tr>
+                        <tr>
+                          <>
+                            <th scope="row">Radius</th>
+                            <td class="om-num">2–4px</td>
+                          </>
+                        </tr>
+                      </>
+                    </tbody>
+                  </>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      ))
+    }
+    <section class="om-stack" aria-labelledby="how">
+      <h2 id="how" class="om-h3">How theming works</h2>
+      <pre
+        tabindex="0"><code>{`<html data-theme="engineering" data-mode="dark">   <!-- both on the same element -->
+
+/* tokens recompute wherever the attributes appear, so you can scope a region */
+<section data-theme="institutional" data-mode="light">…</section>`}</code></pre>
+      <p class="prose">
+        Omit <code>data-mode</code> to follow the operating system. Components read <code
+          >--om-color-*</code
+        >, <code>--om-density-*</code>, <code>--om-shape-*</code> — never theme names.
+      </p>
+    </section>
+  </div>
+</Base>

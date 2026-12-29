@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Playground from '../components/Playground';
+---
+
+<Base title="Playground" description="Tweak component props and copy the JSX.">
+  <div class="om-container om-container--wide om-stack om-stack--loose">
+    <header class="om-stack">
+      <p class="om-overline">Build</p><h1>Playground</h1>
+      <p class="om-body-lg prose">
+        Change props, see the live component in the current theme and mode, and copy the code. Try
+        switching theme and mode in the header.
+      </p>
+    </header>
+    <Playground client:load />
+  </div>
+</Base>

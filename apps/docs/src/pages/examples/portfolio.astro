@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import App from '../../examples/PortfolioApp';
+---
+
+<Base
+  title="Editorial portfolio"
+  theme="editorial"
+  bare
+  description="A working example in the editorial theme."
+>
+  <nav
+    class="om-container om-container--wide"
+    aria-label="Example navigation"
+    style="padding-block: var(--om-space-3)"
+  >
+    <a class="om-link om-caption" href="/examples">← All examples</a>
+    <span class="om-caption">· Editorial portfolio (interactive example, editorial theme)</span>
+  </nav>
+  <App client:load />
+</Base>
