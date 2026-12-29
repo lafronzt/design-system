@@ -1,0 +1,25 @@
+{
+  "name": "@lafronzt/tailwind",
+  "version": "0.1.0",
+  "description": "Optional Tailwind CSS v4 theme mapping for Orchestral Modernism tokens.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lafronzt/design-system.git",
+    "directory": "packages/tailwind"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./dist/theme.css",
+    "./theme.css": "./dist/theme.css",
+    "./package.json": "./package.json"
+  }
+}

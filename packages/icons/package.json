@@ -1,0 +1,33 @@
+{
+  "name": "@lafronzt/icons",
+  "version": "0.1.0",
+  "description": "Curated Lucide icon set as framework-independent SVG strings.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lafronzt/design-system.git",
+    "directory": "packages/icons"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./sprite.svg": "./dist/sprite.svg",
+    "./package.json": "./package.json"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.96.0"
+  }
+}
