@@ -1,0 +1,34 @@
+{
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "instant": {
+        "$value": "0ms"
+      },
+      "fast": {
+        "$value": "120ms"
+      },
+      "base": {
+        "$value": "200ms"
+      },
+      "slow": {
+        "$value": "320ms"
+      },
+      "deliberate": {
+        "$value": "480ms"
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": [0.2, 0, 0, 1]
+      },
+      "enter": {
+        "$value": [0, 0, 0, 1]
+      },
+      "exit": {
+        "$value": [0.4, 0, 1, 1]
+      }
+    }
+  }
+}

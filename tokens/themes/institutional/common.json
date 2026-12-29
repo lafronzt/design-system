@@ -1,0 +1,41 @@
+{
+  "$description": "Institutional: authoritative, structured, high legibility.",
+  "type": {
+    "family": {
+      "$type": "fontFamily",
+      "heading": {
+        "$value": "{font.family.serif}"
+      },
+      "display": {
+        "$value": "{font.family.serif}"
+      }
+    },
+    "body": {
+      "size": {
+        "$value": "{font.size.lg}",
+        "$type": "dimension"
+      }
+    }
+  },
+  "density": {
+    "$type": "dimension",
+    "control-md": {
+      "$value": "{size.target-comfortable}"
+    },
+    "section": {
+      "$value": "{space.16}"
+    },
+    "inset-card": {
+      "$value": "{space.6}"
+    }
+  },
+  "shape": {
+    "$type": "dimension",
+    "control": {
+      "$value": "{radius.sm}"
+    },
+    "container": {
+      "$value": "{radius.sm}"
+    }
+  }
+}

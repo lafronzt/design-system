@@ -1,0 +1,515 @@
+{
+  "type": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": "{font.family.serif}"
+      },
+      "heading": {
+        "$value": "{font.family.serif}"
+      },
+      "body": {
+        "$value": "{font.family.sans}"
+      },
+      "ui": {
+        "$value": "{font.family.sans}"
+      },
+      "code": {
+        "$value": "{font.family.mono}"
+      }
+    },
+    "display": {
+      "family": {
+        "$value": "{type.family.display}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "{font.size.7xl}",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": "{font.weight.medium}",
+        "$type": "fontWeight"
+      },
+      "leading": {
+        "$value": "{font.line-height.none}",
+        "$type": "number"
+      },
+      "tracking": {
+        "$value": "{font.tracking.tighter}",
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    },
+    "h1": {
+      "family": {
+        "$value": "{type.family.heading}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "{font.size.5xl}",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": "{font.weight.medium}",
+        "$type": "fontWeight"
+      },
+      "leading": {
+        "$value": "{font.line-height.tight}",
+        "$type": "number"
+      },
+      "tracking": {
+        "$value": "{font.tracking.tight}",
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    },
+    "h2": {
+      "family": {
+        "$value": "{type.family.heading}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "{font.size.4xl}",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": "{font.weight.medium}",
+        "$type": "fontWeight"
+      },
+      "leading": {
+        "$value": "{font.line-height.tight}",
+        "$type": "number"
+      },
+      "tracking": {
+        "$value": "{font.tracking.tight}",
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    },
+    "h3": {
+      "family": {
+        "$value": "{type.family.heading}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "{font.size.3xl}",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": "{font.weight.medium}",
+        "$type": "fontWeight"
+      },
+      "leading": {
+        "$value": "{font.line-height.snug}",
+        "$type": "number"
+      },
+      "tracking": {
+        "$value": "{font.tracking.tight}",
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    },
+    "h4": {
+      "family": {
+        "$value": "{type.family.heading}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "{font.size.2xl}",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": "{font.weight.medium}",
+        "$type": "fontWeight"
+      },
+      "leading": {
+        "$value": "{font.line-height.snug}",
+        "$type": "number"
+      },
+      "tracking": {
+        "$value": "{font.tracking.normal}",
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    },
+    "h5": {
+      "family": {
+        "$value": "{type.family.heading}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "{font.size.xl}",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": "{font.weight.semibold}",
+        "$type": "fontWeight"
+      },
+      "leading": {
+        "$value": "{font.line-height.snug}",
+        "$type": "number"
+      },
+      "tracking": {
+        "$value": "{font.tracking.normal}",
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    },
+    "h6": {
+      "family": {
+        "$value": "{type.family.heading}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "{font.size.lg}",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": "{font.weight.semibold}",
+        "$type": "fontWeight"
+      },
+      "leading": {
+        "$value": "{font.line-height.snug}",
+        "$type": "number"
+      },
+      "tracking": {
+        "$value": "{font.tracking.normal}",
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    },
+    "body-lg": {
+      "family": {
+        "$value": "{type.family.body}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "{font.size.lg}",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": "{font.weight.regular}",
+        "$type": "fontWeight"
+      },
+      "leading": {
+        "$value": "{font.line-height.relaxed}",
+        "$type": "number"
+      },
+      "tracking": {
+        "$value": "{font.tracking.normal}",
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    },
+    "body": {
+      "family": {
+        "$value": "{type.family.body}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "{font.size.base}",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": "{font.weight.regular}",
+        "$type": "fontWeight"
+      },
+      "leading": {
+        "$value": "{font.line-height.relaxed}",
+        "$type": "number"
+      },
+      "tracking": {
+        "$value": "{font.tracking.normal}",
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    },
+    "body-sm": {
+      "family": {
+        "$value": "{type.family.body}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "{font.size.sm}",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": "{font.weight.regular}",
+        "$type": "fontWeight"
+      },
+      "leading": {
+        "$value": "{font.line-height.normal}",
+        "$type": "number"
+      },
+      "tracking": {
+        "$value": "{font.tracking.normal}",
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    },
+    "label": {
+      "family": {
+        "$value": "{type.family.ui}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "{font.size.sm}",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": "{font.weight.medium}",
+        "$type": "fontWeight"
+      },
+      "leading": {
+        "$value": "{font.line-height.snug}",
+        "$type": "number"
+      },
+      "tracking": {
+        "$value": "{font.tracking.wide}",
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    },
+    "caption": {
+      "family": {
+        "$value": "{type.family.ui}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "{font.size.xs}",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": "{font.weight.regular}",
+        "$type": "fontWeight"
+      },
+      "leading": {
+        "$value": "{font.line-height.normal}",
+        "$type": "number"
+      },
+      "tracking": {
+        "$value": "{font.tracking.wide}",
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    },
+    "overline": {
+      "family": {
+        "$value": "{type.family.ui}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "{font.size.xs}",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": "{font.weight.semibold}",
+        "$type": "fontWeight"
+      },
+      "leading": {
+        "$value": "{font.line-height.snug}",
+        "$type": "number"
+      },
+      "tracking": {
+        "$value": "{font.tracking.widest}",
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    },
+    "code": {
+      "family": {
+        "$value": "{type.family.code}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "{font.size.sm}",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": "{font.weight.regular}",
+        "$type": "fontWeight"
+      },
+      "leading": {
+        "$value": "{font.line-height.normal}",
+        "$type": "number"
+      },
+      "tracking": {
+        "$value": "{font.tracking.normal}",
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    },
+    "metric": {
+      "family": {
+        "$value": "{type.family.code}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "{font.size.4xl}",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": "{font.weight.medium}",
+        "$type": "fontWeight"
+      },
+      "leading": {
+        "$value": "{font.line-height.none}",
+        "$type": "number"
+      },
+      "tracking": {
+        "$value": "{font.tracking.tight}",
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    }
+  },
+  "reading": {
+    "comfortable": {
+      "leading": {
+        "$value": "{font.line-height.loose}",
+        "$type": "number"
+      },
+      "tracking": {
+        "$value": 0.03,
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      },
+      "word-spacing": {
+        "$value": 0.1,
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    }
+  },
+  "density": {
+    "$type": "dimension",
+    "control-sm": {
+      "$value": "{size.target-min}"
+    },
+    "control-md": {
+      "$value": "{size.target-comfortable}"
+    },
+    "control-lg": {
+      "$value": "{space.12}"
+    },
+    "inset-control-x": {
+      "$value": "{space.4}"
+    },
+    "inset-control-y": {
+      "$value": "{space.2}"
+    },
+    "inset-card": {
+      "$value": "{space.6}"
+    },
+    "inset-cell-x": {
+      "$value": "{space.4}"
+    },
+    "inset-cell-y": {
+      "$value": "{space.3}"
+    },
+    "stack-tight": {
+      "$value": "{space.2}"
+    },
+    "stack-default": {
+      "$value": "{space.4}"
+    },
+    "stack-loose": {
+      "$value": "{space.8}"
+    },
+    "section": {
+      "$value": "{space.20}"
+    },
+    "gutter": {
+      "$value": "{space.6}"
+    }
+  },
+  "shape": {
+    "$type": "dimension",
+    "control": {
+      "$value": "{radius.md}"
+    },
+    "container": {
+      "$value": "{radius.lg}"
+    },
+    "subtle": {
+      "$value": "{radius.sm}"
+    },
+    "rule-width": {
+      "$value": "{border.width.hairline}"
+    },
+    "accent-width": {
+      "$value": "{border.width.heavy}"
+    }
+  },
+  "focus": {
+    "width": {
+      "$value": "{border.width.regular}",
+      "$type": "dimension"
+    },
+    "offset": {
+      "$value": "{border.width.regular}",
+      "$type": "dimension"
+    }
+  },
+  "transition": {
+    "duration": {
+      "$type": "duration",
+      "micro": {
+        "$value": "{motion.duration.fast}"
+      },
+      "standard": {
+        "$value": "{motion.duration.base}"
+      },
+      "expressive": {
+        "$value": "{motion.duration.slow}"
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": "{motion.easing.standard}"
+      },
+      "enter": {
+        "$value": "{motion.easing.enter}"
+      },
+      "exit": {
+        "$value": "{motion.easing.exit}"
+      }
+    }
+  }
+}

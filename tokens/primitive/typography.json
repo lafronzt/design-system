@@ -1,0 +1,176 @@
+{
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "serif": {
+        "$value": "'Fraunces Variable', Fraunces, 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif"
+      },
+      "sans": {
+        "$value": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif"
+      },
+      "mono": {
+        "$value": "'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "semibold": {
+        "$value": 600
+      },
+      "bold": {
+        "$value": 700
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "$extensions": {
+        "om.fluid-viewport": {
+          "min": "22.5rem",
+          "max": "80rem"
+        }
+      },
+      "2xs": {
+        "$value": "0.75rem"
+      },
+      "xs": {
+        "$value": "0.8125rem"
+      },
+      "sm": {
+        "$value": "0.875rem"
+      },
+      "base": {
+        "$value": "1rem"
+      },
+      "lg": {
+        "$value": "1.1875rem",
+        "$extensions": {
+          "om.fluid": {
+            "min": "1.0625rem"
+          }
+        }
+      },
+      "xl": {
+        "$value": "1.375rem",
+        "$extensions": {
+          "om.fluid": {
+            "min": "1.1875rem"
+          }
+        }
+      },
+      "2xl": {
+        "$value": "1.75rem",
+        "$extensions": {
+          "om.fluid": {
+            "min": "1.375rem"
+          }
+        }
+      },
+      "3xl": {
+        "$value": "2.25rem",
+        "$extensions": {
+          "om.fluid": {
+            "min": "1.625rem"
+          }
+        }
+      },
+      "4xl": {
+        "$value": "3rem",
+        "$extensions": {
+          "om.fluid": {
+            "min": "2rem"
+          }
+        }
+      },
+      "5xl": {
+        "$value": "4rem",
+        "$extensions": {
+          "om.fluid": {
+            "min": "2.5rem"
+          }
+        }
+      },
+      "6xl": {
+        "$value": "5.5rem",
+        "$extensions": {
+          "om.fluid": {
+            "min": "3.25rem"
+          }
+        }
+      },
+      "7xl": {
+        "$value": "7.5rem",
+        "$extensions": {
+          "om.fluid": {
+            "min": "4rem"
+          }
+        }
+      }
+    },
+    "line-height": {
+      "$type": "number",
+      "none": {
+        "$value": 1
+      },
+      "tight": {
+        "$value": 1.1
+      },
+      "snug": {
+        "$value": 1.25
+      },
+      "normal": {
+        "$value": 1.5
+      },
+      "relaxed": {
+        "$value": 1.65
+      },
+      "loose": {
+        "$value": 1.8
+      }
+    },
+    "tracking": {
+      "$type": "number",
+      "tighter": {
+        "$value": -0.03,
+        "$extensions": {
+          "om.unit": "em"
+        }
+      },
+      "tight": {
+        "$value": -0.015,
+        "$extensions": {
+          "om.unit": "em"
+        }
+      },
+      "normal": {
+        "$value": 0,
+        "$extensions": {
+          "om.unit": "em"
+        }
+      },
+      "wide": {
+        "$value": 0.02,
+        "$extensions": {
+          "om.unit": "em"
+        }
+      },
+      "wider": {
+        "$value": 0.06,
+        "$extensions": {
+          "om.unit": "em"
+        }
+      },
+      "widest": {
+        "$value": 0.14,
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    }
+  }
+}

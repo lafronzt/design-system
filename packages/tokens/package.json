@@ -1,0 +1,37 @@
+{
+  "name": "@lafronzt/tokens",
+  "version": "0.1.0",
+  "description": "Orchestral Modernism design tokens (DTCG source, generated CSS/JS/TS/JSON).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lafronzt/design-system.git",
+    "directory": "packages/tokens"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/js/tokens.d.ts",
+      "default": "./dist/js/tokens.js"
+    },
+    "./css": "./dist/css/tokens.css",
+    "./css/base.css": "./dist/css/base.css",
+    "./css/tokens.css": "./dist/css/tokens.css",
+    "./css/theme-editorial.css": "./dist/css/theme-editorial.css",
+    "./css/theme-engineering.css": "./dist/css/theme-engineering.css",
+    "./css/theme-institutional.css": "./dist/css/theme-institutional.css",
+    "./json": "./dist/json/tokens.json",
+    "./json/css-variables.json": "./dist/json/css-variables.json",
+    "./dtcg/*": "./dist/dtcg/*",
+    "./ts": "./dist/ts/tokens.ts",
+    "./package.json": "./package.json"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "opacity": {
+    "$type": "number",
+    "disabled": {
+      "$value": 0.5
+    },
+    "subtle": {
+      "$value": 0.08
+    },
+    "muted": {
+      "$value": 0.6
+    },
+    "scrim": {
+      "$value": 0.6
+    }
+  }
+}

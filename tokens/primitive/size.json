@@ -1,0 +1,27 @@
+{
+  "size": {
+    "$type": "dimension",
+    "target-min": {
+      "$value": "24px",
+      "$description": "WCAG 2.2 SC 2.5.8 minimum pointer target."
+    },
+    "target-comfortable": {
+      "$value": "44px",
+      "$description": "Comfortable touch target (SC 2.5.5 AAA level)."
+    },
+    "icon": {
+      "sm": {
+        "$value": "16px"
+      },
+      "md": {
+        "$value": "20px"
+      },
+      "lg": {
+        "$value": "24px"
+      },
+      "xl": {
+        "$value": "32px"
+      }
+    }
+  }
+}

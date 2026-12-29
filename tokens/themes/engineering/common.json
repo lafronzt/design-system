@@ -1,0 +1,106 @@
+{
+  "$description": "Engineering: functional, dense, sans/mono-led.",
+  "type": {
+    "family": {
+      "$type": "fontFamily",
+      "heading": {
+        "$value": "{font.family.sans}"
+      },
+      "display": {
+        "$value": "{font.family.serif}"
+      }
+    },
+    "h1": {
+      "weight": {
+        "$value": "{font.weight.semibold}",
+        "$type": "fontWeight"
+      },
+      "size": {
+        "$value": "{font.size.4xl}",
+        "$type": "dimension"
+      },
+      "tracking": {
+        "$value": "{font.tracking.tight}",
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
+      }
+    },
+    "h2": {
+      "weight": {
+        "$value": "{font.weight.semibold}",
+        "$type": "fontWeight"
+      },
+      "size": {
+        "$value": "{font.size.3xl}",
+        "$type": "dimension"
+      }
+    },
+    "h3": {
+      "weight": {
+        "$value": "{font.weight.semibold}",
+        "$type": "fontWeight"
+      },
+      "size": {
+        "$value": "{font.size.2xl}",
+        "$type": "dimension"
+      }
+    },
+    "h4": {
+      "weight": {
+        "$value": "{font.weight.semibold}",
+        "$type": "fontWeight"
+      },
+      "size": {
+        "$value": "{font.size.xl}",
+        "$type": "dimension"
+      }
+    }
+  },
+  "density": {
+    "$type": "dimension",
+    "control-md": {
+      "$value": "{space.8}"
+    },
+    "control-lg": {
+      "$value": "{space.10}"
+    },
+    "inset-control-x": {
+      "$value": "{space.3}"
+    },
+    "inset-control-y": {
+      "$value": "{space.1}"
+    },
+    "inset-card": {
+      "$value": "{space.4}"
+    },
+    "inset-cell-x": {
+      "$value": "{space.3}"
+    },
+    "inset-cell-y": {
+      "$value": "{space.2}"
+    },
+    "stack-default": {
+      "$value": "{space.3}"
+    },
+    "stack-loose": {
+      "$value": "{space.6}"
+    },
+    "section": {
+      "$value": "{space.12}"
+    },
+    "gutter": {
+      "$value": "{space.4}"
+    }
+  },
+  "shape": {
+    "$type": "dimension",
+    "control": {
+      "$value": "{radius.sm}"
+    },
+    "container": {
+      "$value": "{radius.md}"
+    }
+  }
+}

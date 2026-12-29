@@ -1,0 +1,353 @@
+{
+  "$description": "Declared foreground/background pairs verified for every theme x mode. kind: text=4.5, large=3, ui=3 (WCAG 2.2 SC 1.4.3 / 1.4.11). Add a pair here whenever a component uses a new combination.",
+  "thresholds": {
+    "text": 4.5,
+    "large": 3,
+    "ui": 3
+  },
+  "pairs": [
+    {
+      "fg": "color.text.primary",
+      "bg": [
+        "color.surface.page",
+        "color.surface.raised",
+        "color.surface.sunken",
+        "color.surface.overlay",
+        "color.surface.accent"
+      ],
+      "kind": "text"
+    },
+    {
+      "fg": "color.text.secondary",
+      "bg": [
+        "color.surface.page",
+        "color.surface.raised",
+        "color.surface.sunken",
+        "color.surface.overlay",
+        "color.surface.accent"
+      ],
+      "kind": "text"
+    },
+    {
+      "fg": "color.text.tertiary",
+      "bg": [
+        "color.surface.page",
+        "color.surface.raised",
+        "color.surface.sunken",
+        "color.surface.overlay"
+      ],
+      "kind": "text"
+    },
+    {
+      "fg": "color.text.link",
+      "bg": [
+        "color.surface.page",
+        "color.surface.raised",
+        "color.surface.sunken",
+        "color.surface.overlay",
+        "color.surface.accent"
+      ],
+      "kind": "text"
+    },
+    {
+      "fg": "color.text.link-hover",
+      "bg": ["color.surface.page", "color.surface.raised", "color.surface.sunken"],
+      "kind": "text"
+    },
+    {
+      "fg": "color.text.accent",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "text"
+    },
+    {
+      "fg": "color.text.inverse",
+      "bg": ["color.surface.inverse"],
+      "kind": "text"
+    },
+    {
+      "fg": "color.text.accent-on-inverse",
+      "bg": ["color.surface.inverse"],
+      "kind": "text"
+    },
+    {
+      "fg": "color.action.primary.fg",
+      "bg": [
+        "color.action.primary.bg",
+        "color.action.primary.bg-hover",
+        "color.action.primary.bg-active"
+      ],
+      "kind": "text"
+    },
+    {
+      "fg": "color.action.secondary.fg",
+      "bg": [
+        "color.surface.page",
+        "color.surface.raised",
+        "color.action.secondary.bg-hover",
+        "color.action.secondary.bg-active"
+      ],
+      "kind": "text"
+    },
+    {
+      "fg": "color.action.secondary.border",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.action.ghost.fg",
+      "bg": [
+        "color.surface.page",
+        "color.surface.raised",
+        "color.action.ghost.bg-hover",
+        "color.action.ghost.bg-active"
+      ],
+      "kind": "text"
+    },
+    {
+      "fg": "color.action.danger.fg",
+      "bg": ["color.action.danger.bg", "color.action.danger.bg-hover"],
+      "kind": "text"
+    },
+    {
+      "fg": "color.border.default",
+      "bg": ["color.surface.page", "color.surface.raised", "color.surface.sunken"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.border.strong",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.focus.ring",
+      "bg": [
+        "color.surface.page",
+        "color.surface.raised",
+        "color.surface.sunken",
+        "color.surface.overlay",
+        "color.surface.accent"
+      ],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.selection.fg",
+      "bg": ["color.selection.bg"],
+      "kind": "text"
+    },
+    {
+      "fg": "color.status.success.fg",
+      "bg": ["color.status.success.subtle-bg"],
+      "kind": "text"
+    },
+    {
+      "fg": "color.status.warning.fg",
+      "bg": ["color.status.warning.subtle-bg"],
+      "kind": "text"
+    },
+    {
+      "fg": "color.status.danger.fg",
+      "bg": ["color.status.danger.subtle-bg"],
+      "kind": "text"
+    },
+    {
+      "fg": "color.status.info.fg",
+      "bg": ["color.status.info.subtle-bg"],
+      "kind": "text"
+    },
+    {
+      "fg": "color.status.success.solid",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.status.warning.solid",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.status.danger.solid",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.status.info.solid",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.status.success.on-solid",
+      "bg": ["color.status.success.solid"],
+      "kind": "text"
+    },
+    {
+      "fg": "color.status.warning.on-solid",
+      "bg": ["color.status.warning.solid"],
+      "kind": "text"
+    },
+    {
+      "fg": "color.status.danger.on-solid",
+      "bg": ["color.status.danger.solid"],
+      "kind": "text"
+    },
+    {
+      "fg": "color.status.info.on-solid",
+      "bg": ["color.status.info.solid"],
+      "kind": "text"
+    },
+    {
+      "fg": "color.dataviz.categorical.1",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.dataviz.categorical.2",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.dataviz.categorical.3",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.dataviz.categorical.4",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.dataviz.categorical.5",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.dataviz.categorical.6",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.dataviz.categorical.7",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.dataviz.categorical.8",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.dataviz.axis",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "text"
+    },
+    {
+      "fg": "color.brand.signature.fg",
+      "bg": [
+        "color.brand.signature.bg",
+        "color.brand.signature.bg-hover",
+        "color.brand.signature.bg-active"
+      ],
+      "kind": "text"
+    },
+    {
+      "fg": "color.brand.signature.text",
+      "bg": [
+        "color.surface.page",
+        "color.surface.raised",
+        "color.surface.sunken",
+        "color.surface.overlay",
+        "color.brand.signature.subtle"
+      ],
+      "kind": "text"
+    },
+    {
+      "fg": "color.brand.signature.bg",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.brand.signature.border",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.brand.expression.fg",
+      "bg": [
+        "color.brand.expression.bg",
+        "color.brand.expression.bg-hover",
+        "color.brand.expression.bg-active"
+      ],
+      "kind": "text"
+    },
+    {
+      "fg": "color.brand.expression.text",
+      "bg": [
+        "color.surface.page",
+        "color.surface.raised",
+        "color.surface.sunken",
+        "color.surface.overlay",
+        "color.brand.expression.subtle"
+      ],
+      "kind": "text"
+    },
+    {
+      "fg": "color.brand.expression.bg",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.brand.expression.border",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "ui"
+    }
+  ],
+  "informational": [
+    {
+      "note": "color.text.disabled is exempt from SC 1.4.3 (inactive components). Not asserted.",
+      "fg": "color.text.disabled"
+    },
+    {
+      "note": "Antique Brass (#B58A4B) is never used as small text on light surfaces; asserted below as an expected failure.",
+      "fg": "brand.antique-brass",
+      "bg": ["color.surface.page"]
+    }
+  ],
+  "forbidden": [
+    {
+      "fg": "brand.antique-brass",
+      "bg": ["color.surface.page", "color.surface.raised"],
+      "kind": "text",
+      "modes": ["light"],
+      "note": "Must FAIL 4.5:1; guards the rule 'no brass small text on light'."
+    },
+    {
+      "fg": "color.brand.signature.bg",
+      "bg": [
+        "color.brand.expression.bg",
+        "color.brand.expression.bg-hover",
+        "color.brand.expression.bg-active"
+      ],
+      "kind": "ui",
+      "note": "La Fronz Red and Oxblood are too close in value to separate shapes; must FAIL 3:1. Never place one solid red against the other to convey meaning."
+    },
+    {
+      "fg": "color.brand.signature.text",
+      "bg": [
+        "color.brand.expression.bg",
+        "color.brand.expression.bg-hover",
+        "color.brand.expression.bg-active"
+      ],
+      "kind": "text",
+      "note": "La Fronz Red text on an Oxblood fill must FAIL 4.5:1; never do it."
+    },
+    {
+      "fg": "color.brand.expression.text",
+      "bg": [
+        "color.brand.signature.bg",
+        "color.brand.signature.bg-hover",
+        "color.brand.signature.bg-active"
+      ],
+      "kind": "text",
+      "note": "Oxblood text on a La Fronz Red fill must FAIL 4.5:1; never do it."
+    }
+  ]
+}

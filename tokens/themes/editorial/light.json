@@ -1,0 +1,56 @@
+{
+  "color": {
+    "$type": "color",
+    "surface": {
+      "page": {
+        "$value": "{color.neutral.100}"
+      },
+      "accent": {
+        "$value": "{color.oxblood.50}"
+      }
+    },
+    "text": {
+      "link": {
+        "$value": "{color.oxblood.700}"
+      },
+      "link-hover": {
+        "$value": "{color.oxblood.900}"
+      },
+      "accent": {
+        "$value": "{color.oxblood.700}"
+      }
+    },
+    "action": {
+      "primary": {
+        "bg": {
+          "$value": "{color.oxblood.700}"
+        },
+        "bg-hover": {
+          "$value": "{color.oxblood.800}"
+        },
+        "bg-active": {
+          "$value": "{color.oxblood.900}"
+        }
+      },
+      "secondary": {
+        "fg": {
+          "$value": "{color.oxblood.700}"
+        },
+        "border": {
+          "$value": "{color.oxblood.700}"
+        },
+        "bg-hover": {
+          "$value": "{color.oxblood.50}"
+        },
+        "bg-active": {
+          "$value": "{color.oxblood.100}"
+        }
+      }
+    },
+    "border": {
+      "accent": {
+        "$value": "{color.brass.500}"
+      }
+    }
+  }
+}

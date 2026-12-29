@@ -1,0 +1,22 @@
+{
+  "layout": {
+    "$type": "dimension",
+    "measure-prose": {
+      "$value": "40rem",
+      "$description": "Reading measure, ~66 characters at body size."
+    },
+    "container-narrow": {
+      "$value": "48rem"
+    },
+    "container-content": {
+      "$value": "72rem"
+    },
+    "container-wide": {
+      "$value": "90rem"
+    },
+    "columns": {
+      "$type": "number",
+      "$value": 12
+    }
+  }
+}

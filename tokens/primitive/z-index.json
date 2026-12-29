@@ -1,0 +1,32 @@
+{
+  "z-index": {
+    "$type": "number",
+    "base": {
+      "$value": 0
+    },
+    "raised": {
+      "$value": 10
+    },
+    "sticky": {
+      "$value": 100
+    },
+    "dropdown": {
+      "$value": 200
+    },
+    "overlay": {
+      "$value": 300
+    },
+    "modal": {
+      "$value": 400
+    },
+    "popover": {
+      "$value": 500
+    },
+    "toast": {
+      "$value": 600
+    },
+    "tooltip": {
+      "$value": 700
+    }
+  }
+}

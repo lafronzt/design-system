@@ -1,0 +1,26 @@
+{
+  "$description": "Editorial: generous, expressive, serif-led.",
+  "type": {
+    "family": {
+      "$type": "fontFamily",
+      "heading": {
+        "$value": "{font.family.serif}"
+      },
+      "display": {
+        "$value": "{font.family.serif}"
+      }
+    }
+  },
+  "density": {
+    "$type": "dimension",
+    "section": {
+      "$value": "{space.24}"
+    },
+    "gutter": {
+      "$value": "{space.8}"
+    },
+    "inset-card": {
+      "$value": "{space.8}"
+    }
+  }
+}

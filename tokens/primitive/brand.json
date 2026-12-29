@@ -1,0 +1,42 @@
+{
+  "$description": "The nine brand primitives, exactly as specified (La Fronz Red added in the colour-system change request). Aliases into the ramps; never edit hex here.",
+  "brand": {
+    "$type": "color",
+    "parchment": {
+      "$value": "{color.neutral.100}",
+      "$description": "Parchment #F6F0E5"
+    },
+    "la-fronz-red": {
+      "$value": "{color.fronz.700}",
+      "$description": "La Fronz Red #740000. Canonical primary brand colour and the signature of TylerLaFronz.com: authority, heritage, confidence, professional identity. Provisional until approved."
+    },
+    "oxblood": {
+      "$value": "{color.oxblood.700}",
+      "$description": "Oxblood #681F2D. The expressive red: sophistication, warmth, luxury, editorial expression. Never placed against La Fronz Red where contrast matters."
+    },
+    "carbon": {
+      "$value": "{color.neutral.900}",
+      "$description": "Carbon #231F20"
+    },
+    "antique-brass": {
+      "$value": "{color.brass.500}",
+      "$description": "Antique Brass #B58A4B. Decorative/large display or on dark surfaces only; not small text on light."
+    },
+    "heritage-olive": {
+      "$value": "{color.olive.700}",
+      "$description": "Heritage Olive #4D573A"
+    },
+    "midnight-petrol": {
+      "$value": "{color.petrol.800}",
+      "$description": "Midnight Petrol #253C47"
+    },
+    "warm-stone": {
+      "$value": "{color.neutral.300}",
+      "$description": "Warm Stone #D9CCB8"
+    },
+    "dark-walnut": {
+      "$value": "{color.walnut.900}",
+      "$description": "Dark Walnut #2F271F"
+    }
+  }
+}

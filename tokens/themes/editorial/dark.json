@@ -1,0 +1,65 @@
+{
+  "color": {
+    "$type": "color",
+    "surface": {
+      "page": {
+        "$value": "{color.walnut.900}"
+      },
+      "raised": {
+        "$value": "{color.walnut.800}"
+      },
+      "sunken": {
+        "$value": "{color.walnut.950}"
+      },
+      "overlay": {
+        "$value": "{color.walnut.800}"
+      },
+      "accent": {
+        "$value": "{color.oxblood.950}"
+      }
+    },
+    "text": {
+      "link": {
+        "$value": "{color.brass.300}"
+      },
+      "accent-on-inverse": {
+        "$value": "{color.oxblood.700}"
+      },
+      "link-hover": {
+        "$value": "{color.brass.200}"
+      },
+      "accent": {
+        "$value": "{color.brass.300}"
+      }
+    },
+    "action": {
+      "primary": {
+        "bg": {
+          "$value": "{color.brass.300}"
+        },
+        "bg-hover": {
+          "$value": "{color.brass.200}"
+        },
+        "bg-active": {
+          "$value": "{color.brass.100}"
+        },
+        "fg": {
+          "$value": "{color.neutral.950}"
+        }
+      },
+      "secondary": {
+        "fg": {
+          "$value": "{color.brass.300}"
+        },
+        "border": {
+          "$value": "{color.brass.300}"
+        }
+      }
+    },
+    "border": {
+      "accent": {
+        "$value": "{color.brass.400}"
+      }
+    }
+  }
+}

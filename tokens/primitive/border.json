@@ -1,0 +1,22 @@
+{
+  "border": {
+    "width": {
+      "$type": "dimension",
+      "hairline": {
+        "$value": "1px"
+      },
+      "regular": {
+        "$value": "2px"
+      },
+      "heavy": {
+        "$value": "4px"
+      }
+    },
+    "style": {
+      "solid": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      }
+    }
+  }
+}
