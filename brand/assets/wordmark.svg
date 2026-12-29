@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 96" role="img" aria-labelledby="t">
+  <title id="t">Tyler La Fronz</title>
+  <!-- PROVISIONAL working draft: live text. Outline from licensed font files before distribution. -->
+  <style>
+    .word { font: 500 56px 'Fraunces Variable', Fraunces, Georgia, serif; letter-spacing: -0.015em; fill: #231F20; }
+    @media (prefers-color-scheme: dark) { .word { fill: #F6F0E5; } }
+  </style>
+  <text class="word" x="0" y="60">Tyler La Fronz</text>
+  <rect x="0" y="76" width="160" height="2" fill="#B58A4B" />
+</svg>

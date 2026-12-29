@@ -1,0 +1,16 @@
+---
+title: Composition
+order: 8
+---
+
+# Composition
+
+- **Grid:** 12 columns, 4px spacing base, content widths 48 / 72 / 90rem, prose measure 40rem.
+- **Asymmetry:** align headings to the left column and let supporting content sit offset (e.g. 4/8 or 3/9 splits). Centre only for short, singular statements.
+- **Scale contrast:** pair one very large element with small, quiet text. Avoid three equal-weight tiers.
+- **Rules:** hairline rules separate; a 4px accent rule marks emphasis; a double rule closes a major section (ledger convention).
+- **Ornament:** restrained and structural — rules, numerals, overlines. If removing an ornament changes no meaning _and_ no rhythm, remove it.
+- **Surfaces:** one level of containment. Prefer rules and whitespace to nested cards.
+- **Shadows and radii:** shadows only on overlays; radii 2/4/8px; pills only for avatars and status dots.
+- **Motion:** 120–320ms, standard easing, opacity/transform only; always honour reduced motion.
+- **Density:** Editorial 24–32px section gaps scale to 96px; Engineering control height 32px; Institutional 44px controls.
