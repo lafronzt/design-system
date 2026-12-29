@@ -1,0 +1,46 @@
+# Architecture decision log
+
+Format: ID · decision · why · trade-off. Provisional branding decisions live in `brand/README.md`.
+
+**ADR-001 · pnpm workspaces, no Turborepo.** Six publishable packages plus the docs app and examples, with a linear build graph; `pnpm -r` handles topological order. Turborepo's value is remote caching and task graphs at scale; neither applies yet. Revisit if CI build time exceeds ~5 minutes.
+
+**ADR-002 · Style Dictionary 5 for token generation.** Maintained, DTCG-native, supports reference-preserving CSS output (`outputReferences`). Source of truth is `tokens/**/*.json`; `packages/*/dist` is generated and ignored by git.
+
+**ADR-003 · Fluid type via `$extensions`.** DTCG `dimension` cannot express `clamp()`. Tokens store the desktop size as `$value` and the mobile size in `$extensions["om.fluid"]`; a custom transform emits `clamp()`.
+
+**ADR-004 · Themes are semantic-token overrides.** Three themes × two modes are selected by `data-theme` / `data-mode` attributes. Components only read semantic/component tokens. A validator enforces light/dark parity of the _base_ semantic tokens; a theme may override only one mode, so per-theme parity is deliberately not required (the contrast report still checks every theme × mode).
+
+**ADR-005 · Core is CSS-first.** `@lafronzt/core` ships layered CSS (`@layer om.reset, om.tokens, om.base, om.layout, om.components, om.utilities`) with BEM-style `.om-*` classes. React adds behaviour via Radix primitives (`radix-ui`), not a re-implementation of accessibility logic. Non-React consumers get CSS-only components (native `<dialog>`, `<details>`, form controls); behaviour-heavy ones (tabs, menus, tooltips) require a headless library or React.
+
+**ADR-006 · Astro for docs.** Static output suits Cloudflare; React islands only where interaction is needed (playground, examples). Documentation proves the core CSS works outside React.
+
+**ADR-007 · Storybook deferred.** The brief lists `apps/storybook`. The docs site already provides component pages, states, and a playground; a second catalog duplicates maintenance. Revisit if consumers need isolated story-driven visual tests. _Deviation from brief; flagged._
+
+**ADR-008 · TypeScript 6.0.x.** `typescript-eslint` currently supports TypeScript < 6.1. Do not bump to TS 7 until it does.
+
+**ADR-009 · Fonts via Fontsource.** Self-hosted, SIL OFL 1.1 (Fraunces, IBM Plex). Licenses copied to `brand/licenses/`.
+
+**ADR-010 · Lucide for icons.** `lucide-react` in React; `@lafronzt/icons` exposes a curated static SVG set for non-React consumers.
+
+**ADR-011 · Visual regression is Chromium-only, locally generated baselines.** Cross-OS text rendering differs; CI should regenerate baselines on Linux via the `update-snapshots` workflow. See limitations.
+
+**ADR-012 · Grid is one column below `md`.** The 12-column grid with 32px gutters cannot fit a 320–375px viewport (11 gutters alone are 352px), which caused horizontal overflow found by the reflow tests. `.om-grid` is single-column by default and 12-column from `md`; use `--om-span-md` / `--om-span-lg` for spans. `.om-grid--auto` is unaffected.
+
+**ADR-013 · The Tailwind bridge removes Tailwind's default colour, radius and shadow scales.** Otherwise `bg-red-500` or `rounded-md` (6px, off our 2/4/8 scale) silently bypass the tokens. Utilities are named for the system (`bg-surface-raised`, `text-ink-primary`, `rounded-control`). Consumers who want the default palette alongside should not use this package. Verified by compiling with real Tailwind v4 in `tests/tailwind.test.ts`.
+
+**ADR-014 · Auto-updating content is opt-in.** The infrastructure example's live refresh is off by default and controlled by a labelled switch (WCAG 2.2.2 Pause, Stop, Hide). Its data is a seeded simulation and is labelled as simulated.
+
+**ADR-015 · Scrollable regions are keyboard-focusable and named.** Tables and code blocks that can scroll get `tabindex="0"`; tables also get `role="region"` with a unique name. Found by axe (`scrollable-region-focusable`, `landmark-unique`) across the matrix.
+
+**ADR-016 · Charts are dependency-free SVG with text alternatives.** The examples draw SVG from tokens (so they follow theme and mode) and always offer a data table or a descriptive `<desc>`; colour is never the only encoding (dashes, direct labels). A chart library was not justified for three demonstrations.
+
+**ADR-017 · Markdown task-list labelling is done by a page script, not a rehype plugin.** Astro 7's default Markdown processor needs an extra package for rehype plugins; a six-line script on the one page that needs it keeps dependencies minimal. Trade-off: those checkboxes are unnamed until JavaScript runs.
+
+**ADR-018 · La Fronz Red joins as the canonical primary; Oxblood becomes the expression.** Colour-system change request: add `#740000` as a ninth brand primitive (`color.fronz` ramp, anchor exact at 700; existing ramps are byte-identical). _La Fronz Red is the signature; Oxblood is the expression._ Implementation, without new themes or duplicated components:
+
+- **Base (no `data-theme`) is the personal/professional identity**, so its primary actions, links and accents moved from Oxblood to La Fronz Red. Editorial now overrides them back to Oxblood explicitly (and its existing brass dark-mode actions are pinned), so **Editorial's resolved colours are unchanged** (verified by snapshotting every `--om-color-*` per theme × mode before and after). Engineering and Institutional dark previously inherited a red `accent-on-inverse` from the base; that is now Petrol / Olive, matching their identities.
+- **Both reds exist in every theme** via semantic `color.brand.{signature,expression}.{bg,bg-hover,bg-active,fg,text,subtle,border}`, defined once in the base light/dark files. Badge gained `signature` / `expression` tones from these; no component was duplicated.
+- **Dark mode** uses lighter steps (La Fronz 200/300, Oxblood 200/300). Contrast checks forced two corrections (text on raised surfaces needs step 200; borders need step 300).
+- **The reds are never used against each other.** `tokens/contrast-pairs.json` asserts the pairs that must _fail_ (solid on solid, red text on the other red's fill) in every theme and mode, alongside 192 positive brand checks.
+- **Data visualisation is unchanged** (categorical and diverging keep Oxblood) so no chart carries both reds and the validated palette stays valid.
+- Trade-off: defaulting the base to La Fronz Red changes the look of any consumer that used the un-themed default; themed consumers are unaffected. Token mapping is _Proposed_ until approved (`brand/README.md` item 6). Storybook, named in the change request, does not exist (ADR-007), so it is not updated.
