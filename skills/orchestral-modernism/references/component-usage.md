@@ -1,0 +1,31 @@
+# Component usage
+
+Import styles once; React components apply the same `.om-*` classes that plain HTML can use.
+
+| Component                  | React                                                                         | CSS class (core)                                                     | Key rules                                       |
+| -------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------- |
+| Button                     | `<Button variant size loading leadingIcon>`                                   | `.om-button[--secondary                                              | --ghost                                         | --danger][--sm  | --lg]`                                           | One primary per view; verb+object label; `loading` sets aria-busy |
+| Icon button                | `<IconButton label icon>`                                                     | `.om-button--icon`                                                   | `label` required                                |
+| Link                       | `<Link external>`                                                             | `.om-link` / bare `<a>`                                              | Underlined; external adds hint                  |
+| Input/Textarea/Select      | `<Input mono>`, `<Textarea>`, `<Select options>`                              | `.om-input .om-textarea .om-select`                                  | Wrap in `FormField`; never placeholder-as-label |
+| Checkbox/Radio/Switch      | `<Checkbox label>`, `<RadioGroup><RadioItem/></RadioGroup>`, `<Switch label>` | `.om-checkbox .om-radio .om-switch`                                  | Switch = immediate effect; checkbox = submitted |
+| FormField                  | `<FormField label hint error required>{(p)=>…}</FormField>`                   | `.om-field`                                                          | Wires id/aria                                   |
+| Card                       | `<Card variant interactive>`                                                  | `.om-card[--accent                                                   | --flat                                          | --interactive]` | One level; set heading level with `CardTitle as` |
+| Badge                      | `<Badge tone>`                                                                | `.om-badge--*`                                                       | Text always present                             |
+| Alert                      | `<Alert tone title>`                                                          | `.om-alert--*`                                                       | danger/warning assertive; others polite         |
+| Dialog                     | `<Dialog trigger title description actions>`                                  | `.om-dialog__*` (also native `<dialog class="om-dialog__content">`)  | Requires title; Esc closes                      |
+| Tooltip                    | `<Tooltip content>`                                                           | `.om-tooltip`                                                        | Supplementary only                              |
+| Tabs                       | `<Tabs label items>`                                                          | `.om-tabs__*`                                                        | Peer views, not page navigation                 |
+| Accordion                  | `<Accordion type items>`                                                      | `.om-accordion*` (or `<details>`)                                    |                                                 |
+| Dropdown menu              | `<DropdownMenu trigger items>`                                                | `.om-menu__*`                                                        | Actions, not navigation                         |
+| Navigation                 | `<Navigation aria-label items>`                                               | `.om-nav*`                                                           | `current` → aria-current                        |
+| Breadcrumbs / Pagination   | `<Breadcrumbs>`, `<Pagination>`                                               | `.om-breadcrumbs .om-pagination`                                     |                                                 |
+| Table                      | `<Table caption>`                                                             | `.om-table[--hover                                                   | --striped                                       | --compact       | --sticky]`                                       | `th scope`; `.om-num` for numbers                                 |
+| Metric                     | `<Metric label value unit delta trend>`                                       | `.om-stat`                                                           | Delta described in words                        |
+| Progress                   | `<Progress label value>`                                                      | `.om-progress`                                                       | Named                                           |
+| Skeleton / Loading / Empty | `<Skeleton>`, `<LoadingState>`, `<EmptyState>`                                | `.om-skeleton .om-loading .om-empty`                                 | Pair skeleton with status text                  |
+| Layout                     | `Container Grid GridItem Stack Cluster Divider PageShell`                     | `.om-container .om-grid .om-stack .om-cluster .om-divider .om-shell` |                                                 |
+
+Non-React: CSS-only components are Button, Link, form controls, Card, Badge, Alert, Table, Metric, Progress, Skeleton, Empty, Nav, Breadcrumbs, Pagination, Accordion (`<details>`), Dialog (`<dialog>`). Tabs/Menu/Tooltip/Select-listbox need React (Radix) or your own headless implementation.
+
+Decorative vs interactive: only elements that do something get button/link styling; decorative flourishes (rules, overlines, accent bars) are non-focusable and `aria-hidden` when they have content.
