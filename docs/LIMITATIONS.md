@@ -8,6 +8,7 @@ Updated at the end of each phase. This is the honest list; nothing here is hidde
 - **No Turborepo** (ADR-001): evaluated and deferred; the build is fast and linear.
 - **Nothing is published, deployed or pushed.** The six `@lafronzt/*` packages are unpublished (`pnpm release` is deliberately guarded), the `repository` URLs are placeholders, no remote repository exists, and the docs `site` is set to `https://brand.lafronz.com` but that domain is not yet live. The Release workflow is inert unless `RELEASE_ENABLED=true` is set.
 - **Cloudflare config is untested against a real deployment** (`apps/docs/wrangler.jsonc`, `public/_headers`). It targets static assets only.
+- **The repository uses the SHA-256 git object format** (ADR-019). Workflows use a manual checkout step because `actions/checkout` cannot read it. Verified for `push` events; **not verified for `pull_request` events** (GitHub's synthetic merge commit may not be fetchable in this format). Dependabot security updates failed on the first push and probably cannot work with SHA-256 repositories.
 - **CI workflows are written but have never run on GitHub.** Their commands were run locally; the workflows themselves (action versions, caching, artifact paths) are unverified.
 
 ## Branding

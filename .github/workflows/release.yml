@@ -12,7 +12,18 @@ jobs:
     if: vars.RELEASE_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout cannot fetch SHA-256 repositories (it runs a SHA-1 `git init`), so check out manually.
+      - name: Checkout (SHA-256 repository)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FETCH_DEPTH: '0'
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "${{ github.server_url }}/${{ github.repository }}.git"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"
+          if [ "$FETCH_DEPTH" = "0" ]; then depth=""; else depth="--depth=$FETCH_DEPTH"; fi
+          git -c "http.extraheader=$auth" fetch --no-tags $depth origin "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version-file: .nvmrc, cache: pnpm, registry-url: 'https://registry.npmjs.org' }

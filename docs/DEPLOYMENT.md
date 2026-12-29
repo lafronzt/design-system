@@ -15,7 +15,21 @@ After deploy, check `https://brand.lafronz.com/` and `/color` (extensionless URL
 
 The site is static (`apps/docs/dist`) and ships with `apps/docs/wrangler.jsonc` configured for **Workers static assets**; Cloudflare Pages also works by pointing at the same output directory.
 
-## Workers static assets (recommended)
+## From GitHub Actions (`.github/workflows/deploy.yml`)
+
+Follows Cloudflare's [GitHub Actions guide](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/) using `cloudflare/wrangler-action@v4`. It is **manual and off by default**: it only runs from the Actions tab (`workflow_dispatch`), and only if `DEPLOY_ENABLED` is `true`.
+
+1. Create an API token (dashboard → _Manage account_ → _Account API tokens_ → _Create token_ → start from the **Edit Cloudflare Workers** template). Scope it to this account and to the `lafronz.com` zone only. Cloudflare's docs do not list the exact permissions a _custom domain_ needs; if the first deploy fails with a permission error, the message names the missing one (likely DNS edit on the zone).
+2. Repository **secrets**: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+3. Repository **variable**: `DEPLOY_ENABLED` = `true`.
+4. Recommended: _Settings → Environments → production → Required reviewers_, so every deploy needs a click.
+5. _Actions → Deploy docs to Cloudflare → Run workflow_.
+
+The workflow checks out with a manual `git fetch` because this repository uses the SHA-256 object format, which `actions/checkout` cannot read. It runs `pnpm validate && pnpm build` before deploying.
+
+Cloudflare's Git integration (dashboard-driven builds) is the alternative; it does not need these secrets but needs its own SHA-256 compatibility check and a build command of `pnpm install && pnpm build` with root directory `apps/docs`.
+
+## Workers static assets (manual, recommended for the first deploy)
 
 ```bash
 pnpm build
