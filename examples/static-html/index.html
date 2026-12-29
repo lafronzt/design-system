@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" data-theme="editorial">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orchestral Modernism · Static HTML</title>
+    <link rel="stylesheet" href="./om/fonts.css" />
+    <link rel="stylesheet" href="./om/orchestral.css" />
+    <style>
+      /* Unlayered consumer CSS always beats the design system's layers. */
+      .demo-hero {
+        padding-block: var(--om-density-section);
+      }
+      .demo-hero h1 {
+        max-inline-size: 14ch;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="om-skip-link" href="#main">Skip to content</a>
+    <div class="om-shell">
+      <header class="om-shell__header">
+        <div
+          class="om-container om-cluster om-cluster--between"
+          style="min-block-size: var(--om-space-16)"
+        >
+          <strong class="om-label">Orchestral Modernism</strong>
+          <nav aria-label="Primary">
+            <ul class="om-nav om-nav--horizontal">
+              <li><a class="om-nav__link" href="#type" aria-current="page">Type</a></li>
+              <li><a class="om-nav__link" href="#forms">Forms</a></li>
+              <li><a class="om-nav__link" href="#data">Data</a></li>
+            </ul>
+          </nav>
+          <div class="om-cluster">
+            <label class="om-visually-hidden" for="theme">Theme</label>
+            <div class="om-select-wrap">
+              <select id="theme" class="om-select">
+                <option value="editorial">Editorial</option>
+                <option value="engineering">Engineering</option>
+                <option value="institutional">Institutional</option>
+              </select>
+            </div>
+            <label class="om-visually-hidden" for="mode">Mode</label>
+            <div class="om-select-wrap">
+              <select id="mode" class="om-select">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main" class="om-shell__main">
+        <div class="om-container om-stack om-stack--section">
+          <section class="demo-hero om-stack" id="type">
+            <p class="om-overline">Static HTML · no JavaScript framework</p>
+            <h1 class="om-display">Expressive by nature. Engineered by design.</h1>
+            <p class="om-body-lg om-container--prose" style="padding: 0">
+              This page uses only the compiled CSS from <code>@lafronzt/core</code>. Switch theme
+              and mode above; every surface, rule, and control responds through semantic tokens.
+            </p>
+            <div class="om-cluster">
+              <button class="om-button" type="button">Primary action</button>
+              <button class="om-button om-button--secondary" type="button">Secondary</button>
+              <button class="om-button om-button--ghost" type="button">Ghost</button>
+              <button class="om-button om-button--danger" type="button">Delete</button>
+              <button class="om-button" type="button" disabled>Disabled</button>
+            </div>
+          </section>
+
+          <hr class="om-divider om-divider--double" />
+
+          <section class="om-stack" id="forms" aria-labelledby="forms-h">
+            <h2 id="forms-h">Forms</h2>
+            <div class="om-grid">
+              <form class="om-stack" style="--om-span-md: 6" novalidate>
+                <div class="om-field">
+                  <label class="om-field__label" for="name">Full name</label>
+                  <input
+                    class="om-input"
+                    id="name"
+                    name="name"
+                    autocomplete="name"
+                    aria-describedby="name-hint"
+                  />
+                  <span class="om-field__hint" id="name-hint"
+                    >As it appears on official documents.</span
+                  >
+                </div>
+                <div class="om-field">
+                  <label class="om-field__label" for="income">Annual household income</label>
+                  <div class="om-input-group">
+                    <span class="om-input-group__addon" aria-hidden="true">USD</span>
+                    <input
+                      class="om-input om-input--mono"
+                      id="income"
+                      inputmode="numeric"
+                      aria-invalid="true"
+                      aria-describedby="income-err"
+                    />
+                  </div>
+                  <span class="om-field__error" id="income-err"
+                    >Enter a whole number, without commas.</span
+                  >
+                </div>
+                <fieldset class="om-stack om-stack--tight">
+                  <legend class="om-field__label">Notifications</legend>
+                  <label class="om-choice"
+                    ><input class="om-checkbox" type="checkbox" checked /><span
+                      class="om-choice__label"
+                      >Product updates</span
+                    ></label
+                  >
+                  <label class="om-choice"
+                    ><input class="om-switch" type="checkbox" role="switch" /><span
+                      class="om-choice__label"
+                      >Weekly digest</span
+                    ></label
+                  >
+                </fieldset>
+                <div class="om-cluster">
+                  <button class="om-button" type="submit">Save changes</button>
+                  <button class="om-button om-button--ghost" type="reset">Cancel</button>
+                </div>
+              </form>
+              <div class="om-stack" style="--om-span-md: 6">
+                <div class="om-alert om-alert--warning" role="status">
+                  <span class="om-alert__icon" aria-hidden="true">!</span>
+                  <div class="om-alert__body">
+                    <p class="om-alert__title">Review before continuing</p>
+                    <p>
+                      Two fields need attention. Status is conveyed by text and an icon, never
+                      colour alone.
+                    </p>
+                  </div>
+                </div>
+                <details class="om-accordion__item" open>
+                  <summary class="om-accordion__trigger">What is this system for?</summary>
+                  <div class="om-accordion__content">
+                    A shared foundation for personal projects across editorial, engineering, and
+                    civic work.
+                  </div>
+                </details>
+                <details class="om-accordion__item">
+                  <summary class="om-accordion__trigger">Does it need JavaScript?</summary>
+                  <div class="om-accordion__content">
+                    Not for these components. Native details, dialog, and form controls carry the
+                    behaviour.
+                  </div>
+                </details>
+                <div>
+                  <button class="om-button om-button--secondary" type="button" id="open-dialog">
+                    Open dialog
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="om-stack" id="data" aria-labelledby="data-h">
+            <h2 id="data-h">Data</h2>
+            <div class="om-grid om-grid--auto">
+              <div class="om-stat">
+                <p class="om-stat__label om-overline">p95 latency</p>
+                <p class="om-stat__value om-metric">182<span class="om-stat__unit">ms</span></p>
+                <p class="om-stat__delta" data-trend="down">▼ 4.1% vs last week</p>
+              </div>
+              <div class="om-stat">
+                <p class="om-stat__label om-overline">Error rate</p>
+                <p class="om-stat__value om-metric">0.07<span class="om-stat__unit">%</span></p>
+                <p class="om-stat__delta" data-trend="up">▲ within budget</p>
+              </div>
+              <div class="om-stat">
+                <p class="om-stat__label om-overline">Capacity</p>
+                <p class="om-stat__value om-metric">64<span class="om-stat__unit">%</span></p>
+                <progress
+                  class="om-progress"
+                  max="100"
+                  value="64"
+                  aria-label="Capacity used"
+                ></progress>
+              </div>
+            </div>
+            <div class="om-table-wrap" tabindex="0" role="region" aria-labelledby="t-cap">
+              <table class="om-table om-table--hover">
+                <caption id="t-cap">
+                  Services, ordered by region
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Service</th>
+                    <th scope="col">Region</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="om-num">Requests/s</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">gateway</th>
+                    <td>us-east</td>
+                    <td><span class="om-badge om-badge--success">Healthy</span></td>
+                    <td class="om-num">12,480</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">ledger</th>
+                    <td>eu-west</td>
+                    <td><span class="om-badge om-badge--warning">Degraded</span></td>
+                    <td class="om-num">3,204</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">notifier</th>
+                    <td>us-east</td>
+                    <td><span class="om-badge om-badge--danger">Down</span></td>
+                    <td class="om-num">0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <nav class="om-breadcrumbs" aria-label="Breadcrumb">
+              <ol>
+                <li><a href="#type">Home</a></li>
+                <li><a href="#data">Data</a></li>
+                <li><span aria-current="page">Services</span></li>
+              </ol>
+            </nav>
+            <nav class="om-pagination" aria-label="Pagination">
+              <ul>
+                <li>
+                  <a
+                    class="om-pagination__link"
+                    href="#"
+                    aria-label="Previous page"
+                    aria-disabled="true"
+                    >‹</a
+                  >
+                </li>
+                <li><a class="om-pagination__link" href="#" aria-current="page">1</a></li>
+                <li><a class="om-pagination__link" href="#">2</a></li>
+                <li><a class="om-pagination__link" href="#">3</a></li>
+                <li><a class="om-pagination__link" href="#" aria-label="Next page">›</a></li>
+              </ul>
+            </nav>
+          </section>
+        </div>
+      </main>
+
+      <footer class="om-shell__footer">
+        <div class="om-container om-caption">
+          © Tyler La Fronz · Fonts: Fraunces and IBM Plex, SIL OFL 1.1
+        </div>
+      </footer>
+    </div>
+
+    <dialog class="om-dialog__content" id="dlg" aria-labelledby="dlg-t" aria-describedby="dlg-d">
+      <h2 class="om-dialog__title" id="dlg-t">Native dialog</h2>
+      <p class="om-dialog__description" id="dlg-d">
+        Focus is trapped and Escape closes it — provided by the browser, not by us.
+      </p>
+      <form method="dialog" class="om-dialog__actions">
+        <button class="om-button om-button--ghost" value="cancel">Cancel</button
+        ><button class="om-button" value="ok">Confirm</button>
+      </form>
+    </dialog>
+
+    <script>
+      const root = document.documentElement;
+      const apply = () => {
+        root.dataset.theme = theme.value;
+        root.dataset.mode = mode.value;
+      };
+      theme.addEventListener('change', apply);
+      mode.addEventListener('change', apply);
+      document
+        .getElementById('open-dialog')
+        .addEventListener('click', () => document.getElementById('dlg').showModal());
+    </script>
+  </body>
+</html>

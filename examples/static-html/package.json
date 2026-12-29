@@ -1,0 +1,13 @@
+{
+  "name": "@lafronzt/example-static-html",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Consumes @lafronzt/core with no framework and no bundler: plain HTML + CSS.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@lafronzt/core": "workspace:*"
+  }
+}
