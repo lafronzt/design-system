@@ -1,0 +1,222 @@
+@layer om.components {
+  /* ---------- Navigation ---------- */
+  .om-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--om-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .om-nav--horizontal {
+    flex-flow: row wrap;
+    gap: var(--om-space-1) var(--om-space-4);
+  }
+
+  .om-nav__heading {
+    margin-block: var(--om-space-6) var(--om-space-2);
+  }
+
+  .om-nav__link {
+    display: flex;
+    align-items: center;
+    gap: var(--om-space-2);
+    min-block-size: var(--om-nav-item-height);
+    padding-inline: var(--om-space-3);
+    border-inline-start: var(--om-shape-accent-width) solid transparent;
+    color: var(--om-color-text-secondary);
+    font: var(--om-type-label-weight) var(--om-type-label-size) / var(--om-type-label-leading)
+      var(--om-type-label-family);
+    letter-spacing: var(--om-type-label-tracking);
+    text-decoration: none;
+    transition: color var(--om-transition-duration-micro) var(--om-transition-easing-standard);
+  }
+
+  .om-nav__link:hover {
+    color: var(--om-color-text-primary);
+    background: var(--om-color-action-ghost-bg-hover);
+  }
+
+  .om-nav__link[aria-current='page'],
+  .om-nav__link[aria-current='true'] {
+    color: var(--om-color-text-primary);
+    border-inline-start-color: var(--om-nav-active-indicator);
+    font-weight: var(--om-font-weight-semibold);
+  }
+
+  .om-nav--horizontal .om-nav__link {
+    border-inline-start: 0;
+    border-block-end: var(--om-shape-accent-width) solid transparent;
+    padding-inline: var(--om-space-1);
+  }
+
+  .om-nav--horizontal .om-nav__link[aria-current='page'] {
+    border-block-end-color: var(--om-nav-active-indicator);
+  }
+
+  /* ---------- Breadcrumbs ---------- */
+  .om-breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--om-space-1) var(--om-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--om-type-body-sm-size);
+  }
+
+  .om-breadcrumbs li:not(:last-child)::after {
+    content: '/';
+    margin-inline-start: var(--om-space-2);
+    color: var(--om-color-text-tertiary);
+  }
+
+  .om-breadcrumbs a {
+    color: var(--om-color-text-link);
+  }
+
+  .om-breadcrumbs [aria-current='page'] {
+    color: var(--om-color-text-primary);
+    font-weight: var(--om-font-weight-medium);
+  }
+
+  /* ---------- Pagination ---------- */
+  .om-pagination ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--om-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .om-pagination__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--om-density-control-md);
+    min-block-size: var(--om-density-control-md);
+    padding-inline: var(--om-space-2);
+    border: var(--om-border-width-hairline) solid transparent;
+    border-radius: var(--om-radius-sm);
+    color: var(--om-color-text-primary);
+    font-variant-numeric: tabular-nums lining-nums;
+    text-decoration: none;
+  }
+
+  .om-pagination__link:hover {
+    background: var(--om-color-action-ghost-bg-hover);
+  }
+
+  .om-pagination__link[aria-current='page'] {
+    background: var(--om-color-action-primary-bg);
+    color: var(--om-color-action-primary-fg);
+  }
+
+  .om-pagination__link[aria-disabled='true'] {
+    opacity: var(--om-opacity-disabled);
+    pointer-events: none;
+  }
+
+  /* ---------- Tabs ---------- */
+  .om-tabs__list {
+    display: flex;
+    gap: var(--om-space-1);
+    overflow-x: auto;
+    border-block-end: var(--om-shape-rule-width) solid var(--om-color-border-default);
+  }
+
+  .om-tabs__trigger {
+    flex: none;
+    min-block-size: var(--om-tabs-height);
+    margin-block-end: calc(var(--om-shape-rule-width) * -1);
+    padding-inline: var(--om-space-4);
+    border: 0;
+    border-block-end: var(--om-tabs-indicator-width) solid transparent;
+    background: transparent;
+    color: var(--om-color-text-secondary);
+    font: var(--om-type-label-weight) var(--om-type-label-size) / var(--om-type-label-leading)
+      var(--om-type-label-family);
+    letter-spacing: var(--om-type-label-tracking);
+    transition: color var(--om-transition-duration-micro) var(--om-transition-easing-standard);
+  }
+
+  .om-tabs__trigger:hover {
+    color: var(--om-color-text-primary);
+  }
+
+  .om-tabs__trigger[data-state='active'],
+  .om-tabs__trigger[aria-selected='true'] {
+    color: var(--om-color-text-primary);
+    border-block-end-color: var(--om-tabs-indicator);
+  }
+
+  .om-tabs__trigger[data-disabled],
+  .om-tabs__trigger:disabled {
+    opacity: var(--om-opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  .om-tabs__content {
+    padding-block: var(--om-space-6);
+  }
+
+  /* ---------- Accordion: <details> or Radix triggers ---------- */
+  .om-accordion {
+    border-block-start: var(--om-shape-rule-width) solid var(--om-color-border-strong);
+  }
+
+  .om-accordion__item {
+    border-block-end: var(--om-shape-rule-width) solid var(--om-color-border-subtle);
+  }
+
+  .om-accordion__header {
+    margin: 0;
+    font: inherit;
+  }
+
+  .om-accordion__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--om-space-4);
+    inline-size: 100%;
+    min-block-size: var(--om-density-control-md);
+    padding: var(--om-space-3) 0;
+    border: 0;
+    background: transparent;
+    color: var(--om-color-text-primary);
+    font: var(--om-type-h5-weight) var(--om-type-body-size) / var(--om-type-h5-leading)
+      var(--om-type-ui-family, var(--om-type-body-family));
+    text-align: start;
+    list-style: none;
+  }
+
+  .om-accordion__trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .om-accordion__trigger::after {
+    content: '';
+    flex: none;
+    inline-size: var(--om-space-2);
+    block-size: var(--om-space-2);
+    border-inline-end: var(--om-border-width-regular) solid currentcolor;
+    border-block-end: var(--om-border-width-regular) solid currentcolor;
+    transform: rotate(45deg);
+    transition: transform var(--om-transition-duration-standard)
+      var(--om-transition-easing-standard);
+  }
+
+  .om-accordion__trigger[data-state='open']::after,
+  details[open] > .om-accordion__trigger::after {
+    transform: rotate(225deg);
+  }
+
+  .om-accordion__content {
+    padding-block-end: var(--om-space-4);
+    color: var(--om-color-text-secondary);
+  }
+}

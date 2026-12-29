@@ -1,0 +1,213 @@
+@layer om.layout {
+  .om-container {
+    inline-size: 100%;
+    max-inline-size: var(--om-layout-container-content);
+    margin-inline: auto;
+    padding-inline: var(--om-density-gutter);
+  }
+
+  .om-container--narrow {
+    max-inline-size: var(--om-layout-container-narrow);
+  }
+
+  .om-container--wide {
+    max-inline-size: var(--om-layout-container-wide);
+  }
+
+  .om-container--prose {
+    max-inline-size: var(--om-layout-measure-prose);
+  }
+
+  /* --_gap is declared on the element itself, so nested layouts never inherit a parent's gap. */
+  .om-stack {
+    --_gap: var(--om-density-stack-default);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--_gap);
+  }
+
+  .om-stack--tight {
+    --_gap: var(--om-density-stack-tight);
+  }
+
+  .om-stack--loose {
+    --_gap: var(--om-density-stack-loose);
+  }
+
+  .om-stack--section {
+    --_gap: var(--om-density-section);
+  }
+
+  .om-cluster {
+    --_gap: var(--om-density-stack-tight);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: var(--om-cluster-align, center);
+    gap: var(--_gap);
+  }
+
+  .om-cluster--between {
+    justify-content: space-between;
+  }
+
+  /*
+   * Grid: a single column on small screens (12 columns plus their gutters cannot fit in a
+   * phone viewport), the 12-column grid from md up. Children choose spans with --om-span-md.
+   */
+  .om-grid {
+    --_gap: var(--om-density-gutter);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--om-grid-gap, var(--_gap));
+  }
+
+  .om-grid > * {
+    min-inline-size: 0;
+  }
+
+  @media (--om-bp-md) {
+    .om-grid {
+      grid-template-columns: repeat(var(--om-layout-columns), minmax(0, 1fr));
+    }
+
+    .om-grid > * {
+      grid-column: span var(--om-span-md, var(--om-span, var(--om-layout-columns)));
+    }
+  }
+
+  @media (--om-bp-lg) {
+    .om-grid > * {
+      grid-column: span
+        var(--om-span-lg, var(--om-span-md, var(--om-span, var(--om-layout-columns))));
+    }
+  }
+
+  /* Intrinsic auto-fit grid for card/metric collections. */
+  .om-grid--auto {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--om-grid-min, calc(var(--om-space-32) * 2))), 1fr)
+    );
+  }
+
+  .om-grid--auto > * {
+    grid-column: auto;
+  }
+
+  .om-divider {
+    border: 0;
+    margin: 0;
+    block-size: 0;
+    border-block-start: var(--om-shape-rule-width) solid var(--om-color-border-subtle);
+  }
+
+  .om-divider--strong {
+    border-block-start-color: var(--om-color-border-strong);
+  }
+
+  .om-divider--heavy {
+    border-block-start: var(--om-shape-accent-width) solid var(--om-color-border-strong);
+  }
+
+  /* Double rule: the timetable / ledger convention for a section boundary. */
+  .om-divider--double {
+    block-size: var(--om-space-1);
+    border-block: var(--om-shape-rule-width) solid var(--om-color-border-strong);
+  }
+
+  .om-divider--vertical {
+    inline-size: 0;
+    block-size: auto;
+    align-self: stretch;
+    border-block-start: 0;
+    border-inline-start: var(--om-shape-rule-width) solid var(--om-color-border-subtle);
+  }
+
+  /* ---------- Responsive page shell ---------- */
+  .om-skip-link {
+    position: absolute;
+    inset-block-start: var(--om-space-2);
+    inset-inline-start: var(--om-space-2);
+    z-index: var(--om-z-index-tooltip);
+    padding: var(--om-space-2) var(--om-space-4);
+    background: var(--om-color-surface-inverse);
+    color: var(--om-color-text-inverse);
+    transform: translateY(-200%);
+  }
+
+  .om-skip-link:focus {
+    transform: none;
+  }
+
+  .om-shell {
+    display: grid;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    grid-template: 'header' auto 'main' 1fr 'footer' auto / minmax(0, 1fr);
+  }
+
+  .om-shell__header {
+    grid-area: header;
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--om-z-index-sticky);
+    background: var(--om-color-surface-page);
+    border-block-end: var(--om-shape-rule-width) solid var(--om-color-border-subtle);
+  }
+
+  .om-shell__nav {
+    grid-area: nav;
+    display: none;
+  }
+
+  .om-shell__main {
+    grid-area: main;
+    min-inline-size: 0;
+    padding-block: var(--om-density-stack-loose);
+  }
+
+  .om-shell__aside {
+    grid-area: aside;
+    display: none;
+  }
+
+  .om-shell__footer {
+    grid-area: footer;
+    border-block-start: var(--om-shape-rule-width) solid var(--om-color-border-strong);
+    padding-block: var(--om-density-stack-loose);
+  }
+
+  @media (--om-bp-lg) {
+    .om-shell--sidebar {
+      grid-template-columns: var(--om-shell-nav-width, calc(var(--om-space-32) * 2)) minmax(0, 1fr);
+      grid-template-areas: 'header header' 'nav main' 'footer footer';
+    }
+
+    .om-shell--sidebar .om-shell__nav {
+      display: block;
+      position: sticky;
+      inset-block-start: var(--om-shell-header-height, var(--om-space-16));
+      align-self: start;
+      max-block-size: calc(100dvh - var(--om-shell-header-height, var(--om-space-16)));
+      overflow-y: auto;
+      padding: var(--om-density-stack-loose) var(--om-density-gutter);
+      border-inline-end: var(--om-shape-rule-width) solid var(--om-color-border-subtle);
+    }
+  }
+
+  @media (--om-bp-xl) {
+    .om-shell--sidebar.om-shell--aside {
+      grid-template-columns:
+        var(--om-shell-nav-width, calc(var(--om-space-32) * 2)) minmax(0, 1fr)
+        var(--om-shell-aside-width, calc(var(--om-space-32) * 2));
+      grid-template-areas: 'header header header' 'nav main aside' 'footer footer footer';
+    }
+
+    .om-shell--aside .om-shell__aside {
+      display: block;
+    }
+  }
+}

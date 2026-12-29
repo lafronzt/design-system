@@ -1,0 +1,48 @@
+@layer om.utilities {
+  .om-visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- visually-hidden technique needs a 1px box */
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .om-surface {
+    background: var(--om-color-surface-page);
+    color: var(--om-color-text-primary);
+  }
+
+  .om-surface--raised {
+    background: var(--om-color-surface-raised);
+  }
+
+  .om-surface--sunken {
+    background: var(--om-color-surface-sunken);
+  }
+
+  .om-surface--inverse {
+    background: var(--om-color-surface-inverse);
+    color: var(--om-color-text-inverse);
+
+    --om-color-text-link: var(--om-color-text-accent-on-inverse);
+  }
+
+  .om-text-secondary {
+    color: var(--om-color-text-secondary);
+  }
+
+  .om-nowrap {
+    white-space: nowrap;
+  }
+
+  .om-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

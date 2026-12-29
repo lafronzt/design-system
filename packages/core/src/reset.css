@@ -1,0 +1,67 @@
+@layer om.reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  :where(html) {
+    text-size-adjust: 100%;
+    tab-size: 4;
+  }
+
+  :where(body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, pre, fieldset, legend) {
+    margin: 0;
+  }
+
+  :where(ul, ol) {
+    margin: 0;
+    padding: 0;
+  }
+
+  :where(fieldset) {
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  :where(img, picture, video, canvas, svg) {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  :where(img, video) {
+    block-size: auto;
+  }
+
+  :where(input, button, textarea, select) {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where(button, [role='button'], summary) {
+    cursor: pointer;
+  }
+
+  :where(button:disabled, [aria-disabled='true']) {
+    cursor: not-allowed;
+  }
+
+  :where(table) {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  :where([hidden]:not([hidden='until-found'])) {
+    display: none !important;
+  }
+
+  :where(a) {
+    color: inherit;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6, .om-h1, .om-h2, .om-h3, .om-h4, .om-h5, .om-h6) {
+    overflow-wrap: break-word;
+  }
+}

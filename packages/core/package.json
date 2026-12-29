@@ -1,0 +1,37 @@
+{
+  "name": "@lafronzt/core",
+  "version": "0.1.0",
+  "description": "Framework-independent Orchestral Modernism CSS: layers, base styles, layout, and components.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lafronzt/design-system.git",
+    "directory": "packages/core"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "style": "./dist/orchestral.css",
+  "exports": {
+    ".": "./dist/orchestral.css",
+    "./css": "./dist/orchestral.css",
+    "./orchestral.css": "./dist/orchestral.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./fonts/*": "./dist/fonts/*",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "^6.0.2",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/ibm-plex-sans": "^6.0.1",
+    "@lafronzt/tokens": "workspace:*"
+  }
+}

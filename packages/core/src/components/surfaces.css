@@ -1,0 +1,315 @@
+@layer om.components {
+  /* ---------- Card: one level only. Do not nest cards. ---------- */
+  .om-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--om-density-stack-default);
+    padding: var(--om-card-padding);
+    background: var(--om-card-bg);
+    border: var(--om-border-width-hairline) solid var(--om-card-border);
+    border-radius: var(--om-card-radius);
+  }
+
+  .om-card--accent {
+    border-block-start: var(--om-shape-accent-width) solid var(--om-card-accent-border);
+  }
+
+  .om-card--flat {
+    background: transparent;
+    border-color: var(--om-color-border-subtle);
+  }
+
+  .om-card--interactive {
+    transition: border-color var(--om-transition-duration-micro)
+      var(--om-transition-easing-standard);
+  }
+
+  .om-card--interactive:hover,
+  .om-card--interactive:focus-within {
+    border-color: var(--om-color-border-strong);
+  }
+
+  .om-card__eyebrow {
+    margin: 0;
+  }
+
+  .om-card__title {
+    margin: 0;
+    font: var(--om-type-h4-weight) var(--om-type-h4-size) / var(--om-type-h4-leading)
+      var(--om-type-h4-family);
+    letter-spacing: var(--om-type-h4-tracking);
+  }
+
+  .om-card__footer {
+    margin-block-start: auto;
+    padding-block-start: var(--om-density-stack-default);
+    border-block-start: var(--om-shape-rule-width) solid var(--om-color-border-subtle);
+  }
+
+  /* ---------- Badge ---------- */
+  .om-badge {
+    --_bg: var(--om-color-surface-sunken);
+    --_fg: var(--om-color-text-primary);
+    --_border: var(--om-color-border-default);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--om-space-1);
+    padding: var(--om-badge-padding-y) var(--om-badge-padding-x);
+    border: var(--om-border-width-hairline) solid var(--_border);
+    border-radius: var(--om-badge-radius);
+    background: var(--_bg);
+    color: var(--_fg);
+    font: var(--om-type-overline-weight) var(--om-type-caption-size) /
+      var(--om-type-overline-leading) var(--om-type-ui-family, var(--om-type-body-family));
+    letter-spacing: var(--om-type-overline-tracking);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .om-badge--success {
+    --_bg: var(--om-color-status-success-subtle-bg);
+    --_fg: var(--om-color-status-success-fg);
+    --_border: var(--om-color-status-success-border);
+  }
+
+  .om-badge--warning {
+    --_bg: var(--om-color-status-warning-subtle-bg);
+    --_fg: var(--om-color-status-warning-fg);
+    --_border: var(--om-color-status-warning-border);
+  }
+
+  .om-badge--danger {
+    --_bg: var(--om-color-status-danger-subtle-bg);
+    --_fg: var(--om-color-status-danger-fg);
+    --_border: var(--om-color-status-danger-border);
+  }
+
+  .om-badge--info {
+    --_bg: var(--om-color-status-info-subtle-bg);
+    --_fg: var(--om-color-status-info-fg);
+    --_border: var(--om-color-status-info-border);
+  }
+
+  .om-badge--accent {
+    --_bg: var(--om-color-surface-accent);
+    --_fg: var(--om-color-text-accent);
+    --_border: var(--om-color-border-accent);
+  }
+
+  /* Brand tones: fixed identity colours that stay the same in every theme.
+     signature = La Fronz Red (identity); expression = Oxblood (editorial voice). */
+  .om-badge--signature {
+    --_bg: var(--om-color-brand-signature-subtle);
+    --_fg: var(--om-color-brand-signature-text);
+    --_border: var(--om-color-brand-signature-border);
+  }
+
+  .om-badge--expression {
+    --_bg: var(--om-color-brand-expression-subtle);
+    --_fg: var(--om-color-brand-expression-text);
+    --_border: var(--om-color-brand-expression-border);
+  }
+
+  /* ---------- Alert ---------- */
+  .om-alert {
+    --_bg: var(--om-color-status-info-subtle-bg);
+    --_fg: var(--om-color-status-info-fg);
+    --_bar: var(--om-color-status-info-solid);
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--om-space-3);
+    padding: var(--om-alert-padding);
+    background: var(--_bg);
+    color: var(--_fg);
+    border-radius: var(--om-alert-radius);
+    border-inline-start: var(--om-alert-accent-width) solid var(--_bar);
+  }
+
+  .om-alert--success {
+    --_bg: var(--om-color-status-success-subtle-bg);
+    --_fg: var(--om-color-status-success-fg);
+    --_bar: var(--om-color-status-success-solid);
+  }
+
+  .om-alert--warning {
+    --_bg: var(--om-color-status-warning-subtle-bg);
+    --_fg: var(--om-color-status-warning-fg);
+    --_bar: var(--om-color-status-warning-solid);
+  }
+
+  .om-alert--danger {
+    --_bg: var(--om-color-status-danger-subtle-bg);
+    --_fg: var(--om-color-status-danger-fg);
+    --_bar: var(--om-color-status-danger-solid);
+  }
+
+  .om-alert__icon {
+    inline-size: var(--om-size-icon-lg);
+    block-size: var(--om-size-icon-lg);
+    color: var(--_bar);
+  }
+
+  .om-alert__title {
+    margin: 0;
+    font-weight: var(--om-font-weight-semibold);
+  }
+
+  .om-alert__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--om-space-1);
+  }
+
+  /* ---------- Dialog (native <dialog> and Radix content share these classes) ---------- */
+  .om-dialog__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--om-z-index-overlay);
+    background: color-mix(
+      in oklab,
+      var(--om-dialog-scrim) calc(var(--om-opacity-scrim) * 100%),
+      transparent
+    );
+    animation: om-fade-in var(--om-transition-duration-standard) var(--om-transition-easing-enter);
+  }
+
+  .om-dialog__content {
+    position: fixed;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    z-index: var(--om-z-index-modal);
+    inline-size: min(calc(100vw - var(--om-space-8)), var(--om-layout-measure-prose));
+    max-block-size: calc(100dvh - var(--om-space-8));
+    overflow: auto;
+    padding: var(--om-dialog-padding);
+    background: var(--om-dialog-bg);
+    color: var(--om-color-text-primary);
+    border: var(--om-border-width-hairline) solid var(--om-dialog-border);
+    border-block-start: var(--om-shape-accent-width) solid var(--om-color-border-accent);
+    border-radius: var(--om-dialog-radius);
+    box-shadow: var(--om-elevation-overlay);
+    transform: translate(-50%, -50%);
+    animation: om-dialog-in var(--om-transition-duration-standard) var(--om-transition-easing-enter);
+  }
+
+  dialog.om-dialog__content:not([open]) {
+    display: none;
+  }
+
+  dialog.om-dialog__content::backdrop {
+    background: color-mix(
+      in oklab,
+      var(--om-dialog-scrim) calc(var(--om-opacity-scrim) * 100%),
+      transparent
+    );
+  }
+
+  .om-dialog__title {
+    margin: 0 0 var(--om-space-2);
+    font: var(--om-type-h3-weight) var(--om-type-h4-size) / var(--om-type-h3-leading)
+      var(--om-type-h3-family);
+  }
+
+  .om-dialog__description {
+    margin: 0 0 var(--om-space-6);
+    color: var(--om-color-text-secondary);
+  }
+
+  .om-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--om-space-3);
+    margin-block-start: var(--om-space-6);
+  }
+
+  .om-dialog__close {
+    position: absolute;
+    inset-block-start: var(--om-space-3);
+    inset-inline-end: var(--om-space-3);
+  }
+
+  @keyframes om-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes om-dialog-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, calc(-50% + var(--om-space-2)));
+    }
+  }
+
+  /* ---------- Tooltip & popovers ---------- */
+  .om-tooltip {
+    z-index: var(--om-z-index-tooltip);
+    max-inline-size: calc(var(--om-space-32) * 2);
+    padding: var(--om-tooltip-padding-y) var(--om-tooltip-padding-x);
+    background: var(--om-tooltip-bg);
+    color: var(--om-tooltip-fg);
+    border-radius: var(--om-tooltip-radius);
+    font-size: var(--om-type-caption-size);
+    line-height: var(--om-type-caption-leading);
+    animation: om-fade-in var(--om-transition-duration-micro) var(--om-transition-easing-enter);
+  }
+
+  .om-tooltip__arrow {
+    fill: var(--om-tooltip-bg);
+  }
+
+  /* ---------- Menu ---------- */
+  .om-menu__content {
+    z-index: var(--om-z-index-popover);
+    min-inline-size: calc(var(--om-space-32) * 1.5);
+    padding: var(--om-space-1);
+    background: var(--om-color-surface-overlay);
+    border: var(--om-border-width-hairline) solid var(--om-color-border-default);
+    border-radius: var(--om-radius-md);
+    box-shadow: var(--om-elevation-popover);
+    animation: om-fade-in var(--om-transition-duration-micro) var(--om-transition-easing-enter);
+  }
+
+  .om-menu__item {
+    display: flex;
+    align-items: center;
+    gap: var(--om-space-3);
+    min-block-size: var(--om-density-control-md);
+    padding-inline: var(--om-space-3);
+    border-radius: var(--om-radius-sm);
+    outline: none;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .om-menu__item[data-highlighted] {
+    background: var(--om-color-action-ghost-bg-hover);
+  }
+
+  .om-menu__item[data-disabled] {
+    opacity: var(--om-opacity-disabled);
+    pointer-events: none;
+  }
+
+  .om-menu__item--danger {
+    color: var(--om-color-status-danger-fg);
+  }
+
+  .om-menu__label {
+    padding: var(--om-space-2) var(--om-space-3);
+    color: var(--om-color-text-secondary);
+    font-size: var(--om-type-caption-size);
+    font-weight: var(--om-font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: var(--om-type-overline-tracking);
+  }
+
+  .om-menu__separator {
+    block-size: var(--om-shape-rule-width);
+    margin: var(--om-space-1) calc(var(--om-space-1) * -1);
+    background: var(--om-color-border-subtle);
+  }
+}

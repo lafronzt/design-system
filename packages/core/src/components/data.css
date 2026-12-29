@@ -1,0 +1,234 @@
+@layer om.components {
+  /* ---------- Table ---------- */
+  .om-table-wrap {
+    /* Containing block for the visually-hidden <caption>, so it is clipped with the scroller instead of widening the page. */
+    position: relative;
+    overflow-x: auto;
+    border-block: var(--om-shape-rule-width) solid var(--om-table-rule-strong);
+  }
+
+  .om-table {
+    inline-size: 100%;
+    font-size: var(--om-type-body-sm-size);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .om-table caption {
+    padding-block: var(--om-space-3);
+    text-align: start;
+    color: var(--om-color-text-secondary);
+    font-size: var(--om-type-caption-size);
+  }
+
+  .om-table th,
+  .om-table td {
+    padding: var(--om-table-cell-y) var(--om-table-cell-x);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .om-table thead th {
+    background: var(--om-table-header-bg);
+    border-block-end: var(--om-shape-rule-width) solid var(--om-table-rule-strong);
+    font: var(--om-type-overline-weight) var(--om-type-caption-size) /
+      var(--om-type-overline-leading) var(--om-type-ui-family, var(--om-type-body-family));
+    letter-spacing: var(--om-type-overline-tracking);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .om-table tbody tr {
+    border-block-end: var(--om-shape-rule-width) solid var(--om-table-rule);
+  }
+
+  .om-table tbody tr:last-child {
+    border-block-end: 0;
+  }
+
+  .om-table tbody th {
+    font-weight: var(--om-font-weight-semibold);
+  }
+
+  .om-table--hover tbody tr:hover {
+    background: var(--om-table-row-hover);
+  }
+
+  .om-table--striped tbody tr:nth-child(even) {
+    background: var(--om-table-row-hover);
+  }
+
+  .om-table--compact th,
+  .om-table--compact td {
+    padding-block: var(--om-space-1);
+  }
+
+  .om-table--sticky thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--om-z-index-raised);
+  }
+
+  .om-table .om-num,
+  .om-table th[data-align='end'] {
+    text-align: end;
+  }
+
+  .om-table th[aria-sort] {
+    cursor: pointer;
+  }
+
+  .om-table th[aria-sort='ascending']::after {
+    content: ' ↑';
+  }
+
+  .om-table th[aria-sort='descending']::after {
+    content: ' ↓';
+  }
+
+  /* ---------- Metric (stat) ---------- */
+  .om-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--om-space-1);
+    padding-inline-start: var(--om-space-4);
+    border-inline-start: var(--om-shape-accent-width) solid var(--om-color-border-accent);
+  }
+
+  .om-stat__label {
+    margin: 0;
+    color: var(--om-metric-label-color);
+  }
+
+  .om-stat__value {
+    margin: 0;
+    color: var(--om-metric-value-color);
+  }
+
+  .om-stat__unit {
+    margin-inline-start: var(--om-space-1);
+    font-size: var(--om-type-body-size);
+    color: var(--om-color-text-secondary);
+  }
+
+  .om-stat__delta {
+    margin: 0;
+    font-family: var(--om-type-code-family);
+    font-size: var(--om-type-caption-size);
+    color: var(--om-color-text-secondary);
+  }
+
+  .om-stat__delta[data-trend='up'] {
+    color: var(--om-color-status-success-fg);
+  }
+
+  .om-stat__delta[data-trend='down'] {
+    color: var(--om-color-status-danger-fg);
+  }
+
+  /* ---------- Progress ---------- */
+  .om-progress {
+    appearance: none;
+    display: block;
+    inline-size: 100%;
+    block-size: var(--om-progress-height);
+    border: 0;
+    border-radius: var(--om-progress-radius);
+    background: var(--om-progress-track);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .om-progress::-webkit-progress-bar {
+    background: var(--om-progress-track);
+  }
+
+  .om-progress::-webkit-progress-value {
+    background: var(--om-progress-fill);
+  }
+
+  .om-progress::-moz-progress-bar {
+    background: var(--om-progress-fill);
+  }
+
+  .om-progress__indicator {
+    inline-size: 100%;
+    block-size: 100%;
+    background: var(--om-progress-fill);
+    transition: transform var(--om-transition-duration-expressive)
+      var(--om-transition-easing-standard);
+  }
+
+  /* ---------- Skeleton, spinner, loading, empty ---------- */
+  .om-skeleton {
+    display: block;
+    block-size: 1em;
+    border-radius: var(--om-skeleton-radius);
+    background: linear-gradient(
+      90deg,
+      var(--om-skeleton-bg) 0%,
+      var(--om-skeleton-shine) 50%,
+      var(--om-skeleton-bg) 100%
+    );
+    background-size: 200% 100%;
+    animation: om-shimmer calc(var(--om-motion-duration-deliberate) * 4) linear infinite;
+  }
+
+  @keyframes om-shimmer {
+    from {
+      background-position: 200% 0;
+    }
+
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  .om-spinner {
+    display: inline-block;
+    inline-size: var(--om-size-icon-md);
+    block-size: var(--om-size-icon-md);
+    border: var(--om-border-width-regular) solid var(--om-color-border-subtle);
+    border-block-start-color: var(--om-color-text-primary);
+    border-radius: var(--om-radius-full);
+    animation: om-spin calc(var(--om-motion-duration-deliberate) * 2) linear infinite;
+  }
+
+  @keyframes om-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .om-loading {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--om-space-3);
+    color: var(--om-color-text-secondary);
+  }
+
+  .om-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--om-space-3);
+    max-inline-size: var(--om-layout-measure-prose);
+    padding: var(--om-space-8);
+    border: var(--om-border-width-hairline) dashed var(--om-color-border-default);
+    border-radius: var(--om-radius-lg);
+  }
+
+  .om-empty__icon {
+    inline-size: var(--om-size-icon-xl);
+    block-size: var(--om-size-icon-xl);
+    color: var(--om-color-text-secondary);
+  }
+
+  .om-empty__title {
+    margin: 0;
+  }
+
+  .om-empty__description {
+    margin: 0;
+    color: var(--om-color-text-secondary);
+  }
+}

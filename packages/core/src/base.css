@@ -1,0 +1,243 @@
+@layer om.base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root[data-mode='dark'],
+  [data-mode='dark'] {
+    color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-mode]) {
+      color-scheme: dark;
+    }
+  }
+
+  :where(html) {
+    font-family: var(--om-type-body-family);
+    font-size: 100%;
+    line-height: var(--om-type-body-leading);
+    letter-spacing: var(--om-type-body-tracking);
+    color: var(--om-color-text-primary);
+    background-color: var(--om-color-surface-page);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-kerning: normal;
+  }
+
+  :where(body) {
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    font-size: var(--om-type-body-size);
+  }
+
+  /* Comfortable reading mode: opt-in spacing for readers who benefit (e.g. dyslexia, low vision). */
+  [data-reading='comfortable'] {
+    --om-type-body-leading: var(--om-reading-comfortable-leading);
+    --om-type-body-tracking: var(--om-reading-comfortable-tracking);
+
+    word-spacing: var(--om-reading-comfortable-word-spacing);
+  }
+
+  /* ---------- Type roles: usable on any element ---------- */
+  :where(h1, .om-h1) {
+    font: var(--om-type-h1-weight) var(--om-type-h1-size) / var(--om-type-h1-leading)
+      var(--om-type-h1-family);
+    letter-spacing: var(--om-type-h1-tracking);
+    text-wrap: balance;
+  }
+
+  :where(h2, .om-h2) {
+    font: var(--om-type-h2-weight) var(--om-type-h2-size) / var(--om-type-h2-leading)
+      var(--om-type-h2-family);
+    letter-spacing: var(--om-type-h2-tracking);
+    text-wrap: balance;
+  }
+
+  :where(h3, .om-h3) {
+    font: var(--om-type-h3-weight) var(--om-type-h3-size) / var(--om-type-h3-leading)
+      var(--om-type-h3-family);
+    letter-spacing: var(--om-type-h3-tracking);
+    text-wrap: balance;
+  }
+
+  :where(h4, .om-h4) {
+    font: var(--om-type-h4-weight) var(--om-type-h4-size) / var(--om-type-h4-leading)
+      var(--om-type-h4-family);
+    letter-spacing: var(--om-type-h4-tracking);
+  }
+
+  :where(h5, .om-h5) {
+    font: var(--om-type-h5-weight) var(--om-type-h5-size) / var(--om-type-h5-leading)
+      var(--om-type-h5-family);
+    letter-spacing: var(--om-type-h5-tracking);
+  }
+
+  :where(h6, .om-h6) {
+    font: var(--om-type-h6-weight) var(--om-type-h6-size) / var(--om-type-h6-leading)
+      var(--om-type-h6-family);
+    letter-spacing: var(--om-type-h6-tracking);
+  }
+
+  .om-display {
+    font: var(--om-type-display-weight) var(--om-type-display-size) / var(--om-type-display-leading)
+      var(--om-type-display-family);
+    letter-spacing: var(--om-type-display-tracking);
+    text-wrap: balance;
+    overflow-wrap: break-word; /* a long word at display size must wrap, not overflow a 320px viewport */
+    font-optical-sizing: auto;
+  }
+
+  .om-body-lg {
+    font: var(--om-type-body-lg-weight) var(--om-type-body-lg-size) / var(--om-type-body-lg-leading)
+      var(--om-type-body-lg-family);
+  }
+
+  .om-body-sm {
+    font: var(--om-type-body-sm-weight) var(--om-type-body-sm-size) / var(--om-type-body-sm-leading)
+      var(--om-type-body-sm-family);
+  }
+
+  .om-label {
+    font: var(--om-type-label-weight) var(--om-type-label-size) / var(--om-type-label-leading)
+      var(--om-type-label-family);
+    letter-spacing: var(--om-type-label-tracking);
+  }
+
+  .om-caption {
+    font: var(--om-type-caption-weight) var(--om-type-caption-size) / var(--om-type-caption-leading)
+      var(--om-type-caption-family);
+    letter-spacing: var(--om-type-caption-tracking);
+    color: var(--om-color-text-secondary);
+  }
+
+  /* Overline: timetable-style small caps label. Always paired with a heading or data group. */
+  .om-overline {
+    font: var(--om-type-overline-weight) var(--om-type-overline-size) /
+      var(--om-type-overline-leading) var(--om-type-overline-family);
+    letter-spacing: var(--om-type-overline-tracking);
+    text-transform: uppercase;
+    color: var(--om-color-text-secondary);
+  }
+
+  :where(code, kbd, samp, pre, .om-code) {
+    font-family: var(--om-type-code-family);
+    font-size: var(--om-type-code-size);
+    font-variant-ligatures: none;
+  }
+
+  :where(:not(pre) > code) {
+    padding: 0 var(--om-space-1);
+    background: var(--om-color-surface-sunken);
+    border-radius: var(--om-radius-sm);
+  }
+
+  :where(pre) {
+    overflow: auto;
+    padding: var(--om-space-4);
+    background: var(--om-color-surface-sunken);
+    border-inline-start: var(--om-shape-accent-width) solid var(--om-color-border-accent);
+    border-radius: var(--om-radius-sm);
+    line-height: var(--om-type-code-leading);
+  }
+
+  :where(kbd) {
+    padding: 0 var(--om-space-1);
+    border: var(--om-border-width-hairline) solid var(--om-color-border-default);
+    border-block-end-width: var(--om-border-width-regular);
+    border-radius: var(--om-radius-sm);
+  }
+
+  /* Numerals for data: tabular + lining so columns align. */
+  .om-tabular,
+  :where(td.om-num, th.om-num) {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .om-metric {
+    font: var(--om-type-metric-weight) var(--om-type-metric-size) / var(--om-type-metric-leading)
+      var(--om-type-metric-family);
+    letter-spacing: var(--om-type-metric-tracking);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  :where(p, li, dd, blockquote) {
+    text-wrap: pretty;
+  }
+
+  :where(strong, b) {
+    font-weight: var(--om-font-weight-semibold);
+  }
+
+  :where(blockquote) {
+    padding-inline-start: var(--om-space-6);
+    border-inline-start: var(--om-shape-accent-width) solid var(--om-color-border-accent);
+    font-family: var(--om-type-family-display);
+    font-size: var(--om-font-size-xl);
+    line-height: var(--om-font-line-height-snug);
+  }
+
+  /* ---------- Links: always underlined in running text ---------- */
+  :where(a:not([class])),
+  .om-link {
+    color: var(--om-color-text-link);
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--om-border-width-hairline);
+    text-underline-offset: 0.2em;
+    transition: color var(--om-transition-duration-micro) var(--om-transition-easing-standard);
+  }
+
+  :where(a:not([class])):hover,
+  .om-link:hover {
+    color: var(--om-color-text-link-hover);
+    text-decoration-thickness: var(--om-border-width-regular);
+  }
+
+  /* ---------- Focus: single, consistent indicator ---------- */
+  :where(:focus-visible) {
+    outline: var(--om-focus-width) solid var(--om-color-focus-ring);
+    outline-offset: var(--om-focus-offset);
+  }
+
+  ::selection {
+    background: var(--om-color-selection-bg);
+    color: var(--om-color-selection-fg);
+  }
+
+  :where(hr) {
+    border: 0;
+    border-block-start: var(--om-shape-rule-width) solid var(--om-color-border-subtle);
+    margin-block: var(--om-density-stack-loose);
+  }
+
+  ::placeholder {
+    color: var(--om-color-text-tertiary);
+    opacity: 1;
+  }
+
+  /* ---------- Media preferences ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where(:focus-visible) {
+      outline-color: Highlight;
+    }
+  }
+
+  @media print {
+    :root {
+      color-scheme: light;
+    }
+  }
+}
