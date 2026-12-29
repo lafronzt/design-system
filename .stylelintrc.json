@@ -1,0 +1,59 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "ignoreFiles": ["**/dist/**", "**/node_modules/**", "**/.astro/**", "packages/tokens/dist/**"],
+  "rules": {
+    "selector-class-pattern": [
+      "^(om-)?[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$|^(copy-token|swatch.*|ramp.*|theme-panel|docs-.*|preview|prose.*|codeblock|specimen-row|pill-free-tag)$",
+      { "message": "Use BEM: .om-block__element--modifier" }
+    ],
+    "custom-property-pattern": [
+      "^(om-)?_?[a-z0-9]+(-[a-z0-9]+)*$",
+      { "message": "kebab-case custom properties; --_private for component internals" }
+    ],
+    "no-descending-specificity": null,
+    "media-feature-range-notation": null,
+    "value-keyword-case": [
+      "lower",
+      { "ignoreKeywords": ["Highlight", "ButtonText", "currentColor", "optimizeLegibility"] }
+    ],
+    "color-no-hex": [
+      true,
+      {
+        "message": "Hard-coded hex colour. Use a semantic token (var(--om-color-…)). Primitive hex lives only in tokens/."
+      }
+    ],
+    "color-named": ["never", { "message": "Named colours are not tokens." }],
+    "function-disallowed-list": [
+      ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch"],
+      {
+        "message": "Colour literals are not allowed; use tokens (color-mix() over tokens is fine)."
+      }
+    ],
+    "declaration-property-value-disallowed-list": [
+      {
+        "/^(color|background|background-color|border(-[a-z]+)*-color|outline-color|fill|stroke)$/": [
+          "/^(?!var\\(|inherit|transparent|none|currentcolor|Highlight|ButtonText|initial|unset|color-mix|linear-gradient)/i"
+        ],
+        "/^(margin|padding|gap|row-gap|column-gap|inset|top|right|bottom|left)(-[a-z]+)*$/": [
+          "/(^|[\\s(,*+\\/-])[1-9][0-9]*\\.?[0-9]*(px|rem)\\b/",
+          "/(^|[\\s(,*+\\/-])0?\\.[0-9]+(px|rem)\\b/"
+        ],
+        "/^(border-radius|border-(start|end)-(start|end)-radius)$/": [
+          "/[1-9][0-9]*\\.?[0-9]*(px|rem)/"
+        ],
+        "font-size": ["/[1-9][0-9]*\\.?[0-9]*(px|rem|pt)\\b/"],
+        "/^(box-shadow|text-shadow)$/": ["/^(?!none|var\\()/"],
+        "z-index": ["/^-?[0-9]+$/"]
+      },
+      {
+        "message": "Hard-coded visual value. Use a design token (--om-space-*, --om-radius-*, --om-font-size-*, --om-elevation-*, --om-z-index-*, semantic colours)."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["apps/docs/**/*.css", "examples/**/*.css"],
+      "rules": { "declaration-property-value-disallowed-list": null }
+    }
+  ]
+}

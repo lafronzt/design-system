@@ -1,0 +1,7 @@
+dist
+node_modules
+.astro
+pnpm-lock.yaml
+tests/__screenshots__
+CHANGELOG.md
+skills/orchestral-modernism/assets/token-reference.md
