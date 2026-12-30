@@ -1,0 +1,79 @@
+name: Publish to GitHub Packages (private)
+# Manual and opt-in. Publishes the six @lafronzt/* packages to this repository's private GitHub Packages
+# npm registry and creates a private GitHub Release with the tarballs attached. Nothing runs on push.
+# To enable:
+#   1. Repository variable: PUBLISH_ENABLED = 'true'
+#   2. Run this workflow from the Actions tab.
+# No extra secrets are needed: the workflow's own GITHUB_TOKEN can publish packages for this repository.
+# Bump versions first (pnpm changeset / pnpm version-packages). Re-publishing an existing version is skipped.
+# See docs/RELEASING.md.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  packages: write
+concurrency:
+  group: publish-github
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: vars.PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NODE_AUTH_TOKEN: ${{ github.token }}
+    steps:
+      # actions/checkout cannot fetch SHA-256 repositories (it runs a SHA-1 `git init`), so check out manually.
+      - name: Checkout (SHA-256 repository)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "${{ github.server_url }}/${{ github.repository }}.git"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"
+          git -c "http.extraheader=$auth" fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: '@lafronzt'
+      - run: pnpm install --frozen-lockfile
+      - name: Validate, build and test
+        run: pnpm validate && pnpm build && pnpm test
+      - name: Verify the packages install and work from a clean project
+        run: pnpm verify:packages
+
+      - name: Publish packages (private GitHub Packages registry)
+        run: pnpm --recursive --filter "./packages/*" publish --no-git-checks --access restricted
+
+      - name: Verify every package is private
+        run: |
+          set -u
+          owner="${GITHUB_REPOSITORY_OWNER}"
+          bad=0
+          for p in tokens themes core icons react tailwind; do
+            vis=$(gh api "/users/${owner}/packages/npm/${p}" --jq .visibility 2>/dev/null || echo "unreadable")
+            echo "@${owner}/${p}: ${vis}"
+            if [ "$vis" = "public" ]; then bad=1; fi
+          done
+          if [ "$bad" = "1" ]; then echo "::error::A package is public. Change it in the package settings (Danger Zone → Change visibility) and review what was exposed."; exit 1; fi
+          echo "::notice::No package reported as public. 'unreadable' means the token cannot read package metadata; check visibility in the package settings."
+
+      - name: Create private GitHub Release with tarballs
+        run: |
+          version=$(node -p "require('./packages/tokens/package.json').version")
+          mkdir -p "$RUNNER_TEMP/packs"
+          for p in tokens themes core icons react tailwind; do
+            pnpm --filter "@lafronzt/${p}" pack --pack-destination "$RUNNER_TEMP/packs"
+          done
+          if gh release view "v${version}" >/dev/null 2>&1; then
+            echo "Release v${version} already exists; leaving it as is."
+          else
+            gh release create "v${version}" "$RUNNER_TEMP"/packs/*.tgz \
+              --target "$GITHUB_SHA" --title "v${version}" --generate-notes
+          fi
