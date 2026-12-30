@@ -8,7 +8,7 @@
 | ---------- | -------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | High       | Portfolio, essays, covers, talks | Display type (`.om-display`), asymmetric 4/8 grid, large whitespace, Brass rule, one bold colour field |
 | Medium     | Docs, marketing, landing         | Serif headings, one accent per section, overline labels                                                |
-| Medium-low | Calculators, civic tools         | Serif H1, structured forms, plain charts, 19px body                                                    |
+| Medium-low | Calculators, civic tools         | Serif H1, structured forms, plain charts, 16–18px body                                                 |
 | Low        | Dashboards, consoles             | Sans headings, mono metrics, hairlines, dense tables                                                   |
 
 ## Motifs (use sparingly)

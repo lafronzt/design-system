@@ -5,11 +5,12 @@ order: 4
 
 # Typography
 
-| Family            | Role                                       | Licence     |
-| ----------------- | ------------------------------------------ | ----------- |
-| **Fraunces**      | Editorial and display                      | SIL OFL 1.1 |
-| **IBM Plex Sans** | Interface, navigation, body, documentation | SIL OFL 1.1 |
-| **IBM Plex Mono** | Code, metrics, identifiers, tabular data   | SIL OFL 1.1 |
+| Family                                 | Role                                                                       | Licence     |
+| -------------------------------------- | -------------------------------------------------------------------------- | ----------- |
+| **Fraunces**                           | Editorial and display                                                      | SIL OFL 1.1 |
+| **IBM Plex Sans**                      | Interface, navigation, body, documentation                                 | SIL OFL 1.1 |
+| **IBM Plex Mono**                      | Code, metrics, identifiers, tabular data                                   | SIL OFL 1.1 |
+| **Saira Extra Condensed** _(optional)_ | Short section labels, selected navigation and wayfinding; never long prose | SIL OFL 1.1 |
 
 Self-hosted through `@lafronzt/core/fonts.css`; licences in `brand/licenses/`.
 
@@ -17,18 +18,19 @@ Self-hosted through `@lafronzt/core/fonts.css`; licences in `brand/licenses/`.
 
 Fluid between 360px and 1280px viewports. Sizes are tokens (`--om-font-size-*`), roles are tokens (`--om-type-h1-*`).
 
-| Role      | Size (mobile → desktop)      | Face                                                           | Weight  | Leading |
-| --------- | ---------------------------- | -------------------------------------------------------------- | ------- | ------- |
-| Display   | 40 → 64px                    | Fraunces (a brand moment: one per page)                        | 500     | 1.0     |
-| H1        | 26 → 36px                    | Plex Sans 600; **Fraunces 500 in Editorial and Institutional** | 500/600 | 1.1     |
-| H2        | 22 → 28px                    | Plex Sans 600; **Fraunces 500 in Editorial only**              | 500/600 | 1.1     |
-| H3        | 19 → 22px                    | Plex Sans                                                      | 600     | 1.25    |
-| H4–H6     | 17 → 14px                    | Plex Sans                                                      | 600     | 1.25    |
-| Body      | 16px (Institutional 17–19px) | Plex Sans                                                      | 400     | 1.65    |
-| **Prose** | 17 → 19px                    | Plex Sans (`.om-prose`, long-form articles)                    | 400     | 1.7     |
-| Label     | 14px                         | Plex Sans                                                      | 500     | 1.25    |
-| Overline  | 13px                         | Plex Sans, uppercase                                           | 600     | 1.25    |
-| Metric    | 32 → 48px                    | Plex Mono                                                      | 500     | 1.0     |
+| Role                    | Size (mobile → desktop)      | Face                                                           | Weight  | Leading |
+| ----------------------- | ---------------------------- | -------------------------------------------------------------- | ------- | ------- |
+| Display                 | 40 → 64px                    | Fraunces (a brand moment: one per page)                        | 500     | 1.0     |
+| H1                      | 26 → 36px                    | Plex Sans 600; **Fraunces 500 in Editorial and Institutional** | 500/600 | 1.1     |
+| H2                      | 22 → 28px                    | Plex Sans 600; **Fraunces 500 in Editorial only**              | 500/600 | 1.1     |
+| H3                      | 19 → 22px                    | Plex Sans                                                      | 600     | 1.25    |
+| H4–H6                   | 17 → 14px                    | Plex Sans                                                      | 600     | 1.25    |
+| Body                    | 16px (Institutional 16–18px) | Plex Sans                                                      | 400     | 1.65    |
+| **Prose**               | 16 → 18px                    | Plex Sans (`.om-prose`, long-form articles)                    | 400     | 1.7     |
+| Label                   | 14px                         | Plex Sans                                                      | 500     | 1.25    |
+| Overline                | 13px                         | Plex Sans, uppercase                                           | 600     | 1.25    |
+| Wayfinding _(optional)_ | 16px                         | Saira Extra Condensed, short labels only (`.om-wayfinding`)    | 500     | 1.25    |
+| Metric                  | 32 → 48px                    | Plex Mono                                                      | 500     | 1.0     |
 
 Engineering is compact: H1 22 → 28px, H2 19 → 22px, sans throughout.
 
@@ -44,7 +46,7 @@ Use `font-variant-numeric: tabular-nums lining-nums` (class `.om-tabular`) where
 
 ## Readability and cognitive accessibility
 
-- UI body text never below 16px. Long-form articles use `.om-prose`: 17 → 19px, line height 1.7, paragraph gap 24px, and a 38rem measure (about 55–75 characters per line, `--om-layout-measure-prose`).
+- UI body text never below 16px. Long-form articles use `.om-prose`: 16 → 18px, line height 1.7, paragraph gap 24px, and a 36rem measure (about 60–75 characters per line, `--om-layout-measure-prose`).
 - Left-aligned, ragged-right. No justification, no all-caps paragraphs, no long italic runs.
 - Overlines (all caps) are limited to short labels.
 - Plex Sans offers distinct letterforms for I/l/1 and b/d/p/q. No typeface alone addresses dyslexia: the benefit comes from spacing, measure, contrast, plain language and user control.

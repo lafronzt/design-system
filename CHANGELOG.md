@@ -24,6 +24,13 @@ All notable changes are recorded here. Versions follow [Semantic Versioning](htt
 - **Changed** `layout.measure-prose` 40rem → 38rem.
 - **Docs:** portfolio example uses editorial lists and one feature panel; brand typography/colour/philosophy, skill and agent templates updated.
 
+### Brand guide alignment (ADR-022)
+- **Changed** Editorial's dominant accent is Oxblood again (actions, links, secondary buttons, light and dark); the default stays La Fronz Red.
+- **Changed** prose and Institutional body text are fluid 16–18px (`font.size.prose`); `layout.measure-prose` 38rem → 36rem (about 60–75 characters).
+- **Changed** transition durations: `motion.duration.fast` 120ms → 150ms, `slow` 320ms → 250ms.
+- **Added** optional Saira Extra Condensed (self-hosted, OFL), `font.family.condensed`, `type.wayfinding.*` and `.om-wayfinding` for short labels.
+- **Changed** the wordmark is a single-colour typographic wordmark; the Brass rule is removed.
+
 ## 0.1.0
 
 ### Colour-system change: La Fronz Red

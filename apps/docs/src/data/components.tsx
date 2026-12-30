@@ -517,7 +517,7 @@ export const components: ComponentDoc[] = [
     group: 'Data display',
     role: 'structural',
     support: 'css-only',
-    summary: 'Long-form reading text: fluid 17-19px, about 60-70 characters per line.',
+    summary: 'Long-form reading text: fluid 16-18px, about 60-75 characters per line.',
     html: '<div class="om-prose"><h2>…</h2><p>…</p></div>',
     props: [
       {

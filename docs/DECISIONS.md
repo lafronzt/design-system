@@ -59,3 +59,13 @@ Format: ID · decision · why · trade-off. Provisional branding decisions live 
 - **Cognitive accessibility.** Left-aligned text, a limited measure, generous leading, `data-reading="comfortable"`. The docs state that no typeface alone addresses dyslexia.
 
 Trade-offs: authors who want OS-following dark must opt in; the docs' 120px hero scale is gone; Linux visual baselines (CI) need regenerating with the _Update visual snapshots_ workflow (macOS baselines were updated locally). Manual accessibility review of the new components has not been done.
+
+**ADR-022 · Align with the Orchestral Modernism Brand Guide v0.1.0.** Tyler supplied `Orchestral_Modernism_Brand_Guide.{md,pdf}` and chose the guide where it differs from earlier choices. Changes, superseding the parts of ADR-018 and ADR-021 they touch:
+
+- **Dominant accent per theme.** Editorial's actions, links and secondary buttons are Oxblood (light 700, dark 200/300 steps; contrast validated). The default (personal/professional) stays La Fronz Red, Engineering Petrol, Institutional Olive. La Fronz Red remains the signature; one dominant red per composition.
+- **Body and prose are 16–18px.** New primitive `font.size.prose` (fluid 16→18px) replaces `font.size.lg` for `type.prose.size` and Institutional body. `layout.measure-prose` is 36rem, about 60–75 characters at both ends.
+- **Motion 150–250ms.** `motion.duration.fast` 150ms, `slow` 250ms. `deliberate` (480ms) stays only as the base for looping indicators.
+- **Saira Extra Condensed (optional).** Self-hosted via Fontsource (OFL), weights 500 and 600 for short labels and wayfinding (`.om-wayfinding`, `type.wayfinding.*`). Never for prose.
+- **Wordmark.** A one-colour typographic wordmark; the Brass rule was removed from the SVG, the docs header and `brand/03`.
+
+Trade-offs: Editorial consumers see Oxblood actions again; body text is 1px smaller than the ADR-021 range; the Linux visual baselines must be regenerated (ADR-011).

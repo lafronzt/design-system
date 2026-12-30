@@ -30,11 +30,11 @@ Everything you need is in this skill or in the installed `@lafronzt/*` packages.
 
 ## Themes
 
-| Theme         | `data-theme`    | Use for                                                          | Character                                                                                                                                            |
-| ------------- | --------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Editorial     | `editorial`     | tylerlafronz.com, portfolio, essays, résumé, talks               | Parchment + Carbon, La Fronz Red actions, Oxblood expression, Plex Sans with Fraunces for h1/h2 and display, editorial lists and generous whitespace |
-| Engineering   | `engineering`   | CloudyByte, GracefulInfra, dashboards, dev tools, technical docs | Petrol + Carbon, Plex Sans/Mono, restrained Brass, dense                                                                                             |
-| Institutional | `institutional` | NYC Affordability, civic tech, calculators, policy/research      | Heritage Olive + Parchment, authoritative serif headings, 19px body, accessible charts                                                               |
+| Theme         | `data-theme`    | Use for                                                          | Character                                                                                                                           |
+| ------------- | --------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Editorial     | `editorial`     | tylerlafronz.com, portfolio, essays, résumé, talks               | Parchment + Carbon, Oxblood dominant accent, Plex Sans with Fraunces for h1/h2 and display, editorial lists and generous whitespace |
+| Engineering   | `engineering`   | CloudyByte, GracefulInfra, dashboards, dev tools, technical docs | Petrol + Carbon, Plex Sans/Mono, restrained Brass, dense                                                                            |
+| Institutional | `institutional` | NYC Affordability, civic tech, calculators, policy/research      | Heritage Olive + Parchment, authoritative serif headings, 16-18px body, accessible charts                                           |
 
 Mode is independent and **light by default**: `data-mode="light|dark"`; `data-mode="system"` follows the OS (explicit opt-in). Omitting it means light. Set both on `<html>`; use `themeInitScript()` from `@lafronzt/themes` to avoid a flash.
 
@@ -56,8 +56,8 @@ Tailwind v4 (optional): also `@import "@lafronzt/tailwind/theme.css";` → `bg-s
 
 - No hex/rgb/hsl, no raw px/rem for colour, spacing, radius, shadow or font-size in consuming code. Use tokens.
 - Antique Brass is **decorative only** (rules, hairlines, small marks): never text, links or buttons. Use `--om-color-text-accent`.
-- La Fronz Red is the primary action/link colour in every theme; Oxblood is expression (kickers, tints, one `.om-feature` per view). Light mode is the default.
-- Fraunces is only for display, Editorial h1/h2, pull quotes and the wordmark. Everything functional is IBM Plex Sans. Article text uses `.om-prose` (17–19px, ~65 characters); article and project listings use `.om-editorial-list`, not card grids.
+- One dominant accent per theme (brand guide): La Fronz Red by default, Oxblood in Editorial, Midnight Petrol in Engineering, Heritage Olive in Institutional. La Fronz Red stays the signature (wordmark, identity marks). Oxblood also carries kickers, tints and one `.om-feature` per view. Light mode is the default.
+- Fraunces is only for display, Editorial h1/h2, pull quotes and the wordmark. Everything functional is IBM Plex Sans. Saira Extra Condensed (`.om-wayfinding`) is optional, for short labels only. Article text uses `.om-prose` (16–18px, ~65 characters); article and project listings use `.om-editorial-list`, not card grids.
 - Radii only 2/4/8px (`--om-radius-*`); no pill buttons; no nested cards; shadows only on overlays.
 - Links in running text stay underlined. Status = icon + text, never colour alone.
 - One `h1` per page; sentence case; verbs on buttons.

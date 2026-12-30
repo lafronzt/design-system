@@ -5,7 +5,7 @@ order: 3
 
 # Logo and wordmark _(Proposed — provisional)_
 
-The master wordmark is **Tyler La Fronz** in Fraunces Medium, tracking −1.5%, with a 2px Antique Brass rule beneath, offset to the left edge of the text (asymmetry, not centring).
+The master wordmark is **Tyler La Fronz** set in Fraunces Medium, tracking −1.5%, in a single colour. It is a simple typographic wordmark with no rule or ornament, per the brand guide.
 
 `brand/assets/wordmark.svg` is a **working draft that uses live text**. A production version must be outlined from licensed font files by a designer before distribution.
 
@@ -13,8 +13,7 @@ The master wordmark is **Tyler La Fronz** in Fraunces Medium, tracking −1.5%, 
 
 | Variant           | Use                                                             |
 | ----------------- | --------------------------------------------------------------- |
-| Wordmark + rule   | Default. Light and dark surfaces.                               |
-| Wordmark only     | Small sizes (<120px wide), single-colour print.                 |
+| Wordmark          | Default. One colour on light and dark surfaces.                 |
 | Monogram _(Open)_ | Avatars, favicons. A "TLF" lockup is proposed but not designed. |
 
 ## Clear space and size
@@ -24,9 +23,9 @@ The master wordmark is **Tyler La Fronz** in Fraunces Medium, tracking −1.5%, 
 
 ## Colour
 
-- On Parchment / Warm Stone: Carbon text, Brass rule (rule is decorative; contrast is not required for it).
-- On Carbon / Walnut / Petrol: Parchment text, Brass rule.
-- Never: Brass for the text itself on light backgrounds; gradients; drop shadows; outlines; rotation; stretching.
+- On Parchment / Warm Stone: Carbon (or La Fronz Red) wordmark, one colour.
+- On Carbon / Walnut / Petrol: Parchment wordmark, one colour.
+- Never: Brass for the text on light backgrounds; added rules or ornament; gradients; drop shadows; outlines; rotation; stretching.
 
 ## Do not
 

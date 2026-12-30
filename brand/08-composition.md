@@ -12,5 +12,5 @@ order: 8
 - **Ornament:** restrained and structural — rules, numerals, overlines. If removing an ornament changes no meaning _and_ no rhythm, remove it.
 - **Surfaces:** one level of containment. Prefer rules and whitespace to nested cards.
 - **Shadows and radii:** shadows only on overlays; radii 2/4/8px; pills only for avatars and status dots.
-- **Motion:** 120–320ms, standard easing, opacity/transform only; always honour reduced motion.
+- **Motion:** 150–250ms, standard easing, opacity/transform only; always honour reduced motion.
 - **Density:** Editorial 24–32px section gaps scale to 96px; Engineering control height 32px; Institutional 44px controls.

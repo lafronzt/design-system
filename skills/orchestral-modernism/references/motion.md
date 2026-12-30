@@ -1,6 +1,6 @@
 # Motion
 
-Subtle, purposeful, short. Tokens: `--om-transition-duration-{micro 120ms, standard 200ms, expressive 320ms}`, `--om-transition-easing-{standard,enter,exit}`. Primitive `--om-motion-duration-{instant,fast,base,slow,deliberate}`.
+Subtle, purposeful, short. Tokens: `--om-transition-duration-{micro 150ms, standard 200ms, expressive 250ms}`, `--om-transition-easing-{standard,enter,exit}`. Primitive `--om-motion-duration-{instant,fast,base,slow,deliberate}` (`deliberate` is only the base for looping indicators; transitions stay within 150–250ms).
 
 - Animate `opacity`, `transform`, `background-color`, `border-color` only. Never layout properties.
 - Enter with `enter` easing, leave with `exit`, state changes with `standard`.
