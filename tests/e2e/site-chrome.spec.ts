@@ -176,4 +176,94 @@ test.describe('site chrome (static HTML)', () => {
     expect(o.style).not.toBe('none');
     expect(o.width).toBeGreaterThanOrEqual(2);
   });
+
+  for (const width of [390, 1280]) {
+    test(`a first section adds one section gap above its title at ${width}px`, async ({
+      browser,
+    }) => {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      try {
+        await page.goto(url);
+        // Make a section the first child of main, directly and inside a container.
+        for (const wrap of [false, true]) {
+          await page.evaluate((w) => {
+            const main = document.querySelector('.om-shell__main')!;
+            const sec = document.createElement('section');
+            sec.className = 'om-section';
+            sec.id = 'first-section';
+            sec.innerHTML = '<h1 class="om-section__title" id="first-title">Page title</h1>';
+            main.replaceChildren();
+            if (w) {
+              const c = document.createElement('div');
+              c.className = 'om-container';
+              c.append(sec);
+              main.append(c);
+            } else main.append(sec);
+          }, wrap);
+          const m = await page.evaluate(() => {
+            const main = document.querySelector('.om-shell__main')!;
+            const title = document.querySelector('#first-title')!.getBoundingClientRect();
+            return {
+              mainPad: parseFloat(getComputedStyle(main).paddingBlockStart),
+              sectionPad: parseFloat(
+                getComputedStyle(document.querySelector('#first-section')!).paddingBlockStart,
+              ),
+              gap: title.top - main.getBoundingClientRect().top,
+            };
+          });
+          // One section gap: the shell adds nothing, the section's own padding is all there is.
+          expect(m.mainPad, `wrap=${wrap}`).toBe(0);
+          expect(m.sectionPad, `wrap=${wrap}`).toBeGreaterThanOrEqual(48);
+          expect(Math.abs(m.gap - m.sectionPad), `wrap=${wrap}`).toBeLessThanOrEqual(1);
+        }
+      } finally {
+        await page.close();
+      }
+    });
+  }
+
+  test('icon-only links are square 44px targets with a centered 20px icon', async ({ page }) => {
+    await page.goto(url);
+    const links = page.locator('.om-link-list--icons .om-link-list__link');
+    expect(await links.count()).toBeGreaterThanOrEqual(2);
+    for (const m of await links.evaluateAll((els) =>
+      els.map((e) => {
+        const r = e.getBoundingClientRect();
+        const i = e.querySelector('svg')!.getBoundingClientRect();
+        return {
+          w: r.width,
+          h: r.height,
+          icon: [i.width, i.height],
+          dx: i.left + i.width / 2 - (r.left + r.width / 2),
+          dy: i.top + i.height / 2 - (r.top + r.height / 2),
+        };
+      }),
+    )) {
+      expect([m.w, m.h]).toEqual([44, 44]);
+      expect(m.icon).toEqual([20, 20]);
+      expect(Math.abs(m.dx)).toBeLessThanOrEqual(1);
+      expect(Math.abs(m.dy)).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test('footer: support link and copyright share a text baseline from md', async ({ browser }) => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    try {
+      await page.goto(url);
+      const baselines = await page.evaluate(() =>
+        ['.om-site-footer__support', '.om-site-footer__legal'].map((sel) => {
+          const el = document.querySelector(sel)!;
+          const probe = document.createElement('span');
+          probe.style.cssText = 'display:inline-block;width:0;height:0';
+          (el.querySelector('a') ?? el).append(probe);
+          const bottom = probe.getBoundingClientRect().bottom;
+          probe.remove();
+          return bottom;
+        }),
+      );
+      expect(Math.abs(baselines[0]! - baselines[1]!)).toBeLessThanOrEqual(1);
+    } finally {
+      await page.close();
+    }
+  });
 });

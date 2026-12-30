@@ -112,6 +112,21 @@
     gap: var(--om-space-2);
   }
 
+  /* Icon-only links: a square comfortable target with a centered icon. */
+  .om-link-list--icons .om-link-list__link {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--om-size-target-comfortable);
+    block-size: var(--om-size-target-comfortable);
+    padding: 0;
+  }
+
+  .om-link-list--icons .om-link-list__icon:is(svg),
+  .om-link-list--icons .om-link-list__icon svg {
+    inline-size: var(--om-size-icon-md);
+    block-size: var(--om-size-icon-md);
+  }
+
   .om-link-list__link {
     display: inline-flex;
     align-items: center;

@@ -178,6 +178,15 @@
     padding-block: var(--om-density-stack-loose);
   }
 
+  /* A first section brings its own top padding (the section gap), so the shell adds none:
+     the space above a page title is one section gap, not two paddings. */
+  .om-shell__main:has(
+    > .om-section:first-child,
+    > .om-container:first-child > .om-section:first-child
+  ) {
+    padding-block-start: 0;
+  }
+
   .om-shell__aside {
     grid-area: aside;
     display: none;

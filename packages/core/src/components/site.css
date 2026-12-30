@@ -155,13 +155,15 @@
       justify-self: end;
     }
 
+    /* Share a text baseline in the bottom row: the support link and the copyright. */
     .om-site-footer__support {
       grid-area: support;
+      align-self: baseline;
     }
 
     .om-site-footer__legal {
       grid-area: legal;
-      justify-self: end;
+      place-self: baseline end;
     }
   }
 
