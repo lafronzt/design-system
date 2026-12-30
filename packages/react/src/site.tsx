@@ -250,16 +250,21 @@ export function Hero({
 
 /* ---------- TagList ---------- */
 export interface TagListProps extends Omit<ComponentPropsWithoutRef<'ul'>, 'children'> {
-  /** Required accessible name, e.g. "Technologies". */
-  'aria-label': string;
+  /** Required accessible name, e.g. "Technologies". Use aria-labelledby instead beside a visible label. */
+  'aria-label'?: string;
+  /** badges (default): non-interactive badges. links: pass <a> elements for quiet topic links. */
+  variant?: 'badges' | 'links';
   tags: ReactNode[];
 }
 /** Labelled, wrapping, non-interactive badges. Use FilterGroup for interactive filtering. */
-export function TagList({ tags, className, ...p }: TagListProps) {
+export function TagList({ tags, variant = 'badges', className, ...p }: TagListProps) {
   return (
-    <ul className={cx('om-tag-list', className)} {...p}>
+    <ul
+      className={cx('om-tag-list', variant === 'links' && 'om-tag-list--links', className)}
+      {...p}
+    >
       {tags.map((t, i) => (
-        <li key={i} className="om-badge">
+        <li key={i} className={variant === 'badges' ? 'om-badge' : undefined}>
           {t}
         </li>
       ))}
