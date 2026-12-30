@@ -15,5 +15,6 @@ Framework-independent CSS for Orchestral Modernism: cascade layers (`om.reset`, 
 
 Core includes carousel, grouped filter, figure, article metadata and series styles. Import
 `enhanceCarousel` from `@lafronzt/core/carousel` only when you want carousel buttons and range text.
+Site chrome (`.om-site-header`, `.om-site-footer`, `.om-section`, `.om-page-header`, `.om-hero`, `.om-entry-card`, `.om-tag-list`, `.om-link-list`) works without JavaScript. Import `enhanceSiteHeader` from `@lafronzt/core/site-header` to collapse the header navigation behind a toggle on narrow screens.
 Use `@lafronzt/core/print.css` and opt in with `<body class="om-print">` for printable articles and résumés.
 See [editorial recipes](https://brand.lafronz.com/editorial-recipes) for HTML and Hugo integration.

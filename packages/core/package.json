@@ -34,6 +34,14 @@
       "types": "./dist/carousel.d.ts",
       "default": "./dist/carousel.js"
     },
+    "./site-header": {
+      "types": "./dist/site-header.d.ts",
+      "default": "./dist/site-header.js"
+    },
+    "./site-header.js": {
+      "types": "./dist/site-header.d.ts",
+      "default": "./dist/site-header.js"
+    },
     "./print.css": "./dist/print.css",
     "./fonts.css": "./dist/fonts.css",
     "./fonts/*": "./dist/fonts/*",

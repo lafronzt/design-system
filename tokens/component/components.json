@@ -317,5 +317,34 @@
       "$value": "{color.text.secondary}",
       "$type": "color"
     }
+  },
+  "site": {
+    "$description": "Site chrome: header, footer, hero. The rule colour defaults to Oxblood (Proposed) and can be re-pointed, e.g. to the La Fronz Red signature via the --signature modifiers.",
+    "rule": {
+      "width": {
+        "$value": "{shape.accent-width}",
+        "$type": "dimension"
+      },
+      "color": {
+        "$value": "{color.brand.expression.bg}",
+        "$type": "color"
+      },
+      "signature": {
+        "$value": "{color.brand.signature.bg}",
+        "$type": "color"
+      }
+    },
+    "header": {
+      "bg": {
+        "$value": "{color.surface.raised}",
+        "$type": "color"
+      }
+    },
+    "footer": {
+      "bg": {
+        "$value": "{color.surface.raised}",
+        "$type": "color"
+      }
+    }
   }
 }

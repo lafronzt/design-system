@@ -58,7 +58,13 @@ writeFileSync(
     inlineBreakpoints(read('layers.css') + '\n' + readFileSync(tokensCss, 'utf8') + '\n' + styles),
 );
 
-for (const file of ['carousel.js', 'carousel.d.ts', 'print.css'])
+for (const file of [
+  'carousel.js',
+  'carousel.d.ts',
+  'site-header.js',
+  'site-header.d.ts',
+  'print.css',
+])
   copyFileSync(resolve(SRC, file), resolve(DIST, file));
 
 // ---- Fonts (SIL OFL 1.1) ----
