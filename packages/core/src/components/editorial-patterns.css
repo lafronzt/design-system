@@ -46,6 +46,46 @@
     opacity: var(--om-opacity-disabled);
   }
 
+  /* ---------- Article header: title, source link, labelled topics, byline ----------
+     Shares the prose measure so the title, topics, series box and body align on one edge. */
+  .om-article-header {
+    display: grid;
+    gap: var(--om-space-3);
+    max-inline-size: var(--om-layout-measure-prose);
+  }
+
+  .om-article-header > * {
+    margin: 0;
+  }
+
+  .om-article-header__title {
+    overflow-wrap: break-word;
+  }
+
+  .om-article-header__source a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--om-size-target-min);
+  }
+
+  .om-article-header__topics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--om-space-3);
+    color: var(--om-color-text-secondary);
+    font-size: var(--om-type-caption-size);
+  }
+
+  /* Rhythm below the header: the series box, then the reading body. */
+  .om-article-header + .om-series {
+    margin-block-start: var(--om-space-6);
+  }
+
+  :is(.om-article-header, .om-series) + .om-prose {
+    margin-block-start: var(--om-space-8);
+  }
+
   .om-article-meta {
     display: flex;
     flex-wrap: wrap;
@@ -86,7 +126,12 @@
   }
 
   .om-series__list {
+    margin: 0;
     padding-inline-start: var(--om-space-6);
+  }
+
+  .om-series > :is(h2, h3, h4) {
+    margin: 0;
   }
 
   .om-series__list > li + li {
