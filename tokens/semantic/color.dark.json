@@ -327,6 +327,13 @@
         },
         "border": {
           "$value": "{color.oxblood.300}"
+        },
+        "surface": {
+          "$value": "{color.oxblood.900}",
+          "$description": "Deep Oxblood feature surface: one per view, for selected editorial moments. Text on it uses surface-fg."
+        },
+        "surface-fg": {
+          "$value": "{color.neutral.50}"
         }
       }
     }
