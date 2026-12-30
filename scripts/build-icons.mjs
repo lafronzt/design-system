@@ -1,5 +1,5 @@
 // Curated Lucide subset → framework-independent SVG strings + sprite. Lucide is ISC licensed.
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, copyFileSync, mkdirSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const pkgDir = resolve(ROOT, 'packages/icons');
 const require = createRequire(resolve(pkgDir, 'package.json'));
-const lucide = resolve(dirname(require.resolve('lucide-static/package.json')), 'icons');
+const lucidePackage = dirname(require.resolve('lucide-static/package.json'));
+const lucide = resolve(lucidePackage, 'icons');
 
 export const ICONS = [
   'activity',
@@ -52,6 +53,7 @@ export const ICONS = [
 const dist = resolve(pkgDir, 'dist');
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
+copyFileSync(resolve(lucidePackage, 'LICENSE'), resolve(dist, 'THIRD-PARTY-NOTICES.txt'));
 
 const inner = {};
 for (const n of ICONS) {

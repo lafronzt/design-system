@@ -167,18 +167,24 @@ export default function PortfolioApp() {
                       key={w.id}
                       meta={`${w.kind} · ${w.year}`}
                       title={
-                        <a href="#work" aria-label={`${w.title} (sample link)`}>
-                          {w.title}
-                          <ArrowUpRight
-                            size={20}
-                            aria-hidden="true"
-                            style={{
-                              display: 'inline-block',
-                              marginInlineStart: 'var(--om-space-2)',
-                              verticalAlign: 'text-bottom',
-                            }}
-                          />
-                        </a>
+                        w.id === 'nyc' ? (
+                          <a href="https://www.nyc-affordability.com/">
+                            {w.title}
+                            <ArrowUpRight
+                              size={20}
+                              aria-hidden="true"
+                              style={{
+                                display: 'inline-block',
+                                marginInlineStart: 'var(--om-space-2)',
+                                verticalAlign: 'text-bottom',
+                              }}
+                            />
+                          </a>
+                        ) : w.id === 'ds' ? (
+                          <a href="/">{w.title}</a>
+                        ) : (
+                          w.title
+                        )
                       }
                       summary={w.blurb}
                     />
@@ -212,9 +218,9 @@ export default function PortfolioApp() {
               <GridItem md={8}>
                 <Stack>
                   <Feature aria-labelledby="featured-essay">
-                    <p className="om-overline">Featured essay</p>
+                    <p className="om-overline">Featured essay · sample content</p>
                     <h3 id="featured-essay" className="om-h2">
-                      <a href="#writing">{writing[0]!.title}</a>
+                      {writing[0]!.title}
                     </h3>
                     <p>
                       <time dateTime={writing[0]!.date}>
@@ -228,7 +234,7 @@ export default function PortfolioApp() {
                       <EditorialListItem
                         key={w.title}
                         meta={<time dateTime={w.date}>{fmt.format(new Date(w.date))}</time>}
-                        title={<a href="#writing">{w.title}</a>}
+                        title={w.title}
                         aside={
                           <>
                             {w.mins} min read · <Badge tone="neutral">Sample</Badge>

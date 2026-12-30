@@ -5,11 +5,19 @@ name: Release
 # See docs/RELEASING.md.
 on:
   push: { branches: [main] }
-permissions: { contents: write, pull-requests: write, id-token: write }
+permissions: { contents: read }
 
 jobs:
-  release:
+  quality:
     if: vars.RELEASE_ENABLED == 'true'
+    uses: ./.github/workflows/ci.yml
+  visual:
+    if: vars.RELEASE_ENABLED == 'true'
+    uses: ./.github/workflows/visual.yml
+  release:
+    needs: [quality, visual]
+    if: vars.RELEASE_ENABLED == 'true'
+    permissions: { contents: write, pull-requests: write, id-token: write }
     runs-on: ubuntu-latest
     steps:
       # actions/checkout cannot fetch SHA-256 repositories (it runs a SHA-1 `git init`), so check out manually.
@@ -28,7 +36,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version-file: .nvmrc, cache: pnpm, registry-url: 'https://registry.npmjs.org' }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm validate && pnpm build && pnpm test
+      - run: pnpm build:packages && pnpm verify:packages
       - uses: changesets/action@v1
         with:
           version: pnpm version-packages

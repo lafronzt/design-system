@@ -40,10 +40,12 @@ Mode is independent and **light by default**: `data-mode="light|dark"`; `data-mo
 
 ## Minimal setup
 
+For plain HTML, copy `fonts.css`, `fonts/` and `orchestral.css` from the installed core package’s `dist/` directory into your site’s public `vendor/om/` directory. Serve them under those URLs.
+
 ```html
 <html lang="en" data-theme="engineering">
-  <link rel="stylesheet" href="@lafronzt/core/fonts.css" />
-  <link rel="stylesheet" href="@lafronzt/core/orchestral.css" />
+  <link rel="stylesheet" href="/vendor/om/fonts.css" />
+  <link rel="stylesheet" href="/vendor/om/orchestral.css" />
 </html>
 ```
 

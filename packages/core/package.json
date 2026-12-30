@@ -4,7 +4,9 @@
   "description": "Framework-independent Orchestral Modernism CSS: layers, base styles, layout, and components.",
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lafronzt/design-system.git",
@@ -23,6 +25,7 @@
     ".": "./dist/orchestral.css",
     "./css": "./dist/orchestral.css",
     "./orchestral.css": "./dist/orchestral.css",
+    "./styles.css": "./dist/styles.css",
     "./fonts.css": "./dist/fonts.css",
     "./fonts/*": "./dist/fonts/*",
     "./src/*": "./src/*",

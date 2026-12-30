@@ -8,7 +8,7 @@
     },
     "la-fronz-red": {
       "$value": "{color.fronz.700}",
-      "$description": "La Fronz Red #740000. Canonical primary brand colour and the signature of TylerLaFronz.com: authority, heritage, confidence, professional identity. Provisional until approved."
+      "$description": "La Fronz Red #740000. Canonical primary brand colour and the signature of TylerLaFronz.com: authority, heritage, confidence, professional identity."
     },
     "oxblood": {
       "$value": "{color.oxblood.700}",
@@ -20,7 +20,7 @@
     },
     "antique-brass": {
       "$value": "{color.brass.500}",
-      "$description": "Antique Brass #B58A4B. Decorative/large display or on dark surfaces only; not small text on light."
+      "$description": "Antique Brass #B58A4B. Decorative on Parchment. Use an accessible semantic foreground for meaningful content."
     },
     "heritage-olive": {
       "$value": "{color.olive.700}",

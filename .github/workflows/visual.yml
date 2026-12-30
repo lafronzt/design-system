@@ -2,6 +2,7 @@ name: Visual regression
 # Baselines are Chromium-only and generated on Linux (see docs/DECISIONS.md ADR-011).
 # Run "Update visual snapshots" to regenerate them deliberately; never auto-accept diffs.
 on:
+  workflow_call:
   pull_request:
   workflow_dispatch:
 permissions: { contents: read }

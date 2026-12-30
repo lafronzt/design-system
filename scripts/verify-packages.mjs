@@ -64,7 +64,6 @@ writeFileSync(
       private: true,
       type: 'module',
       dependencies: { ...overrides, react: '^19.3.1', 'react-dom': '^19.3.1' },
-      pnpm: { overrides },
     },
     null,
     2,
@@ -88,6 +87,10 @@ if (tokens.primitive.brand.oxblood.toUpperCase() !== '#681F2D') throw new Error(
 if (tokens.primitive.brand['la-fronz-red'].toUpperCase() !== '#740000') throw new Error('La Fronz Red drift');
 if (THEMES.length !== 3 || !themeInitScript().includes('om-preference')) throw new Error('themes failed');
 if (!icon('check').includes('<svg')) throw new Error('icons failed');
+const notices = readFileSync(require.resolve('@lafronzt/icons/notices.txt'), 'utf8');
+if (!notices.includes('Lucide') || !notices.includes('Cole Bemis')) throw new Error('missing icon notices');
+const interchange = JSON.parse(readFileSync(require.resolve('@lafronzt/tokens/dtcg/editorial-light.tokens.json'), 'utf8'));
+if (interchange.brand.oxblood.$value.colorSpace !== 'srgb') throw new Error('DTCG color must use an sRGB object');
 for (const f of ['@lafronzt/core/orchestral.css', '@lafronzt/core/fonts.css', '@lafronzt/tokens/css', '@lafronzt/tailwind/theme.css', '@lafronzt/themes/css/editorial.css']) {
   if (readFileSync(require.resolve(f), 'utf8').length < 100) throw new Error('empty ' + f);
 }

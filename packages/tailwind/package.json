@@ -4,7 +4,9 @@
   "description": "Optional Tailwind CSS v4 theme mapping for Orchestral Modernism tokens.",
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lafronzt/design-system.git",

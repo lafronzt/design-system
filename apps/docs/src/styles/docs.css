@@ -70,6 +70,24 @@
   min-inline-size: calc(var(--om-space-32) + var(--om-space-8));
 }
 
+@media (max-width: 40rem) {
+  .docs-header {
+    padding-block: var(--om-space-2);
+  }
+
+  .docs-switcher .om-select-wrap {
+    min-inline-size: 0;
+  }
+
+  .docs-mobile-nav {
+    padding-block: var(--om-space-2);
+  }
+
+  .docs-hero {
+    padding-block-start: var(--om-density-stack-loose);
+  }
+}
+
 .prose {
   max-inline-size: var(--om-layout-measure-prose);
 }
@@ -114,6 +132,10 @@
 
 .prose--wide {
   max-inline-size: none;
+}
+
+.prose--wide > :where(p, ul, ol, blockquote) {
+  max-inline-size: var(--om-layout-measure-prose);
 }
 
 .swatch-grid {

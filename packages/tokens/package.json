@@ -4,7 +4,9 @@
   "description": "Orchestral Modernism design tokens (DTCG source, generated CSS/JS/TS/JSON).",
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lafronzt/design-system.git",

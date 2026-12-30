@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useLayoutEffect, useId, useRef, useState } from 'react';
 
 /** Small, dependency-free SVG charts. Colours come from tokens, so they follow theme and mode. */
 export interface Series {
@@ -15,7 +15,7 @@ const P = { l: 44, r: 84, t: 16, b: 28 };
 function useWidth(initial = 600) {
   const ref = useRef<HTMLElement>(null);
   const [w, setW] = useState(initial);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
     const ro = new ResizeObserver(([e]) => {
@@ -101,6 +101,7 @@ export function LineChart({
         aria-labelledby={`${id}-t ${id}-d`}
         style={{
           display: 'block',
+          inlineSize: '100%',
           fontFamily: 'var(--om-font-family-sans)',
           fontSize: 'var(--om-font-size-xs)',
         }}

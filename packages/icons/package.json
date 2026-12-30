@@ -24,6 +24,7 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./notices.txt": "./dist/THIRD-PARTY-NOTICES.txt",
     "./sprite.svg": "./dist/sprite.svg",
     "./package.json": "./package.json"
   },

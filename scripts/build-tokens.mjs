@@ -1,9 +1,10 @@
-// Builds all consumable token formats from tokens/**/*.json (DTCG). Generated output is never committed.
+// Builds all consumable token formats from tokens/**/*.json. Generated output is never committed.
 import StyleDictionary from 'style-dictionary';
 import ts from 'typescript';
-import { cpSync, mkdirSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { exportDtcg } from './export-dtcg.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const T = (p) => resolve(ROOT, 'tokens', p);
@@ -250,7 +251,13 @@ export async function build() {
         getNewLine: () => '\n',
       }),
     );
-  cpSync(resolve(ROOT, 'tokens'), resolve(out, 'dtcg'), { recursive: true });
+  const dtcgModes = { base: { light: baseLight, dark: baseDark }, ...resolved };
+  for (const [family, modes] of Object.entries(dtcgModes)) {
+    for (const [mode, list] of Object.entries(modes)) {
+      const file = resolve(out, 'dtcg', `${family}-${mode}.tokens.json`);
+      writeFileSync(file, JSON.stringify(exportDtcg(list), null, 2) + '\n');
+    }
+  }
 
   // themes package gets per-theme CSS
   const tOut = resolve(ROOT, 'packages/themes/dist/css');

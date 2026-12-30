@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it, beforeEach } from 'vitest';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -56,6 +56,43 @@ describe('skill installer', () => {
     expect(readFileSync(f, 'utf8')).toBe('my edits');
     expect(run(['update', '--agent', 'claude', '--yes']).status).toBe(0);
     expect(readFileSync(f, 'utf8')).not.toBe('my edits');
+  });
+
+  it('verifies against same-version source content and refreshes the install', () => {
+    const fork = join(proj, 'source');
+    mkdirSync(join(fork, 'scripts'), { recursive: true });
+    const script = join(fork, 'scripts/install-skill.mjs');
+    cpSync(SCRIPT, script);
+    const skill = join(fork, 'skills/orchestral-modernism');
+    cpSync(resolve(__dirname, '../skills/orchestral-modernism'), skill, { recursive: true });
+    const call = (action: string) =>
+      spawnSync(
+        'node',
+        [script, action, '--scope', 'project', '--project-dir', proj, '--agent', 'codex'],
+        {
+          encoding: 'utf8',
+          input: '',
+        },
+      );
+
+    expect(call('install').status).toBe(0);
+    writeFileSync(join(skill, 'references/color.md'), 'Updated guidance at the same version.');
+    expect(call('verify').status).toBe(1);
+    expect(call('update').status).toBe(0);
+    expect(call('verify').status).toBe(0);
+    expect(readFileSync(join(codex(), 'references/color.md'), 'utf8')).toBe(
+      'Updated guidance at the same version.',
+    );
+  });
+
+  it('refuses deletion with an invalid manifest even with confirmation', () => {
+    expect(run(['install', '--agent', 'codex']).status).toBe(0);
+    const path = join(codex(), '.om-install.json');
+    const manifest = JSON.parse(readFileSync(path, 'utf8'));
+    manifest.files['../outside.md'] = '0'.repeat(64);
+    writeFileSync(path, JSON.stringify(manifest));
+    expect(run(['uninstall', '--agent', 'codex', '--yes']).status).toBe(1);
+    expect(existsSync(join(codex(), 'SKILL.md'))).toBe(true);
   });
 
   it('uninstall removes only managed files and refuses unmanaged directories', () => {

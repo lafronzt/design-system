@@ -1276,17 +1276,20 @@ export const components: ComponentDoc[] = [
     group: 'Layout',
     role: 'structural',
     support: 'css-only',
-    summary: 'Header, optional sidebar (≥lg) and aside (≥xl), main, footer, and a skip link.',
-    html: '<div class="om-shell om-shell--sidebar"><a class="om-skip-link" href="#main">Skip</a><header class="om-shell__header">…</header>…</div>',
+    summary: 'Header, responsive navigation and optional aside, main, footer, and a skip link.',
+    html: '<div class="om-shell om-shell--sidebar om-shell--stack-nav"><a class="om-skip-link" href="#main">Skip</a><header class="om-shell__header">…</header>…</div>',
     props: [
       { name: 'header, nav, aside, footer', type: 'ReactNode', description: 'Slots.' },
       { name: 'skipLabel', type: 'string', default: "'Skip to content'", description: '' },
+      { name: 'mainId', type: 'string', default: "'main'", description: 'Skip link destination.' },
     ],
     a11y: [
       'Skip link target is `main#main` (focusable).',
       'Landmarks: header, nav, main, aside, footer.',
     ],
-    guidance: ['This documentation site is built with it.'],
+    guidance: [
+      'Navigation appears above the content on narrow screens and in a sidebar at the large breakpoint.',
+    ],
     code: `<PageShell header={<Header />} nav={<SideNav />}>…</PageShell>`,
     Demo: () => (
       <p>

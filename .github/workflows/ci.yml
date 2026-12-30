@@ -1,10 +1,11 @@
 name: CI
 on:
   push: { branches: [main] }
+  workflow_call:
   pull_request:
 permissions: { contents: read }
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -31,6 +32,7 @@ jobs:
       - name: Token schema, references, WCAG contrast, skill + reference drift
         run: pnpm validate
       - run: pnpm lint
+      - run: pnpm format:check
       - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm test

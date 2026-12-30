@@ -9,16 +9,22 @@ name: Publish to GitHub Packages (private)
 # See docs/RELEASING.md.
 on:
   workflow_dispatch:
-permissions:
-  contents: write
-  packages: write
+permissions: { contents: read }
 concurrency:
   group: publish-github
   cancel-in-progress: false
 
 jobs:
-  publish:
+  quality:
     if: vars.PUBLISH_ENABLED == 'true'
+    uses: ./.github/workflows/ci.yml
+  visual:
+    if: vars.PUBLISH_ENABLED == 'true'
+    uses: ./.github/workflows/visual.yml
+  publish:
+    needs: [quality, visual]
+    if: vars.PUBLISH_ENABLED == 'true'
+    permissions: { contents: write, packages: write }
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -43,8 +49,8 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: '@lafronzt'
       - run: pnpm install --frozen-lockfile
-      - name: Validate, build and test
-        run: pnpm validate && pnpm build && pnpm test
+      - name: Build release artifacts
+        run: pnpm build:packages
       - name: Verify the packages install and work from a clean project
         run: pnpm verify:packages
 

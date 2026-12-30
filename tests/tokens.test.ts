@@ -41,6 +41,29 @@ describe('token build', () => {
     expect(css).toContain('prefers-color-scheme: dark');
   });
 
+  it('exports self-contained DTCG 2025.10 documents across families and modes', () => {
+    const dir = 'packages/tokens/dist/dtcg';
+    const web = JSON.parse(read('packages/tokens/dist/json/tokens.json'));
+    for (const family of ['base', 'editorial', 'engineering', 'institutional']) {
+      const expected = family === 'base' ? web.semantic : web.themes[family];
+      for (const mode of ['light', 'dark']) {
+        const document = JSON.parse(read(`${dir}/${family}-${mode}.tokens.json`));
+        expect(document.brand.oxblood.$value).toEqual({
+          colorSpace: 'srgb',
+          components: [104 / 255, 31 / 255, 45 / 255],
+          hex: '#681f2d',
+        });
+        expect(document.color.surface.page.$value.hex).toBe(expected[mode].color.surface.page);
+        expect(document.space['1'].$value).toEqual({ value: 4, unit: 'px' });
+        expect(document.font.size.lg.$value).toEqual({ value: 1.1875, unit: 'rem' });
+        expect(document.font.size.lg.$extensions['com.lafronzt.web'].cssValue).toMatch(/^clamp/);
+        expect(document.font.tracking.tight.$value).toBe(-0.015);
+        expect(document.font.family.sans.$value[0]).toBe('IBM Plex Sans');
+        expect(document.elevation.overlay.$value.offsetY).toEqual({ value: 8, unit: 'px' });
+      }
+    }
+  });
+
   it('uses a 4px spacing base and architectural radii', () => {
     const t = JSON.parse(read('packages/tokens/dist/json/tokens.json')).primitive;
     expect(t.space['1']).toBe('4px');

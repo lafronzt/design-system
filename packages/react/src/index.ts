@@ -1,3 +1,5 @@
+'use client';
+
 export * from './layout.js';
 export * from './actions.js';
 export * from './forms.js';

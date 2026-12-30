@@ -4,7 +4,9 @@
   "description": "Theme CSS and runtime helpers (editorial, engineering, institutional; light/dark).",
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lafronzt/design-system.git",

@@ -261,12 +261,20 @@ test.describe('readability (ADR-021)', () => {
     }
   });
 
-  test('editorial list rows have one link each and no cards', async ({ page }) => {
+  test('editorial list rows have at most one link, only where a destination exists, and no cards', async ({
+    page,
+  }) => {
     await page.goto('/examples/portfolio');
     await settle(page);
     const rows = page.locator('#work .om-editorial-list__item');
     expect(await rows.count()).toBe(4);
-    for (let i = 0; i < 4; i++) expect(await rows.nth(i).getByRole('link').count()).toBe(1);
+    let linked = 0;
+    for (let i = 0; i < 4; i++) {
+      const n = await rows.nth(i).getByRole('link').count();
+      expect(n).toBeLessThanOrEqual(1);
+      linked += n;
+    }
+    expect(linked).toBe(2); // NYC Affordability and this design system
     expect(await page.locator('#work .om-card, #writing .om-card').count()).toBe(0);
   });
 });
