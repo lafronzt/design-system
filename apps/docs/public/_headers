@@ -4,3 +4,6 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+/om/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600

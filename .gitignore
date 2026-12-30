@@ -12,3 +12,5 @@ playwright-report/
 .dev.vars
 # Generated token outputs are never the source of truth
 packages/*/dist/
+# Generated: core CSS published with the docs site
+apps/docs/public/om/

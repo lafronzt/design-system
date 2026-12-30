@@ -11,7 +11,7 @@
     "tokens:build": "node scripts/build-tokens.mjs",
     "tokens:validate": "node scripts/validate-tokens.mjs",
     "tokens:contrast": "node scripts/validate-contrast.mjs",
-    "build:css": "node scripts/build-core.mjs",
+    "build:css": "node scripts/build-core.mjs && node scripts/copy-core-to-docs.mjs",
     "build:icons": "node scripts/build-icons.mjs",
     "build:tailwind": "node scripts/build-tailwind.mjs",
     "build:packages": "pnpm tokens:build && pnpm tokens:contrast && pnpm build:css && pnpm build:icons && pnpm build:tailwind && pnpm -r --filter \"./packages/*\" run --if-present build",

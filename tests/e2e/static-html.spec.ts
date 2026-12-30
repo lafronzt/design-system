@@ -60,3 +60,24 @@ test.describe('canonical origin', () => {
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', expected);
     });
 });
+
+test.describe('core CSS published at /om/', () => {
+  for (const [path, type, needle] of [
+    ['/om/orchestral.css', /text\/css/, '--om-color-brand-signature-bg'],
+    ['/om/fonts.css', /text\/css/, '@font-face'],
+    ['/om/README.txt', /text\/plain/, 'Orchestral Modernism core CSS'],
+  ] as const)
+    test(`${path} is served`, async ({ request }) => {
+      const r = await request.get(path);
+      expect(r.status()).toBe(200);
+      expect(r.headers()['content-type']).toMatch(type);
+      expect(await r.text()).toContain(needle);
+    });
+
+  test('fonts referenced by /om/fonts.css exist', async ({ request }) => {
+    const css = await (await request.get('/om/fonts.css')).text();
+    const urls = [...css.matchAll(/url\('\.\/(fonts\/[^']+)'\)/g)].map((m) => m[1]!);
+    expect(urls.length).toBeGreaterThanOrEqual(8);
+    for (const u of urls) expect((await request.get(`/om/${u}`)).status(), u).toBe(200);
+  });
+});

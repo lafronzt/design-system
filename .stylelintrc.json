@@ -1,6 +1,12 @@
 {
   "extends": ["stylelint-config-standard"],
-  "ignoreFiles": ["**/dist/**", "**/node_modules/**", "**/.astro/**", "packages/tokens/dist/**"],
+  "ignoreFiles": [
+    "**/dist/**",
+    "**/node_modules/**",
+    "**/.astro/**",
+    "apps/docs/public/om/**",
+    "packages/tokens/dist/**"
+  ],
   "rules": {
     "selector-class-pattern": [
       "^(om-)?[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$|^(copy-token|swatch.*|ramp.*|theme-panel|docs-.*|preview|prose.*|codeblock|specimen-row|pill-free-tag)$",
