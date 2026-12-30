@@ -5,3 +5,8 @@ packages:
 allowBuilds:
   esbuild: true
   workerd: true
+# Security: patched transitive dependencies (Dependabot alerts). Remove when the parents catch up.
+overrides:
+  ws: '>=8.23.2'
+  domutils: '>=4.1.0'
+  css-what: '>=8.1.0'
