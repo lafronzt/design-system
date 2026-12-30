@@ -6,6 +6,9 @@ name: Deploy docs to Cloudflare
 # Then run this workflow from the Actions tab. See docs/DEPLOYMENT.md.
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 permissions:
   contents: read
 concurrency:
