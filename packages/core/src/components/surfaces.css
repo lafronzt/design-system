@@ -40,6 +40,33 @@
     letter-spacing: var(--om-type-h4-tracking);
   }
 
+  /* Whole-card link: the card is the single <a> (one tab stop, one focus ring, nothing nested). */
+  .om-card--link {
+    color: var(--om-color-text-primary);
+    text-decoration: none;
+    transition: border-color var(--om-transition-duration-micro)
+      var(--om-transition-easing-standard);
+  }
+
+  .om-card--link:hover {
+    border-color: var(--om-color-border-strong);
+  }
+
+  .om-card--link .om-card__title {
+    display: block;
+  }
+
+  .om-card--link:hover .om-card__title {
+    text-decoration: underline;
+    text-decoration-thickness: var(--om-border-width-regular);
+    text-underline-offset: 0.2em;
+  }
+
+  .om-card__description {
+    margin: 0;
+    color: var(--om-color-text-secondary);
+  }
+
   .om-card__footer {
     margin-block-start: auto;
     padding-block-start: var(--om-density-stack-default);

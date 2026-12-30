@@ -115,6 +115,124 @@
     color: var(--om-color-text-secondary);
   }
 
+  /* Compact: title and date on one row, no summary. */
+  .om-editorial-list--compact .om-editorial-list__item {
+    padding-block: var(--om-space-3);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'body' 'meta';
+    align-items: baseline;
+  }
+
+  .om-editorial-list--compact .om-editorial-list__body {
+    grid-area: body;
+    max-inline-size: none;
+  }
+
+  .om-editorial-list--compact .om-editorial-list__title {
+    font: var(--om-type-h4-weight) var(--om-type-h4-size) / var(--om-type-h4-leading)
+      var(--om-type-h4-family);
+  }
+
+  .om-editorial-list--compact .om-editorial-list__meta {
+    grid-area: meta;
+    font: var(--om-type-caption-weight) var(--om-type-caption-size) / var(--om-type-caption-leading)
+      var(--om-type-caption-family);
+    letter-spacing: normal;
+    text-transform: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (--om-bp-sm) {
+    .om-editorial-list--compact .om-editorial-list__item {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: 'body meta';
+    }
+  }
+
+  /* Dated entries (experience, education, certifications): date column, organisation, bullets. */
+  .om-editorial-list__org {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--om-space-1) var(--om-space-2);
+    margin: 0;
+    color: var(--om-color-text-secondary);
+  }
+
+  .om-editorial-list__org a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--om-space-2);
+    min-block-size: var(--om-size-target-min);
+  }
+
+  /* Logos are one text line tall and inherit the text colour. */
+  .om-editorial-list__logo {
+    display: inline-flex;
+    flex: none;
+    block-size: 1lh;
+    max-inline-size: calc(1lh * 2);
+    fill: currentcolor;
+    color: inherit;
+  }
+
+  .om-editorial-list__logo > :is(svg, img) {
+    block-size: 100%;
+    inline-size: auto;
+    max-inline-size: 100%;
+  }
+
+  .om-editorial-list__bullets {
+    margin: 0;
+    padding-inline-start: var(--om-space-5);
+    list-style: square;
+  }
+
+  .om-editorial-list__print-date {
+    display: none;
+  }
+
+  @media print {
+    .om-editorial-list--dated {
+      border-block-start: 0;
+    }
+
+    .om-editorial-list--dated .om-editorial-list__item {
+      display: block;
+      padding-block: var(--om-space-2);
+      border-block-end: 0;
+      break-inside: avoid;
+    }
+
+    .om-editorial-list--dated .om-editorial-list__meta,
+    .om-editorial-list__logo {
+      display: none;
+    }
+
+    .om-editorial-list--dated .om-editorial-list__body {
+      max-inline-size: none;
+    }
+
+    .om-editorial-list--dated .om-editorial-list__title {
+      display: inline;
+    }
+
+    .om-editorial-list__print-date {
+      display: inline;
+      font-weight: var(--om-font-weight-regular);
+    }
+
+    /* Wide tracking and capitals split into separate glyph runs in the PDF text layer. */
+    .om-editorial-list--dated .om-badge {
+      letter-spacing: normal;
+      text-transform: none;
+    }
+
+    .om-editorial-list__title a::after {
+      content: none;
+    }
+  }
+
   /* ---------- Feature: a deep Oxblood panel for one selected editorial moment per view. ---------- */
   .om-feature {
     display: flex;

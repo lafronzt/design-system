@@ -1,5 +1,47 @@
 /* Load after orchestral.css on pages that opt in to printing. */
 @layer om.utilities {
+  /* Print-only identity block for résumés and articles. Hidden on screen. Set --om-print-accent to
+     tint the top rule (Proposed); it defaults to the print ink so the page stays monochrome. */
+  @media screen {
+    .om-print-header {
+      display: none;
+    }
+  }
+
+  @media print {
+    .om-print-header {
+      margin-block-end: var(--om-space-3);
+      padding-block: var(--om-space-2);
+      border-block-start: var(--om-border-width-regular) solid
+        var(--om-print-accent, var(--om-print-ink, ButtonText));
+      border-block-end: var(--om-border-width-hairline) solid var(--om-print-ink, ButtonText);
+      break-after: avoid;
+      break-inside: avoid;
+    }
+
+    .om-print-header__identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--om-space-1) var(--om-space-3);
+    }
+
+    .om-print-header__name {
+      font-size: var(--om-font-size-xl);
+      line-height: var(--om-font-line-height-snug);
+    }
+
+    .om-print-header__role {
+      margin: var(--om-space-1) 0 0;
+      font-weight: var(--om-font-weight-bold);
+    }
+
+    .om-print-header__summary {
+      margin: 0;
+    }
+  }
+
   @media screen {
     .om-print-only {
       display: none;

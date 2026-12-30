@@ -1,0 +1,229 @@
+@layer om.components {
+  /* ---------- Description list: stacked (default) or side by side ----------
+     Wrap each term and description in .om-dl__item. --side needs the wrappers. */
+  .om-dl {
+    margin: 0;
+  }
+
+  .om-dl__item + .om-dl__item {
+    margin-block-start: var(--om-density-stack-default);
+  }
+
+  .om-dl > .om-dl__term:not(:first-child) {
+    margin-block-start: var(--om-density-stack-default);
+  }
+
+  .om-dl__term {
+    margin: 0;
+    font-weight: var(--om-font-weight-semibold);
+  }
+
+  .om-dl__description {
+    margin: var(--om-space-1) 0 0;
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+
+  .om-dl--divided .om-dl__item {
+    padding-block: var(--om-space-3);
+    border-block-end: var(--om-border-width-hairline) solid var(--om-color-border-subtle);
+  }
+
+  .om-dl--divided .om-dl__item + .om-dl__item {
+    margin-block-start: 0;
+  }
+
+  @media (--om-bp-sm) {
+    .om-dl--side .om-dl__item {
+      display: grid;
+      grid-template-columns: minmax(var(--om-space-24), 1fr) minmax(0, 3fr);
+      gap: var(--om-space-1) var(--om-density-gutter);
+    }
+
+    .om-dl--side .om-dl__description {
+      margin: 0;
+    }
+  }
+
+  /* ---------- Icon tile and media object ---------- */
+  .om-icon-tile {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--om-size-target-comfortable);
+    block-size: var(--om-size-target-comfortable);
+    background: var(--om-color-surface-accent);
+    border-radius: var(--om-radius-sm);
+    color: var(--om-color-text-accent);
+    text-decoration: none;
+  }
+
+  a.om-icon-tile:hover {
+    background: var(--om-color-action-secondary-bg-hover);
+  }
+
+  .om-icon-tile svg {
+    inline-size: var(--om-size-icon-lg);
+    block-size: var(--om-size-icon-lg);
+    fill: currentcolor;
+  }
+
+  .om-media {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--om-space-3);
+    align-items: start;
+  }
+
+  /* Clear space between stacked items, so one item's actions never touch the next title. */
+  .om-media + .om-media {
+    margin-block-start: var(--om-density-stack-default);
+  }
+
+  .om-media__body {
+    display: grid;
+    gap: var(--om-space-2);
+    min-inline-size: 0;
+  }
+
+  .om-media__body > * {
+    margin: 0;
+  }
+
+  .om-media__title {
+    font: var(--om-type-h4-weight) var(--om-type-h4-size) / var(--om-type-h4-leading)
+      var(--om-type-h4-family);
+    overflow-wrap: anywhere;
+  }
+
+  .om-media__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--om-space-2) var(--om-space-4);
+    padding-block-end: var(--om-space-1);
+    font-weight: var(--om-font-weight-semibold);
+  }
+
+  .om-media__actions a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--om-size-target-min);
+  }
+
+  /* ---------- Skill grid: icon above a visible label ---------- */
+  .om-skill-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, calc(var(--om-space-16) * 1.5)), 1fr)
+    );
+    gap: var(--om-space-4) var(--om-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .om-skill-grid__item {
+    min-inline-size: 0;
+  }
+
+  .om-skill-grid__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--om-space-1);
+    min-block-size: var(--om-size-target-comfortable);
+    color: var(--om-color-text-primary);
+    text-align: center;
+    text-decoration: none;
+  }
+
+  a.om-skill-grid__content:hover .om-skill-grid__label {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .om-skill-grid__icon {
+    display: inline-flex;
+    color: var(--om-color-text-accent);
+  }
+
+  .om-skill-grid__icon svg {
+    inline-size: var(--om-size-icon-xl);
+    block-size: var(--om-size-icon-xl);
+    fill: currentcolor;
+  }
+
+  .om-skill-grid__label {
+    font-size: var(--om-type-caption-size);
+    line-height: var(--om-type-caption-leading);
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- Check list ---------- */
+  .om-check-list {
+    display: grid;
+    gap: var(--om-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .om-check-list > li {
+    position: relative;
+    padding-inline-start: var(--om-space-6);
+  }
+
+  .om-check-list > li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: var(--om-space-1);
+    inset-block-start: var(--om-space-1);
+    inline-size: var(--om-space-2);
+    block-size: var(--om-space-3);
+    border: solid var(--om-color-text-accent);
+    border-width: 0 var(--om-border-width-regular) var(--om-border-width-regular) 0;
+    transform: rotate(45deg);
+  }
+
+  /* ---------- Print: skills and workflow become one dot-separated line of text ---------- */
+  @media print {
+    .om-skill-grid,
+    .om-check-list {
+      display: block;
+    }
+
+    .om-skill-grid__item,
+    .om-check-list > li {
+      display: inline;
+      padding: 0;
+    }
+
+    .om-skill-grid__item + .om-skill-grid__item::before,
+    .om-check-list > li + li::before {
+      content: '\00a0\00b7\00a0';
+      position: static;
+      inline-size: auto;
+      block-size: auto;
+      border: 0;
+      transform: none;
+    }
+
+    .om-check-list > li:first-child::before {
+      content: none;
+    }
+
+    .om-skill-grid__icon {
+      display: none;
+    }
+
+    .om-skill-grid__content {
+      display: inline;
+      min-block-size: 0;
+    }
+
+    .om-skill-grid__label {
+      font-size: inherit;
+    }
+  }
+}
