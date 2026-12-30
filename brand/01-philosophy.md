@@ -17,9 +17,13 @@ Orchestral Modernism treats an interface the way a 1960s arranger treated a sess
 | 1960s orchestral pop sleeves | Large type, bold colour blocks, tension between image and text       | Distressed print textures            |
 | Scottish folk heritage       | Warmth, earthy olive and oxblood, a sense of lineage and story       | Tartan clichés, literal folk imagery |
 | Swiss typography             | Hierarchy, alignment, tabular information design                     | Sterility                            |
-| Retro cocktail lounge        | Walnut, brass, low light (our dark modes)                            | Neon, faux-vintage effects           |
+| Retro cocktail lounge        | A hint of brass and warmth; never walnut-dark, low-light interfaces  | Neon, faux-vintage effects           |
 | European railway wayfinding  | Timetable tables, overline labels, numbered sequences, clear signage | Literal station iconography          |
 | Infrastructure engineering   | Precision, monospace metrics, status clarity                         | Generic SaaS aesthetics              |
+
+## Balance: a publication, not a lounge
+
+Swiss clarity leads and emotional richness supports it. Maximalism in personality does not mean maximalism in every interface: a warm parchment page, Carbon text, one confident red, generous whitespace, architectural rules, and type that serves reading first. The result should feel like a sophisticated independent publication, not a dimly lit restaurant. See ADR-021.
 
 ## Principles
 

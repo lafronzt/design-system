@@ -27,7 +27,8 @@ The original brief fixes the foundation. Proposed executions remain provisional 
 3. **Photography direction** — documented as principles only; no stock imagery has been selected.
 4. **Licensing of the brand marks** — code is MIT; the name and wordmark are reserved (see `LICENSE`). Confirm intent.
 5. **Domain & handles** for social assets are placeholders.
-6. **Two reds in practice** — _Fixed:_ La Fronz Red `#740000` is the canonical primary and signature; Oxblood `#681F2D` is the editorial expression; default colour per identity (personal/professional = La Fronz Red, Editorial = Oxblood, Engineering = Midnight Petrol, Institutional = Heritage Olive). _Proposed:_ the ramp, the dark-mode steps, and that tylerlafronz.com uses the Editorial theme with La Fronz Red for signature elements (wordmark, identity marks) via `--om-color-brand-signature-*`. Confirm.
+6. **Readability refinement** — _Proposed:_ light default, La Fronz Red primary in every theme, Oxblood as expression and one feature surface, Carbon dark mode (no walnut), sans-led headings with Fraunces reserved, restrained display size, 17–19px prose. Needs Tyler's approval (ADR-021).
+7. **Two reds in practice** — _Fixed:_ La Fronz Red `#740000` is the canonical primary and signature; Oxblood `#681F2D` is the editorial expression; default colour per identity (personal/professional = La Fronz Red, Editorial = Oxblood, Engineering = Midnight Petrol, Institutional = Heritage Olive). _Proposed:_ the ramp, the dark-mode steps, and that tylerlafronz.com uses the Editorial theme with La Fronz Red for signature elements (wordmark, identity marks) via `--om-color-brand-signature-*`. Confirm.
 
 ## Contents
 

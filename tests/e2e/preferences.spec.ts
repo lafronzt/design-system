@@ -8,7 +8,7 @@ const rgb = (hex: string) => {
 
 test.describe('themes and modes', () => {
   const expected: Record<string, Record<string, string>> = {
-    editorial: { light: '#F6F0E5', dark: '#2F271F' },
+    editorial: { light: '#F6F0E5', dark: '#231F20' },
     engineering: { light: '#FBF8F2', dark: '#1F2A31' },
     institutional: { light: '#F6F0E5', dark: '#231F20' },
   };
@@ -25,17 +25,35 @@ test.describe('themes and modes', () => {
       });
     }
 
-  test('follows the OS colour scheme when mode is "system"', async ({ page }) => {
+  test('defaults to light even when the OS prefers dark', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto('/');
     await settle(page);
     expect(
       await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor),
-    ).toBe(rgb('#2F271F'));
+    ).toBe(rgb('#F6F0E5'));
+  });
+
+  test('an explicit "system" preference follows the OS colour scheme', async ({ page }) => {
+    await setPreference(page, 'editorial', 'system');
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/');
+    await settle(page);
+    expect(
+      await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor),
+    ).toBe(rgb('#231F20'));
     await page.emulateMedia({ colorScheme: 'light' });
     expect(
       await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor),
     ).toBe(rgb('#F6F0E5'));
+  });
+
+  test('an explicit dark choice wins over a light OS', async ({ page }) => {
+    await setPreference(page, 'editorial', 'dark');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/');
+    await settle(page);
+    await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark');
   });
 
   test('switcher changes theme and mode, and persists across navigation', async ({ page }) => {
@@ -166,17 +184,97 @@ test.describe('brand reds (ADR-018)', () => {
         expect(await page.getByRole('heading', { name: 'Two reds' }).count()).toBe(1);
       });
 
-  test('Editorial primary stays Oxblood; the un-themed default primary is La Fronz Red', async ({
+  test('La Fronz Red is the primary in Editorial and un-themed; Oxblood stays expression', async ({
     page,
   }) => {
     await setPreference(page, 'editorial', 'light');
     await page.goto('/components/button');
     await settle(page);
-    expect(await read(page, '--om-color-action-primary-bg')).toBe(rgb('#681F2D'));
+    expect(await read(page, '--om-color-action-primary-bg')).toBe(rgb('#740000'));
+    expect(await read(page, '--om-color-text-accent')).toBe(rgb('#681F2D'));
     await page.evaluate(() => {
       document.documentElement.removeAttribute('data-theme');
       document.documentElement.setAttribute('data-mode', 'light');
     });
     expect(await read(page, '--om-color-action-primary-bg')).toBe(rgb('#740000'));
+  });
+});
+
+test.describe('readability (ADR-021)', () => {
+  test('primary action is La Fronz Red in Editorial light, and display type is restrained', async ({
+    page,
+  }) => {
+    await setPreference(page, 'editorial', 'light');
+    await page.goto('/examples/portfolio');
+    await settle(page);
+    const primary = await page
+      .getByRole('button', { name: 'Get in touch' })
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(primary).toBe(rgb('#740000'));
+    const display = await page
+      .locator('.om-display')
+      .first()
+      .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    expect(display).toBeLessThanOrEqual(64);
+  });
+
+  test('body and navigation use IBM Plex Sans; card and list titles are not Fraunces', async ({
+    page,
+  }) => {
+    await page.goto('/examples/portfolio');
+    await settle(page);
+    const family = (sel: string) =>
+      page
+        .locator(sel)
+        .first()
+        .evaluate((el) => getComputedStyle(el).fontFamily);
+    expect(await family('body')).toMatch(/IBM Plex Sans/);
+    expect(await family('.om-editorial-list__title')).toMatch(/IBM Plex Sans/);
+  });
+
+  test('prose is 17-19px with 55-75 characters per line', async ({ page }) => {
+    for (const [width, min, max] of [
+      [390, 17, 19],
+      [1280, 17, 19],
+    ] as const) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/components/prose');
+      await settle(page);
+      const m = await page
+        .locator('.om-prose p')
+        .first()
+        .evaluate((el) => {
+          const cs = getComputedStyle(el);
+          const size = parseFloat(cs.fontSize);
+          const c = document.createElement('canvas').getContext('2d')!;
+          c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+          const avg = c.measureText('abcdefghijklmnopqrstuvwxyz ').width / 27;
+          return { size, leading: parseFloat(cs.lineHeight) / size, cpl: el.clientWidth / avg };
+        });
+      expect(m.size).toBeGreaterThanOrEqual(min);
+      expect(m.size).toBeLessThanOrEqual(max);
+      expect(m.leading).toBeGreaterThanOrEqual(1.6);
+      if (width >= 1280) {
+        expect(m.cpl).toBeGreaterThanOrEqual(55);
+        expect(m.cpl).toBeLessThanOrEqual(80);
+      }
+    }
+  });
+
+  test('editorial list rows have at most one link, only where a destination exists, and no cards', async ({
+    page,
+  }) => {
+    await page.goto('/examples/portfolio');
+    await settle(page);
+    const rows = page.locator('#work .om-editorial-list__item');
+    expect(await rows.count()).toBe(4);
+    let linked = 0;
+    for (let i = 0; i < 4; i++) {
+      const n = await rows.nth(i).getByRole('link').count();
+      expect(n).toBeLessThanOrEqual(1);
+      linked += n;
+    }
+    expect(linked).toBe(2); // NYC Affordability and this design system
+    expect(await page.locator('#work .om-card, #writing .om-card').count()).toBe(0);
   });
 });

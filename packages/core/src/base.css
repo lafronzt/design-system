@@ -8,8 +8,9 @@
     color-scheme: dark;
   }
 
+  /* Light is the default. Following the OS is an explicit choice: data-mode="system". */
   @media (prefers-color-scheme: dark) {
-    :root:not([data-mode]) {
+    :root[data-mode='system'] {
       color-scheme: dark;
     }
   }
@@ -81,6 +82,7 @@
     letter-spacing: var(--om-type-h6-tracking);
   }
 
+  /* Display: a brand moment (one per page), not a heading level. The size token is fluid (40-64px). */
   .om-display {
     font: var(--om-type-display-weight) var(--om-type-display-size) / var(--om-type-display-leading)
       var(--om-type-display-family);

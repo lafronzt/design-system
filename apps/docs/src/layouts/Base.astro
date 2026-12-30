@@ -33,7 +33,7 @@ const isCurrent = (href: string) =>
 // Canonical origin (astro.config `site`), so the *.workers.dev address is not treated as a duplicate.
 const canonical = new URL(path, Astro.site).href;
 const init = theme
-  ? `(function(){var d=document.documentElement;d.setAttribute('data-theme','${theme}');try{var p=JSON.parse(localStorage.getItem('om-preference')||'null');if(p&&(p.mode==='light'||p.mode==='dark'))d.setAttribute('data-mode',p.mode)}catch(e){}})();`
+  ? `(function(){var d=document.documentElement;d.setAttribute('data-theme','${theme}');try{var p=JSON.parse(localStorage.getItem('om-preference')||'null');if(p&&(p.mode==='light'||p.mode==='dark'||p.mode==='system'))d.setAttribute('data-mode',p.mode)}catch(e){}})();`
   : themeInitScript('editorial');
 ---
 

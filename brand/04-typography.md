@@ -17,16 +17,22 @@ Self-hosted through `@lafronzt/core/fonts.css`; licences in `brand/licenses/`.
 
 Fluid between 360px and 1280px viewports. Sizes are tokens (`--om-font-size-*`), roles are tokens (`--om-type-h1-*`).
 
-| Role     | Size (mobile → desktop)   | Face                                                                | Weight             | Leading |
-| -------- | ------------------------- | ------------------------------------------------------------------- | ------------------ | ------- |
-| Display  | 64 → 120px                | Fraunces                                                            | 500                | 1.0     |
-| H1       | 40 → 64px                 | Fraunces (Editorial/Institutional), Plex Sans (Engineering 36–48px) | 500/600            | 1.1     |
-| H2       | 32 → 48px                 | as above                                                            | 500/600            | 1.1     |
-| H3–H6    | 26 → 18px                 | as above                                                            | 500–600            | 1.25    |
-| Body     | 16px (Institutional 19px) | Plex Sans                                                           | 400                | 1.65    |
-| Label    | 14px                      | Plex Sans                                                           | 500, +2% tracking  | 1.25    |
-| Overline | 13px                      | Plex Sans, uppercase                                                | 600, +14% tracking | 1.25    |
-| Metric   | 32 → 48px                 | Plex Mono                                                           | 500                | 1.0     |
+| Role      | Size (mobile → desktop)      | Face                                                           | Weight  | Leading |
+| --------- | ---------------------------- | -------------------------------------------------------------- | ------- | ------- |
+| Display   | 40 → 64px                    | Fraunces (a brand moment: one per page)                        | 500     | 1.0     |
+| H1        | 26 → 36px                    | Plex Sans 600; **Fraunces 500 in Editorial and Institutional** | 500/600 | 1.1     |
+| H2        | 22 → 28px                    | Plex Sans 600; **Fraunces 500 in Editorial only**              | 500/600 | 1.1     |
+| H3        | 19 → 22px                    | Plex Sans                                                      | 600     | 1.25    |
+| H4–H6     | 17 → 14px                    | Plex Sans                                                      | 600     | 1.25    |
+| Body      | 16px (Institutional 17–19px) | Plex Sans                                                      | 400     | 1.65    |
+| **Prose** | 17 → 19px                    | Plex Sans (`.om-prose`, long-form articles)                    | 400     | 1.7     |
+| Label     | 14px                         | Plex Sans                                                      | 500     | 1.25    |
+| Overline  | 13px                         | Plex Sans, uppercase                                           | 600     | 1.25    |
+| Metric    | 32 → 48px                    | Plex Mono                                                      | 500     | 1.0     |
+
+Engineering is compact: H1 22 → 28px, H2 19 → 22px, sans throughout.
+
+**Fraunces is reserved** for meaningful editorial headings (Editorial H1/H2, Institutional H1), the display role, pull quotes and the wordmark. Navigation, body, forms, card and list titles, tables and every other functional element use IBM Plex Sans. See ADR-021.
 
 ## Fraunces settings
 
@@ -36,12 +42,12 @@ Optical sizing is automatic (`font-optical-sizing: auto`). We do not use the "wo
 
 Use `font-variant-numeric: tabular-nums lining-nums` (class `.om-tabular`) wherever numbers are compared in columns. Metrics use Plex Mono.
 
-## Readability and dyslexia
+## Readability and cognitive accessibility
 
-- Body text never below 16px; line length 45–75 characters (`--om-layout-measure-prose`).
+- UI body text never below 16px. Long-form articles use `.om-prose`: 17 → 19px, line height 1.7, paragraph gap 24px, and a 38rem measure (about 55–75 characters per line, `--om-layout-measure-prose`).
 - Left-aligned, ragged-right. No justification, no all-caps paragraphs, no long italic runs.
 - Overlines (all caps) are limited to short labels.
-- Plex Sans offers distinct letterforms for I/l/1 and b/d/p/q.
+- Plex Sans offers distinct letterforms for I/l/1 and b/d/p/q. No typeface alone addresses dyslexia: the benefit comes from spacing, measure, contrast, plain language and user control.
 - `data-reading="comfortable"` on any ancestor raises line height, letter and word spacing for readers who benefit. Offer it as a user setting.
 - Layouts must survive 200% zoom, and text-spacing overrides (WCAG 1.4.12) without clipping.
 

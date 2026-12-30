@@ -35,7 +35,7 @@ export function allRoutes(): string[] {
 }
 
 /** Applies theme + mode before first paint via the same localStorage contract the site uses. */
-export async function setPreference(page: Page, theme: string, mode: 'light' | 'dark') {
+export async function setPreference(page: Page, theme: string, mode: 'light' | 'dark' | 'system') {
   await page.addInitScript(
     ([t, m]) => localStorage.setItem('om-preference', JSON.stringify({ theme: t, mode: m })),
     [theme, mode],

@@ -19,3 +19,10 @@ Families: **Fraunces** (display/editorial), **IBM Plex Sans** (UI/body), **IBM P
 - Engineering theme swaps headings to Plex Sans 600 and reduces heading sizes; Institutional raises body to 19px.
 - `data-reading="comfortable"` increases leading/letter/word spacing; expose it as a user setting for long-form content.
 - Don't load additional families or weights; if a weight is missing, request it via contributing.
+
+## Reading text and Fraunces (ADR-021)
+
+- Fraunces is reserved: `.om-display`, Editorial h1/h2, Institutional h1, pull quotes, the wordmark. Navigation, body, forms, card and list titles and tables are IBM Plex Sans.
+- Long-form text: wrap in `.om-prose` (React `<Prose>`): fluid 17–19px, line height 1.7, 24px paragraph gap, 38rem measure (about 55–75 characters), left-aligned. Do not justify.
+- Display is 40→64px, one per page. H1 is 26→36px.
+- Typeface alone does not address dyslexia; rely on spacing, measure, contrast and `data-reading="comfortable"`.

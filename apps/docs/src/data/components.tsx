@@ -38,6 +38,10 @@ import {
   Tabs,
   Textarea,
   Tooltip,
+  EditorialList,
+  EditorialListItem,
+  Feature,
+  Prose,
 } from '@lafronzt/react';
 
 export type Group =
@@ -443,6 +447,7 @@ export const components: ComponentDoc[] = [
     a11y: ['Set the heading level with `CardTitle as="h2"` to keep the outline correct.'],
     guidance: [
       'Prefer whitespace and rules to extra containers.',
+      'For article and project listings use EditorialList, not a grid of cards.',
       'Do not put cards inside cards.',
     ],
     code: `<Card variant="accent">\n  <p className="om-overline">Essay</p>\n  <CardTitle as="h2">Designing for the timetable</CardTitle>\n  <p>Why railway signage still teaches us about hierarchy.</p>\n  <CardFooter><Link href="#">Read</Link></CardFooter>\n</Card>`,
@@ -455,6 +460,121 @@ export const components: ComponentDoc[] = [
           <Link href="#card">Read</Link>
         </CardFooter>
       </Card>
+    ),
+  },
+  {
+    slug: 'editorial-list',
+    name: 'EditorialList',
+    group: 'Data display',
+    role: 'structural',
+    support: 'css-only',
+    summary:
+      'Article and project listings without cards: a strong rule, hairline dividers, one link per row.',
+    html: '<ul class="om-editorial-list"><li class="om-editorial-list__item">…</li></ul>',
+    props: [
+      {
+        name: 'meta',
+        type: 'ReactNode',
+        description: 'Small label column: date, category, reading time.',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Entry title. Put the one link inside it.' },
+      {
+        name: 'headingLevel',
+        type: '2 | 3 | 4',
+        default: '3',
+        description: 'Heading level of the title.',
+      },
+      { name: 'summary', type: 'ReactNode', description: 'One or two sentences.' },
+      { name: 'aside', type: 'ReactNode', description: 'Tags or status under the summary.' },
+    ],
+    a11y: [
+      'Each row has one link, stretched over the row, so there is one tab stop and one accessible name per entry.',
+      'Give the list an `aria-label` and match `headingLevel` to the surrounding outline.',
+    ],
+    guidance: [
+      'Use instead of a card grid for lists of articles, essays and projects.',
+      'Lead with the title; keep the summary to two lines of reading text.',
+    ],
+    code: `<EditorialList aria-label="Essays">\n  <EditorialListItem\n    meta="Mar 2026 · 8 min"\n    title={<a href="#">Designing for the timetable</a>}\n    summary="Why railway signage still teaches us about hierarchy."\n  />\n</EditorialList>`,
+    Demo: () => (
+      <EditorialList aria-label="Essays">
+        <EditorialListItem
+          meta="Mar 2026 · 8 min"
+          title={<a href="#editorial-list">Designing for the timetable</a>}
+          summary="Why railway signage still teaches us about hierarchy."
+        />
+        <EditorialListItem
+          meta="Jan 2026 · 5 min"
+          title={<a href="#editorial-list">Quiet infrastructure</a>}
+          summary="Systems that run quietly, and the teams that keep them that way."
+        />
+      </EditorialList>
+    ),
+  },
+  {
+    slug: 'prose',
+    name: 'Prose',
+    group: 'Data display',
+    role: 'structural',
+    support: 'css-only',
+    summary: 'Long-form reading text: fluid 17-19px, about 60-70 characters per line.',
+    html: '<div class="om-prose"><h2>…</h2><p>…</p></div>',
+    props: [
+      {
+        name: 'as',
+        type: 'ElementType',
+        default: "'div'",
+        description: 'Rendered element, e.g. "article".',
+      },
+    ],
+    a11y: [
+      'Left-aligned, never justified; generous leading and paragraph spacing support readers with low vision, dyslexia or attention differences. No typeface alone solves this.',
+      '`data-reading="comfortable"` on an ancestor adds extra spacing for readers who want it.',
+    ],
+    guidance: [
+      'Use for articles, essays and documentation. UI text stays at the base size.',
+      'Headings inside prose use IBM Plex Sans; Editorial pages may set h1 and h2 in Fraunces.',
+    ],
+    code: `<Prose as="article">\n  <h2>Designing for the timetable</h2>\n  <p>Why railway signage still teaches us about hierarchy…</p>\n</Prose>`,
+    Demo: () => (
+      <Prose>
+        <h2>Designing for the timetable</h2>
+        <p>
+          Railway signage still teaches us about hierarchy: one line of emphasis, a quiet supporting
+          line, and generous space between the two so the eye knows where to rest.
+        </p>
+        <p>
+          Good reading text keeps its measure short, its leading open and its paragraphs clearly
+          separated.
+        </p>
+      </Prose>
+    ),
+  },
+  {
+    slug: 'feature',
+    name: 'Feature',
+    group: 'Data display',
+    role: 'structural',
+    support: 'css-only',
+    summary: 'A deep Oxblood panel for one selected editorial moment per view.',
+    html: '<section class="om-feature"><p class="om-overline">…</p><h2>…</h2></section>',
+    props: [
+      { name: 'as', type: 'ElementType', default: "'section'", description: 'Rendered element.' },
+    ],
+    a11y: [
+      'Text on the surface is checked at 7:1 or better in every theme and mode (`brand.expression.surface-fg`).',
+    ],
+    guidance: [
+      'Oxblood is the editorial expression: use one Feature per view, not a pattern of repeated panels.',
+      'Do not place La Fronz Red elements on it; do not nest it in a card.',
+    ],
+    code: `<Feature aria-labelledby="f">\n  <p className="om-overline">Featured</p>\n  <h2 id="f">The long view on platform work</h2>\n</Feature>`,
+    Demo: () => (
+      <Feature aria-labelledby="feature-demo">
+        <p className="om-overline">Featured essay</p>
+        <h2 id="feature-demo">The long view on platform work</h2>
+        <p>Why the best infrastructure is the kind nobody has to think about.</p>
+      </Feature>
     ),
   },
   {

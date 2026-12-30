@@ -129,6 +129,10 @@
       "relaxed": {
         "$value": 1.65
       },
+      "reading": {
+        "$value": 1.7,
+        "$description": "Long-form reading text: generous but not loose."
+      },
       "loose": {
         "$value": 1.8
       }

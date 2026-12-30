@@ -1,13 +1,14 @@
 {
   "$description": "Institutional: authoritative, structured, high legibility.",
   "type": {
-    "family": {
-      "$type": "fontFamily",
-      "heading": {
-        "$value": "{font.family.serif}"
+    "h1": {
+      "family": {
+        "$value": "{font.family.serif}",
+        "$type": "fontFamily"
       },
-      "display": {
-        "$value": "{font.family.serif}"
+      "weight": {
+        "$value": "{font.weight.medium}",
+        "$type": "fontWeight"
       }
     },
     "body": {

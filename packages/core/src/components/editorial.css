@@ -1,0 +1,136 @@
+@layer om.components {
+  /* ---------- Prose: long-form reading text (articles, essays, documentation). ----------
+     Fluid 17-19px; about 60-70 characters per line; left-aligned, never justified. */
+  .om-prose {
+    max-inline-size: var(--om-layout-measure-prose);
+    font-family: var(--om-type-prose-family);
+    font-size: var(--om-type-prose-size);
+    font-weight: var(--om-type-prose-weight);
+    line-height: var(--om-type-prose-leading);
+    color: var(--om-color-text-primary);
+    hyphens: manual;
+    overflow-wrap: break-word;
+  }
+
+  .om-prose > * {
+    margin-block: 0;
+  }
+
+  .om-prose > * + * {
+    margin-block-start: var(--om-space-6);
+  }
+
+  .om-prose > :is(h2, h3, h4) {
+    margin-block-start: var(--om-space-12);
+  }
+
+  .om-prose > :is(h2, h3, h4) + * {
+    margin-block-start: var(--om-space-3);
+  }
+
+  .om-prose > :first-child {
+    margin-block-start: 0;
+  }
+
+  .om-prose :is(ul, ol) {
+    padding-inline-start: var(--om-space-6);
+  }
+
+  .om-prose li + li {
+    margin-block-start: var(--om-space-2);
+  }
+
+  .om-prose :is(img, figure, table, pre) {
+    max-inline-size: 100%;
+  }
+
+  /* ---------- Editorial list: article and project listings without cards. ----------
+     A strong rule opens the list; hairlines separate entries; the whole row is one link. */
+  .om-editorial-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-block-start: var(--om-border-width-regular) solid var(--om-color-border-strong);
+  }
+
+  .om-editorial-list__item {
+    position: relative;
+    display: grid;
+    gap: var(--om-space-2) var(--om-density-gutter);
+    padding-block: var(--om-density-stack-loose);
+    border-block-end: var(--om-border-width-hairline) solid var(--om-color-border-subtle);
+  }
+
+  @media (--om-bp-md) {
+    .om-editorial-list__item {
+      grid-template-columns: calc(var(--om-space-32) * 1.5) minmax(0, 1fr);
+    }
+  }
+
+  .om-editorial-list__meta {
+    margin: 0;
+  }
+
+  .om-editorial-list__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--om-space-2);
+    max-inline-size: var(--om-layout-measure-prose);
+  }
+
+  .om-editorial-list__title {
+    margin: 0;
+    font: var(--om-type-h3-weight) var(--om-type-h3-size) / var(--om-type-h3-leading)
+      var(--om-type-h3-family);
+    letter-spacing: var(--om-type-h3-tracking);
+  }
+
+  .om-editorial-list__title a {
+    color: var(--om-color-text-primary);
+    text-decoration: none;
+  }
+
+  /* Stretch the title link over the row so the whole entry is one target (one tab stop, one name). */
+  .om-editorial-list__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .om-editorial-list__item:hover .om-editorial-list__title a,
+  .om-editorial-list__title a:focus-visible {
+    color: var(--om-color-text-link);
+    text-decoration: underline;
+    text-decoration-thickness: var(--om-border-width-regular);
+    text-underline-offset: 0.2em;
+  }
+
+  .om-editorial-list__summary {
+    margin: 0;
+    color: var(--om-color-text-secondary);
+  }
+
+  .om-editorial-list__aside {
+    margin: 0;
+    color: var(--om-color-text-secondary);
+  }
+
+  /* ---------- Feature: a deep Oxblood panel for one selected editorial moment per view. ---------- */
+  .om-feature {
+    display: flex;
+    flex-direction: column;
+    gap: var(--om-density-stack-default);
+    padding: var(--om-density-inset-card);
+    background: var(--om-color-brand-expression-surface);
+    color: var(--om-color-brand-expression-surface-fg);
+    border-radius: var(--om-shape-container);
+  }
+
+  .om-feature :is(.om-overline, .om-caption, a:not([class])) {
+    color: inherit;
+  }
+
+  .om-feature :is(h1, h2, h3, h4, p) {
+    margin: 0;
+  }
+}

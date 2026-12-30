@@ -41,6 +41,7 @@ Run `pnpm validate && pnpm lint && pnpm build && pnpm typecheck && pnpm test` be
 4. Core must not depend on React. React components wrap Radix for complex behaviour; don't hand-roll dialogs/menus/tabs.
 5. Accessibility is a requirement, not a feature: names, focus, keyboard, targets ≥24px, reduced motion. Don't claim WCAG conformance from automated tests; update `docs/ACCESSIBILITY-MANUAL-CHECKS.md` when behaviour changes.
 6. Radii 2/4/8px; 4px spacing grid; no pills, nested cards, glass, gratuitous gradients or shadows.
+   Light mode is the default (`data-mode="system"` is opt-in). Antique Brass is decorative only. Fraunces is for display and Editorial h1/h2; everything functional is IBM Plex Sans. Use `.om-prose` for articles and `.om-editorial-list` for listings, not card grids (ADR-021).
 7. Keep dependencies minimal; record non-trivial decisions in `docs/DECISIONS.md` and limits in `docs/LIMITATIONS.md`.
 8. Branding choices are **provisional** until Tyler approves; mark new ones _Proposed_ in `brand/`.
 9. **Never** publish packages, create remote repos, deploy, or use credentials without explicit approval. Do not commit unless asked.
