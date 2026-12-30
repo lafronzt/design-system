@@ -13,6 +13,7 @@ for (const example of [
   'editorial-patterns.html',
   'site-chrome.html',
   'site-content.html',
+  'article.html',
 ])
   copyFileSync(example, resolve('dist', example));
 copyFileSync(

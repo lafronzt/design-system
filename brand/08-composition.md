@@ -25,3 +25,7 @@ order: 8
 
 - `.om-print-header` (name, site URL, role, summary) opens a printed résumé. Its top rule is the print ink; `--om-print-accent` can tint it (for example La Fronz Red). Proposed.
 - Skills and workflow bullets print as dot-separated text; dated entries print in one column with inline dates and no logos, for ATS parsers.
+
+## Article header _(Proposed)_
+
+Topic links under an article title are quiet (secondary colour, underlined) with no `#` or comma separators and at least 24px targets. The 24px gap below the header before the series box, and 32px before the body, are proposed.

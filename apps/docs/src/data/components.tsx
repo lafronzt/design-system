@@ -62,6 +62,9 @@ import {
   SiteFooter,
   SiteHeader,
   TagList,
+  ArticleHeader,
+  ArticleMeta,
+  Series,
   CardDescription,
   CheckList,
   DescriptionItem,
@@ -1675,7 +1678,18 @@ export const components: ComponentDoc[] = [
     html: '<ul class="om-tag-list" aria-label="Technologies"><li class="om-badge">Terraform</li><li class="om-badge">Go</li></ul>',
     props: [
       { name: 'aria-label', type: 'string', description: 'Required accessible name.' },
-      { name: 'tags', type: 'ReactNode[]', description: 'Badge contents.' },
+      {
+        name: 'tags',
+        type: 'ReactNode[]',
+        description: 'Badge contents, or <a> elements with variant="links".',
+      },
+      {
+        name: 'variant',
+        type: "'badges' | 'links'",
+        default: "'badges'",
+        description:
+          'links: quiet topic links with no # or comma separators; each target is at least 24px tall.',
+      },
     ],
     a11y: [
       'A real list with an accessible name. Non-interactive: use FilterGroup when users can filter by tag.',
@@ -1960,6 +1974,161 @@ export const components: ComponentDoc[] = [
           summary="I build reliable infrastructure."
         />
       </p>
+    ),
+  },
+  {
+    slug: 'article-header',
+    name: 'Article header',
+    group: 'Layout',
+    role: 'structural',
+    support: 'css-only',
+    summary:
+      'Title, optional source link, labelled topic links and byline, on the prose measure so the header, series box and body share one edge.',
+    html: '<header class="om-article-header"><h1 class="om-article-header__title">…</h1><div class="om-article-header__topics" data-om-print-hide><span id="topics-label">Topics</span><ul class="om-tag-list om-tag-list--links" aria-labelledby="topics-label"><li><a href="…">Design</a></li></ul></div><p class="om-article-meta">…</p></header>',
+    props: [
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Plain-text title. Put the source link in `source`.',
+      },
+      { name: 'headingLevel', type: '1 | 2', default: '1', description: 'Level of the title.' },
+      {
+        name: 'source',
+        type: '{ href; label }',
+        description: 'Outbound project or source link under the title.',
+      },
+      {
+        name: 'topics',
+        type: '{ label; items: { href; label }[] }',
+        description:
+          'A visible label and quiet topic links (no # or commas). Hidden when printing with .om-print.',
+      },
+      { name: 'meta', type: 'ReactNode', description: 'An ArticleMeta byline.' },
+      {
+        name: 'printSource',
+        type: '{ href; label }',
+        description: 'A "Read online" line that only prints.',
+      },
+    ],
+    a11y: [
+      'The topic list is named by its visible label (`aria-labelledby`), and each link is at least 24px tall even when the list wraps.',
+      'Dates are `<time datetime>` values. Omit Updated when it adds nothing.',
+    ],
+    guidance: [
+      'Place the Series box directly below the header, then the `.om-prose` body: they share the prose measure, so the edges align.',
+    ],
+    code: `<ArticleHeader\n  title="Designing for the timetable"\n  topics={{ label: 'Topics', items: [{ href: '/tags/design/', label: 'Design' }] }}\n  meta={<ArticleMeta author={{ name: 'Tyler La Fronz' }} published={{ date: '2026-01-12', label: 'January 12, 2026' }} />}\n/>`,
+    Demo: () => (
+      <ArticleHeader
+        headingLevel={2}
+        title="Designing for the timetable"
+        source={{ href: '#article-header', label: 'View source on GitHub →' }}
+        topics={{
+          label: 'Topics',
+          items: [
+            { href: '#article-header', label: 'Design' },
+            { href: '#article-header', label: 'Rail' },
+            { href: '#article-header', label: 'Information design' },
+          ],
+        }}
+        meta={
+          <ArticleMeta
+            author={{ name: 'Tyler La Fronz', href: '#article-header' }}
+            published={{ date: '2026-01-12', label: 'January 12, 2026' }}
+            updated={{ date: '2026-02-01', label: 'February 1, 2026' }}
+          />
+        }
+      />
+    ),
+  },
+  {
+    slug: 'article-meta',
+    name: 'Article meta',
+    group: 'Data display',
+    role: 'informational',
+    support: 'css-only',
+    summary: 'Author and machine-readable published and updated dates in one wrapping row.',
+    html: '<p class="om-article-meta"><span>Written by <a href="…">Name</a></span><span>Published <time datetime="2026-01-12">January 12, 2026</time></span></p>',
+    props: [
+      {
+        name: 'author',
+        type: '{ name; href? }',
+        description: 'Optional author, linked when `href` is given.',
+      },
+      {
+        name: 'published',
+        type: '{ date; label }',
+        description: '`date` is the datetime value; `label` is the visible text.',
+      },
+      {
+        name: 'updated',
+        type: '{ date; label }',
+        description: 'Leave out unless the update adds information.',
+      },
+    ],
+    a11y: ['Each date is a `<time datetime>`.'],
+    guidance: ['Pass the result to ArticleHeader `meta`, or use it alone.'],
+    code: `<ArticleMeta published={{ date: '2026-01-12', label: 'January 12, 2026' }} />`,
+    Demo: () => (
+      <ArticleMeta
+        author={{ name: 'Tyler La Fronz', href: '#article-meta' }}
+        published={{ date: '2026-01-12', label: 'January 12, 2026' }}
+        updated={{ date: '2026-02-01', label: 'February 1, 2026' }}
+      />
+    ),
+  },
+  {
+    slug: 'series',
+    name: 'Series',
+    group: 'Navigation',
+    role: 'interactive',
+    support: 'css-only',
+    summary:
+      'Ordered navigation across the parts of a series. Renders nothing until two parts are published.',
+    html: '<nav class="om-series" aria-labelledby="series-title"><h2 class="om-h4" id="series-title">Series: <a class="om-link" href="…">Name</a></h2><ol class="om-series__list"><li><a class="om-link" href="…">Part one</a></li><li><span aria-current="page">Part two</span></li></ol></nav>',
+    props: [
+      {
+        name: 'title, href',
+        type: 'ReactNode, string',
+        description: 'The series name, linked to the series page.',
+      },
+      {
+        name: 'parts',
+        type: '{ title; href }[]',
+        description: 'In reading order. Fewer than two renders nothing.',
+      },
+      {
+        name: 'current',
+        type: 'string',
+        description:
+          'The `href` of the part being read; it becomes text with `aria-current="page"`.',
+      },
+      {
+        name: 'headingLevel',
+        type: '2 | 3 | 4',
+        default: '2',
+        description: 'Defaults to h2, below the article h1. Match your outline.',
+      },
+    ],
+    a11y: [
+      'A labelled `nav` with an ordered list; the current part is `aria-current="page"` and not a link.',
+    ],
+    guidance: [
+      'Sits below ArticleHeader and above the `.om-prose` body. Keep the series heading below the article title in the outline.',
+    ],
+    code: `<Series title="Railway information" href="/series/rail/" current="/b/" parts={[{ title: 'One', href: '/a/' }, { title: 'Two', href: '/b/' }]} />`,
+    Demo: () => (
+      <Series
+        headingLevel={3}
+        title="A short study of railway information"
+        href="#series"
+        current="#series-2"
+        parts={[
+          { title: 'Reading order', href: '#series-1' },
+          { title: 'Designing for the timetable', href: '#series-2' },
+          { title: 'Notes from the platform', href: '#series-3' },
+        ]}
+      />
     ),
   },
 ];
