@@ -128,4 +128,52 @@ test.describe('site chrome (static HTML)', () => {
       }
     }
   });
+
+  for (const width of [390, 1280]) {
+    for (const mode of ['light', 'dark']) {
+      test(`link tiles: equal widths, even gaps and no overflow at ${width}px ${mode}`, async ({
+        browser,
+      }) => {
+        const page = await browser.newPage({ viewport: { width, height: 900 } });
+        try {
+          await page.goto(url);
+          await page.evaluate((m) => (document.documentElement.dataset.mode = m), mode);
+          const tiles = page.locator('.om-link-list--tiles');
+          await tiles.scrollIntoViewIfNeeded();
+          const boxes = await tiles
+            .locator('.om-link-list__link')
+            .evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()));
+          expect(boxes.length).toBeGreaterThanOrEqual(4);
+          for (const b of boxes) expect(Math.abs(b.width - boxes[0].width)).toBeLessThanOrEqual(1);
+          const gap = await tiles.evaluate((el) => parseFloat(getComputedStyle(el).columnGap));
+          for (let i = 1; i < boxes.length; i++) {
+            const sameRow = Math.abs(boxes[i].top - boxes[i - 1].top) < 2;
+            if (sameRow)
+              expect(Math.abs(boxes[i].left - boxes[i - 1].right - gap)).toBeLessThanOrEqual(1);
+          }
+          const li = await tiles.locator('li').first().boundingBox();
+          expect(Math.abs(boxes[0].width - li!.width)).toBeLessThanOrEqual(1);
+          expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        } finally {
+          await page.close();
+        }
+      });
+    }
+  }
+
+  test('the whole tile is the link target and shows a focus ring', async ({ page }) => {
+    await page.goto(url);
+    const link = page.locator('.om-link-list--tiles .om-link-list__link').nth(2);
+    const box = await link.boundingBox();
+    const li = await link.locator('xpath=..').boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(li!.width - 1);
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+    await link.focus();
+    const o = await link.evaluate((e) => {
+      const s = getComputedStyle(e);
+      return { style: s.outlineStyle, width: parseFloat(s.outlineWidth) };
+    });
+    expect(o.style).not.toBe('none');
+    expect(o.width).toBeGreaterThanOrEqual(2);
+  });
 });
