@@ -1,6 +1,6 @@
 # @lafronzt/tokens
 
-Orchestral Modernism design tokens, generated from token sources in the repository's `tokens/` directory. **Pre-release (0.1.0); not yet published.**
+Orchestral Modernism design tokens, generated from token sources in the repository's `tokens/` directory.
 
 ```css
 @import '@lafronzt/tokens/css'; /* all tokens, inside @layer om.tokens */

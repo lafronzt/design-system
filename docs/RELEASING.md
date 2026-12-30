@@ -4,7 +4,7 @@
 
 ## Versioning
 
-Packages are versioned together-ish via [Changesets](https://github.com/changesets/changesets) (conventional semver):
+The six packages share one version via [Changesets](https://github.com/changesets/changesets) (conventional semver):
 
 - **major** — token renames/removals, class renames, breaking component APIs
 - **minor** — new tokens, components, variants
@@ -12,14 +12,14 @@ Packages are versioned together-ish via [Changesets](https://github.com/changese
 
 ```bash
 pnpm changeset            # describe the change per package
-pnpm version-packages     # apply versions + changelogs (review the diff)
+pnpm version-packages     # apply package versions, changelogs, and the skill version
 ```
 
-Keep `skills/orchestral-modernism/SKILL.md` `metadata.version` equal to the tokens package version (validated by `pnpm skill:validate`).
+`pnpm version-packages` also syncs the agent skill version with `@lafronzt/tokens`. Review the version commit before merging. The publish workflow uses the package versions in the selected commit and skips versions already in the registry.
 
 ## Pre-release checklist
 
-1. `pnpm ci` green; `pnpm test:e2e` green; manual checks in `docs/ACCESSIBILITY-MANUAL-CHECKS.md` completed.
+1. `pnpm run ci` green; `pnpm test:e2e` green; manual checks in `docs/ACCESSIBILITY-MANUAL-CHECKS.md` completed.
 2. `pnpm verify:packages` — builds, packs, and installs tarballs into the example consumer.
 3. Review `npm pack --dry-run` output per package (no secrets, no source maps you don't want).
 
@@ -29,7 +29,7 @@ Keep `skills/orchestral-modernism/SKILL.md` `metadata.version` equal to the toke
 
 1. Set the repository variable `PUBLISH_ENABLED=true`. The workflow uses its own `GITHUB_TOKEN`.
 2. Bump versions (`pnpm changeset`, `pnpm version-packages`), merge, then dispatch the workflow from the Actions tab.
-3. The workflow's final step fails if any package does not report as public.
+3. The workflow verifies that all six packages report public visibility before preparing the GitHub Release.
 
 The runner sets `publishConfig.access=public`, passes `--access public` and targets the GitHub npm registry explicitly. Re-publishing an existing version is skipped by the registry. GitHub does not allow a public package to become private again, so treat every published version as permanently public.
 

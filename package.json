@@ -31,7 +31,7 @@
     "validate": "pnpm tokens:validate && pnpm tokens:contrast && node scripts/build-skill-reference.mjs --check && pnpm skill:validate",
     "ci": "pnpm validate && pnpm lint && pnpm build && pnpm typecheck && pnpm test && pnpm verify:packages",
     "changeset": "changeset",
-    "version-packages": "changeset version",
+    "version-packages": "changeset version && node scripts/sync-skill-version.mjs",
     "release": "echo 'Publishing is manual and requires explicit approval. See docs/RELEASING.md' && exit 1",
     "skill:reference": "node scripts/build-skill-reference.mjs",
     "skill:install": "node scripts/install-skill.mjs"

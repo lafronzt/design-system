@@ -1,6 +1,6 @@
 {
   "name": "@lafronzt/tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Orchestral Modernism design tokens (DTCG source, generated CSS/JS/TS/JSON).",
   "license": "MIT",
   "type": "module",

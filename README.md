@@ -6,7 +6,7 @@ A framework-independent design system by Tyler La Fronz (`@lafronzt`): **DTCG to
 
 _Maximalist in expression. Modernist in structure. Engineer in execution._
 
-> **Status: pre-release (0.1.0).** Nothing is published to npm, no remote repository exists yet, and every branding decision is **provisional until approved**. See [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md).
+> **Status: pre-release.** The packages are available through GitHub Packages. See the [release and installation instructions](docs/RELEASING.md).
 
 ## Quick start
 
