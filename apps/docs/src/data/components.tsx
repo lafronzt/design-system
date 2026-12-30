@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Inbox, Plus, Settings, Trash2 } from 'lucide-react';
+import { FileText, Globe, Inbox, Mail, Plus, Rocket, Settings, Trash2 } from 'lucide-react';
 import {
   Accordion,
   Alert,
@@ -42,6 +42,14 @@ import {
   EditorialListItem,
   Feature,
   Prose,
+  EntryCard,
+  Hero,
+  LinkList,
+  PageHeader,
+  Section,
+  SiteFooter,
+  SiteHeader,
+  TagList,
 } from '@lafronzt/react';
 
 export type Group =
@@ -1297,6 +1305,397 @@ export const components: ComponentDoc[] = [
         <code>PageShell</code>'s CSS.
       </p>
     ),
+  },
+  {
+    slug: 'site-header',
+    name: 'Site header',
+    group: 'Navigation',
+    role: 'interactive',
+    support: 'css-only',
+    summary:
+      'Accent rule, wordmark with optional secondary text and primary navigation. Collapses behind a labelled toggle on narrow screens once JavaScript runs.',
+    html: '<header class="om-shell__header om-site-header" data-om-print-hide><div class="om-container om-site-header__inner"><a class="om-site-header__brand" href="/">Name <span class="om-site-header__brand-secondary">he/him</span></a><button class="om-button om-button--ghost om-site-header__toggle" type="button" hidden aria-expanded="false" aria-controls="site-nav" data-om-site-header-toggle>Menu</button><nav class="om-site-header__nav" id="site-nav" aria-label="Main navigation"><ul class="om-nav om-nav--horizontal">…</ul></nav></div></header>',
+    props: [
+      {
+        name: 'brand',
+        type: '{ href; name; secondary? }',
+        description: 'Wordmark link and optional supporting text such as pronouns.',
+      },
+      {
+        name: 'items',
+        type: 'NavItem[]',
+        description:
+          'Primary navigation. Set `current` on the active item (renders aria-current="page").',
+      },
+      {
+        name: 'navLabel',
+        type: 'string',
+        default: "'Main navigation'",
+        description: 'Accessible name of the navigation landmark.',
+      },
+      {
+        name: 'menuLabel',
+        type: 'string',
+        default: "'Menu'",
+        description: 'Text of the narrow-screen toggle.',
+      },
+      {
+        name: 'signature',
+        type: 'boolean',
+        description:
+          'Use the La Fronz Red signature for the top rule instead of the default Oxblood (Proposed).',
+      },
+    ],
+    keyboard: [
+      ['Tab', 'Moves through the brand link, the toggle (narrow screens, enhanced) and the links.'],
+      ['Enter / Space', 'Opens or closes the menu from the toggle.'],
+      ['Escape', 'Closes the open menu and returns focus to the toggle.'],
+    ],
+    a11y: [
+      'Without JavaScript every link is visible at every width; the toggle stays hidden until the enhancer (`enhanceSiteHeader`, or the React component) runs.',
+      'The toggle is a real button with aria-expanded and aria-controls. The current page uses aria-current="page".',
+      'Links keep a 24px minimum target; the open menu uses the full navigation item height. Hidden in print.',
+    ],
+    guidance: [
+      'Below md the closed header is one row. From md the links are always shown.',
+      'The rule colour is a token (`--om-site-rule-color`, default Oxblood, Proposed). Add `om-site-header--signature` for La Fronz Red, or override the token.',
+      'In plain HTML import `enhanceSiteHeader` from `@lafronzt/core/site-header`.',
+    ],
+    code: `<SiteHeader\n  brand={{ href: '/', name: 'Tyler La Fronz', secondary: 'he/him' }}\n  items={[\n    { label: 'Home', href: '/', current: true },\n    { label: 'Projects', href: '/projects' },\n  ]}\n/>`,
+    Demo: () => (
+      <div className="docs-demo-chrome">
+        <SiteHeader
+          brand={{ href: '#site-header', name: 'Tyler La Fronz', secondary: 'he/him' }}
+          navLabel="Demo site navigation"
+          items={[
+            { label: 'Home', href: '#site-header', current: true },
+            { label: 'About', href: '#site-header' },
+            { label: 'Resume', href: '#site-header' },
+            { label: 'Projects', href: '#site-header' },
+            { label: 'Lab', href: '#site-header' },
+            { label: 'Writing', href: '#site-header' },
+            { label: 'Series', href: '#site-header' },
+          ]}
+        />
+      </div>
+    ),
+  },
+  {
+    slug: 'site-footer',
+    name: 'Site footer',
+    group: 'Layout',
+    role: 'structural',
+    support: 'css-only',
+    summary:
+      'Optional heading, contact address, social link slot, support link and copyright line.',
+    html: '<footer class="om-shell__footer om-site-footer" data-om-print-hide><div class="om-container om-site-footer__inner"><div class="om-site-footer__contact-block"><h2 class="om-site-footer__heading">Get in touch</h2><address class="om-site-footer__contact">…</address></div><div class="om-site-footer__social">…</div><p class="om-site-footer__support">…</p><p class="om-site-footer__legal">© …</p></div></footer>',
+    props: [
+      {
+        name: 'heading',
+        type: 'ReactNode',
+        description: 'Optional heading above the contact details.',
+      },
+      { name: 'contact', type: 'ReactNode', description: 'Rendered inside an <address>.' },
+      {
+        name: 'social',
+        type: 'ReactNode',
+        description: 'Social link slot, typically LinkList variant="icons".',
+      },
+      {
+        name: 'support, legal',
+        type: 'ReactNode',
+        description: 'Support link and copyright line.',
+      },
+    ],
+    a11y: [
+      'Uses <address> for contact details. Icon-only social links need accessible names (LinkList enforces them).',
+      'Stacks on narrow screens, two columns from md. Hidden in print.',
+    ],
+    guidance: [
+      'Every slot is optional. Keep the footer short: contact, profiles, one support link, copyright.',
+    ],
+    code: `<SiteFooter\n  heading="Get in touch"\n  contact={<a href="mailto:hello@example.com">hello@example.com</a>}\n  legal="© 2026 Tyler La Fronz. All rights reserved."\n/>`,
+    Demo: () => (
+      <div className="docs-demo-chrome">
+        <SiteFooter
+          heading="Get in touch"
+          contact={
+            <span>
+              <span className="om-visually-hidden">Email:</span>{' '}
+              <a href="mailto:hello@example.com">hello@example.com</a>
+            </span>
+          }
+          social={
+            <LinkList
+              variant="icons"
+              aria-label="Footer social profiles"
+              items={[
+                {
+                  label: 'Personal website',
+                  href: '#site-footer',
+                  me: true,
+                  icon: <Globe size={20} />,
+                },
+                { label: 'Email', href: '#site-footer', icon: <Mail size={20} /> },
+              ]}
+            />
+          }
+          support={<a href="#site-footer">Buy me a coffee</a>}
+          legal="© 2026 Tyler La Fronz. All rights reserved."
+        />
+      </div>
+    ),
+  },
+  {
+    slug: 'section',
+    name: 'Section and page header',
+    group: 'Layout',
+    role: 'structural',
+    support: 'css-only',
+    summary:
+      'Vertical rhythm with a divider between adjacent sections, and a page title with a lead paragraph.',
+    html: '<header class="om-page-header"><h1 class="om-page-header__title">…</h1><p class="om-page-header__lead">…</p></header><section class="om-section" aria-labelledby="s1"><h2 class="om-section__title" id="s1">…</h2>…</section>',
+    props: [
+      {
+        name: 'Section title',
+        type: 'ReactNode',
+        description: 'Section heading, labelled to the section by aria-labelledby.',
+      },
+      {
+        name: 'Section headingLevel',
+        type: '2 | 3',
+        default: '2',
+        description: 'Match the surrounding outline.',
+      },
+      {
+        name: 'PageHeader title, lead',
+        type: 'ReactNode',
+        description: 'The page h1 and an optional lead at the reading measure.',
+      },
+    ],
+    a11y: [
+      'One h1 per page (PageHeader). Each Section is a labelled region whose heading names it.',
+    ],
+    guidance: [
+      'Replaces ad hoc `.site-section`, `.page-title`, `.section-title` and `.lead` classes.',
+      'Adjacent sections get a hairline divider; do not add extra rules.',
+    ],
+    code: `<PageHeader title="Projects" lead="Polished things I've built." />\n<Section title="Highlights">…</Section>\n<Section title="More">…</Section>`,
+    Demo: () => (
+      <div>
+        <PageHeader
+          title="Projects"
+          lead="Polished things I've built, and the stories behind them."
+        />
+        <Section title="Highlights">
+          <p>One divider separates this section from the next.</p>
+        </Section>
+        <Section title="More">
+          <p>Sections share one vertical rhythm.</p>
+        </Section>
+      </div>
+    ),
+  },
+  {
+    slug: 'hero',
+    name: 'Hero',
+    group: 'Layout',
+    role: 'structural',
+    support: 'css-only',
+    summary:
+      'Signature rule, display heading, intro, status line, actions and an optional small portrait.',
+    html: '<section class="om-hero" aria-labelledby="h"><div class="om-hero__copy"><h1 class="om-display om-hero__title" id="h">…</h1><p class="om-hero__intro">…</p><p class="om-hero__status"><span class="om-hero__status-label">Currently</span> …</p><p class="om-hero__actions">…</p></div><picture class="om-hero__portrait">…</picture></section>',
+    props: [
+      {
+        name: 'title, intro',
+        type: 'ReactNode',
+        description: 'Display heading (the page h1) and intro paragraph.',
+      },
+      {
+        name: 'status',
+        type: '{ label; children }',
+        description: 'e.g. "Currently" plus the role.',
+      },
+      {
+        name: 'actions, portrait',
+        type: 'ReactNode',
+        description: 'Buttons and an optional portrait with its own alt text.',
+      },
+      {
+        name: 'signature',
+        type: 'boolean',
+        description: 'La Fronz Red rule instead of the default Oxblood (Proposed).',
+      },
+    ],
+    a11y: [
+      'The portrait sits beside the copy from 48rem and stays small on mobile. Actions and portrait are omitted in print.',
+      'The rule is decorative (a pseudo-element).',
+    ],
+    guidance: ['One Hero per page. Display type is a brand moment, not a heading level.'],
+    code: `<Hero title="Hello" intro="I build reliable infrastructure." status={{ label: 'Currently', children: 'Platform Engineer' }} actions={<Button>View resume</Button>} />`,
+    Demo: () => (
+      <Hero
+        title="Reliable infrastructure, plainly explained."
+        intro="I build developer platforms and occasionally things nobody asked for."
+        status={{ label: 'Currently', children: 'Platform Engineer · New York, NY' }}
+        actions={
+          <>
+            <Button>View resume</Button>
+            <Button variant="secondary">Download PDF</Button>
+          </>
+        }
+      />
+    ),
+  },
+  {
+    slug: 'entry-card',
+    name: 'Entry card',
+    group: 'Data display',
+    role: 'informational',
+    support: 'css-only',
+    summary:
+      'A Card pattern for projects and lab entries: icon, linked title, status, date, summary, facts, tags and a footer link row.',
+    html: '<article class="om-card om-card--accent om-entry-card"><div class="om-entry-card__head"><span class="om-entry-card__icon" aria-hidden="true">…</span><div><h3 class="om-card__title om-entry-card__title"><a href="…">Title</a></h3><p class="om-entry-card__meta"><span class="om-badge">Live</span><span>2026</span></p></div></div><p class="om-entry-card__summary">…</p><ul class="om-tag-list" aria-label="Technologies">…</ul><p class="om-entry-card__links"><a href="…">Open<span class="om-visually-hidden"> Title</span> →</a></p></article>',
+    props: [
+      {
+        name: 'title, href',
+        type: 'ReactNode, string',
+        description: 'Entry title; when href is set the title is a link.',
+      },
+      {
+        name: 'icon, status, date, summary',
+        type: 'ReactNode',
+        description: 'Decorative icon, Badge status ({ label, tone }), short metadata, summary.',
+      },
+      { name: 'facts', type: '{ term; description }[]', description: 'Definition list slot.' },
+      {
+        name: 'tags, tagsLabel',
+        type: 'ReactNode[], string',
+        description: 'Rendered as a TagList.',
+      },
+      {
+        name: 'links',
+        type: 'ReactNode',
+        description: 'Footer link row aligned to the card bottom.',
+      },
+      {
+        name: 'compact, accent, slide',
+        type: 'boolean',
+        description: 'Tighter variant, accent rule (default), and use as an .om-carousel__slide.',
+      },
+    ],
+    a11y: [
+      'Repeated "Open" links keep visually hidden text naming the entry.',
+      'One card level only; never nest cards.',
+    ],
+    guidance: [
+      'Prefer an editorial list for long article listings; use cards for self-contained objects such as projects.',
+      'Works as a carousel slide: add `om-carousel__slide` (or `slide`).',
+    ],
+    code: `<EntryCard\n  icon={<Rocket size={20} />}\n  title="Orchestral Modernism"\n  href="/"\n  status={{ label: 'Live', tone: 'success' }}\n  summary="A design system."\n  tags={['CSS', 'React']}\n  tagsLabel="Technologies"\n  links={<a href="/">Open<span className="om-visually-hidden">{' Orchestral Modernism'}</span> →</a>}\n/>`,
+    Demo: () => (
+      <Grid>
+        <GridItem span={6}>
+          <EntryCard
+            icon={<Rocket size={20} />}
+            title="Orchestral Modernism"
+            href="#entry-card"
+            status={{ label: 'Live', tone: 'success' }}
+            date="2026"
+            summary="A framework-independent design system."
+            facts={[
+              { term: 'Why I built it', description: 'One visual language across projects.' },
+            ]}
+            tags={['CSS', 'React', 'Tokens']}
+            tagsLabel="Technologies"
+            links={
+              <a href="#entry-card">
+                Open<span className="om-visually-hidden">{' Orchestral Modernism'}</span> →
+              </a>
+            }
+          />
+        </GridItem>
+        <GridItem span={6}>
+          <EntryCard
+            compact
+            icon={<FileText size={20} />}
+            title="Platform notes"
+            summary="A compact entry with no facts or tags."
+            links={
+              <a href="#entry-card">
+                Read<span className="om-visually-hidden">{' Platform notes'}</span> →
+              </a>
+            }
+          />
+        </GridItem>
+      </Grid>
+    ),
+  },
+  {
+    slug: 'tag-list',
+    name: 'Tag list',
+    group: 'Data display',
+    role: 'informational',
+    support: 'css-only',
+    summary: 'A labelled, wrapping, non-interactive list of badges for technologies and tags.',
+    html: '<ul class="om-tag-list" aria-label="Technologies"><li class="om-badge">Terraform</li><li class="om-badge">Go</li></ul>',
+    props: [
+      { name: 'aria-label', type: 'string', description: 'Required accessible name.' },
+      { name: 'tags', type: 'ReactNode[]', description: 'Badge contents.' },
+    ],
+    a11y: [
+      'A real list with an accessible name. Non-interactive: use FilterGroup when users can filter by tag.',
+    ],
+    guidance: ['Do not rely on colour to distinguish tags; the text carries the meaning.'],
+    code: `<TagList aria-label="Technologies" tags={['Terraform', 'Go', 'Kubernetes']} />`,
+    Demo: () => (
+      <TagList aria-label="Technologies" tags={['Terraform', 'Go', 'Kubernetes', 'Postgres']} />
+    ),
+  },
+  {
+    slug: 'link-list',
+    name: 'Link list (social links)',
+    group: 'Navigation',
+    role: 'interactive',
+    support: 'css-only',
+    summary:
+      'Profile and social links as icon-only buttons, inline icon and text, or a responsive grid of tiles. Preserves rel="me".',
+    html: '<ul class="om-link-list om-link-list--inline"><li><a class="om-link-list__link" rel="me" href="…"><span class="om-link-list__icon" aria-hidden="true">…</span>GitHub</a></li></ul>',
+    props: [
+      { name: 'aria-label', type: 'string', description: 'Required accessible name of the list.' },
+      {
+        name: 'variant',
+        type: "'icons' | 'inline' | 'tiles'",
+        default: "'inline'",
+        description: 'Icon-only, icon and text, or tile grid.',
+      },
+      {
+        name: 'items',
+        type: 'LinkListItem[]',
+        description:
+          '`label` (the visible text, or the accessible name for icons), `href`, `icon`, `me` (sets rel="me").',
+      },
+    ],
+    a11y: [
+      'Icon-only links take their accessible name from `label` and keep a comfortable target.',
+      'Icons are decorative and hidden from assistive technology.',
+    ],
+    guidance: ['Use `me` on links to your own profiles so identity verification keeps working.'],
+    code: `<LinkList variant="tiles" aria-label="Elsewhere" items={[{ label: 'Website', href: '/', me: true, icon: <Globe size={20} /> }]} />`,
+    Demo: () => {
+      const items = [
+        { label: 'Personal website', href: '#link-list', me: true, icon: <Globe size={20} /> },
+        { label: 'Email', href: '#link-list', icon: <Mail size={20} /> },
+        { label: 'Resume', href: '#link-list', icon: <FileText size={20} /> },
+      ];
+      return (
+        <Stack gap="loose">
+          <LinkList variant="icons" aria-label="Icon links" items={items} />
+          <LinkList variant="inline" aria-label="Inline links" items={items} />
+          <LinkList variant="tiles" aria-label="Tile links" items={items} />
+        </Stack>
+      );
+    },
   },
 ];
 

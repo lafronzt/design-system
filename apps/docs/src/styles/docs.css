@@ -256,3 +256,8 @@
 .pill-free-tag {
   display: inline-block;
 }
+
+/* Site chrome demos sit inside the page; keep them from sticking to the viewport. */
+.docs-demo-chrome .om-shell__header {
+  position: static;
+}

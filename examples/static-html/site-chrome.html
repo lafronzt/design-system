@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-theme="editorial">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Site chrome · Orchestral Modernism (static HTML)</title>
+    <link rel="stylesheet" href="./om/fonts.css" />
+    <link rel="stylesheet" href="./om/orchestral.css" />
+    <link rel="stylesheet" href="./om/print.css" />
+  </head>
+  <body class="om-print">
+    <a class="om-skip-link" href="#main">Skip to content</a>
+    <div class="om-shell">
+      <!-- Without JavaScript every link is visible. site-header.js adds the narrow-screen toggle. -->
+      <header class="om-shell__header om-site-header" data-om-print-hide id="site-header">
+        <div class="om-container om-site-header__inner">
+          <a class="om-site-header__brand" href="./site-chrome.html"
+            >Tyler La Fronz <span class="om-site-header__brand-secondary">he/him</span></a
+          >
+          <button
+            class="om-button om-button--ghost om-site-header__toggle"
+            type="button"
+            hidden
+            aria-expanded="false"
+            aria-controls="site-nav"
+            data-om-site-header-toggle
+          >
+            Menu
+          </button>
+          <nav class="om-site-header__nav" id="site-nav" aria-label="Main navigation">
+            <ul class="om-nav om-nav--horizontal" role="list">
+              <li>
+                <a class="om-nav__link" href="./site-chrome.html" aria-current="page">Home</a>
+              </li>
+              <li><a class="om-nav__link" href="#about">About</a></li>
+              <li><a class="om-nav__link" href="#resume">Resume</a></li>
+              <li><a class="om-nav__link" href="#projects">Projects</a></li>
+              <li><a class="om-nav__link" href="#lab">Lab</a></li>
+              <li><a class="om-nav__link" href="#writing">Writing</a></li>
+              <li><a class="om-nav__link" href="#series">Series</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main class="om-shell__main" id="main" tabindex="-1">
+        <div class="om-container">
+          <section class="om-hero" aria-labelledby="home-heading">
+            <div class="om-hero__copy">
+              <h1 class="om-display om-hero__title" id="home-heading">
+                Reliable infrastructure, plainly explained.
+              </h1>
+              <p class="om-hero__intro">
+                I build developer platforms and occasionally things nobody asked for.
+              </p>
+              <p class="om-hero__status">
+                <span class="om-hero__status-label">Currently</span> Platform Engineer · New York,
+                NY
+              </p>
+              <p class="om-hero__actions" data-om-print-hide>
+                <a class="om-button" href="#resume">View resume</a>
+                <a class="om-button om-button--secondary" href="#resume">Download PDF</a>
+              </p>
+            </div>
+            <picture class="om-hero__portrait" data-om-print-hide>
+              <img
+                src="./dashboard-study.jpg"
+                width="320"
+                height="320"
+                alt="Illustrative dashboard study"
+              />
+            </picture>
+          </section>
+
+          <section class="om-section" aria-labelledby="featured-heading">
+            <h2 class="om-section__title" id="featured-heading">Featured projects</h2>
+            <div class="om-grid om-grid--auto">
+              <article class="om-card om-card--accent om-entry-card">
+                <div class="om-entry-card__head">
+                  <span class="om-entry-card__icon" aria-hidden="true">◆</span>
+                  <div>
+                    <h3 class="om-card__title om-entry-card__title">
+                      <a href="#projects">Orchestral Modernism</a>
+                    </h3>
+                    <p class="om-entry-card__meta">
+                      <span class="om-badge om-badge--success">Live</span><span>2026</span>
+                    </p>
+                  </div>
+                </div>
+                <p class="om-entry-card__summary">A framework-independent design system.</p>
+                <dl class="om-entry-card__facts">
+                  <div>
+                    <dt>Why I built it</dt>
+                    <dd>One visual language across projects.</dd>
+                  </div>
+                </dl>
+                <ul class="om-tag-list" aria-label="Technologies">
+                  <li class="om-badge">CSS</li>
+                  <li class="om-badge">React</li>
+                  <li class="om-badge">Tokens</li>
+                </ul>
+                <p class="om-entry-card__links">
+                  <a href="#projects"
+                    >Open<span class="om-visually-hidden"> Orchestral Modernism</span> →</a
+                  >
+                </p>
+              </article>
+              <article class="om-card om-card--accent om-entry-card om-entry-card--compact">
+                <div class="om-entry-card__head">
+                  <span class="om-entry-card__icon" aria-hidden="true">◆</span>
+                  <div>
+                    <h3 class="om-card__title om-entry-card__title">Platform notes</h3>
+                    <p class="om-entry-card__meta"><span class="om-badge">Draft</span></p>
+                  </div>
+                </div>
+                <p class="om-entry-card__summary">A compact entry without facts or tags.</p>
+                <p class="om-entry-card__links">
+                  <a href="#writing"
+                    >Read<span class="om-visually-hidden"> Platform notes</span> →</a
+                  >
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section class="om-section" aria-labelledby="elsewhere-heading">
+            <h2 class="om-section__title" id="elsewhere-heading">Elsewhere</h2>
+            <ul class="om-link-list om-link-list--inline" role="list">
+              <li>
+                <a class="om-link-list__link" rel="me" href="https://example.com/profile"
+                  ><span class="om-link-list__icon" aria-hidden="true">●</span>Profile</a
+                >
+              </li>
+              <li>
+                <a class="om-link-list__link" href="mailto:hello@example.com"
+                  ><span class="om-link-list__icon" aria-hidden="true">✉</span>Email</a
+                >
+              </li>
+            </ul>
+            <ul class="om-link-list om-link-list--tiles" role="list">
+              <li>
+                <a class="om-link-list__link" rel="me" href="https://example.com/a"
+                  >Personal website</a
+                >
+              </li>
+              <li><a class="om-link-list__link" href="/Contact-Card.vcf">Contact card</a></li>
+              <li>
+                <a class="om-link-list__link" rel="me" href="https://example.com/b"
+                  >Another profile</a
+                >
+              </li>
+            </ul>
+          </section>
+        </div>
+      </main>
+
+      <footer class="om-shell__footer om-site-footer" data-om-print-hide>
+        <div class="om-container om-site-footer__inner">
+          <div class="om-site-footer__contact-block">
+            <h2 class="om-site-footer__heading">Get in touch</h2>
+            <address class="om-site-footer__contact">
+              <span
+                ><span class="om-visually-hidden">Email:</span>
+                <a href="mailto:hello@example.com">hello@example.com</a></span
+              >
+            </address>
+          </div>
+          <ul
+            class="om-link-list om-link-list--icons om-site-footer__social"
+            role="list"
+            aria-label="Social profiles"
+          >
+            <li>
+              <a
+                class="om-button om-button--ghost om-button--icon"
+                rel="me"
+                href="https://example.com/profile"
+                aria-label="Profile on Example"
+                ><span aria-hidden="true">●</span></a
+              >
+            </li>
+            <li>
+              <a
+                class="om-button om-button--ghost om-button--icon"
+                href="mailto:hello@example.com"
+                aria-label="Email"
+                ><span aria-hidden="true">✉</span></a
+              >
+            </li>
+          </ul>
+          <p class="om-site-footer__support"><a href="#main">Buy me a coffee</a></p>
+          <p class="om-site-footer__legal">© 2026 Tyler La Fronz. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+    <script type="module">
+      import { enhanceSiteHeader } from './om/site-header.js';
+      enhanceSiteHeader(document.getElementById('site-header'));
+    </script>
+  </body>
+</html>

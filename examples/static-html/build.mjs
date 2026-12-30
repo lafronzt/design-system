@@ -8,7 +8,7 @@ const core = dirname(require.resolve('@lafronzt/core/package.json'));
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 cpSync(resolve(core, 'dist'), 'dist/om', { recursive: true });
-for (const example of ['index.html', 'editorial-patterns.html'])
+for (const example of ['index.html', 'editorial-patterns.html', 'site-chrome.html'])
   copyFileSync(example, resolve('dist', example));
 copyFileSync(
   resolve('../../reviews/evidence/infrastructure-desktop-dark.jpg'),
