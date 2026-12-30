@@ -51,3 +51,5 @@ Updated at the end of each phase. This is the honest list; nothing here is hidde
 3. Whether to add Storybook after all, or keep the docs site as the single catalogue.
 4. Preferred npm publishing approach (trusted publishing with provenance is recommended over a long-lived token).
 5. Whether Engineering's tighter control height (still above the 24px minimum target) is acceptable for touch devices.
+
+- **Brand marks (`@lafronzt/icons/brands`)** are Font Awesome Free Brands glyphs under CC BY 4.0, not the owners' current official logos. Attribution is required (ship `notices-brands.txt` with your credits) and the marks are trademarks of their owners. The résumé PDF page count depends on the consumer's print CSS and must be checked there.

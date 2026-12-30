@@ -20,3 +20,8 @@ order: 8
 - **Signature rule:** the header's top rule and the hero's short rule use the accent-rule width. The colour is the token `site.rule.color`, which defaults to **Oxblood** (the Editorial expression). La Fronz Red is available with the `--signature` modifier or by overriding the token. _Proposed_, awaiting Tyler's approval; follows the guide's "one dominant red per composition".
 - **Header:** one compact row on every screen. Below `md`, once JavaScript has run, the links sit behind a labelled Menu toggle; without JavaScript every link stays visible.
 - **Footer and print:** contact, profiles, one support link and copyright. The header, footer, hero actions and portrait are omitted in print.
+
+## Print header and print layout _(Proposed)_
+
+- `.om-print-header` (name, site URL, role, summary) opens a printed résumé. Its top rule is the print ink; `--om-print-accent` can tint it (for example La Fronz Red). Proposed.
+- Skills and workflow bullets print as dot-separated text; dated entries print in one column with inline dates and no logos, for ATS parsers.

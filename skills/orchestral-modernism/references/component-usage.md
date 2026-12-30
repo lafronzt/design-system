@@ -33,3 +33,7 @@ Decorative vs interactive: only elements that do something get button/link styli
 ## Site chrome (Hugo and plain HTML)
 
 `SiteHeader` / `.om-site-header` (accent rule, wordmark, `.om-nav`; `enhanceSiteHeader` adds the narrow-screen toggle), `SiteFooter`, `Section`, `PageHeader`, `Hero`, `EntryCard` (`om-card om-entry-card`), `TagList` (`.om-tag-list`, non-interactive) and `LinkList` (`.om-link-list--icons|inline|tiles`, `rel="me"` preserved). All work without JavaScript. The rule colour defaults to Oxblood (Proposed); add `--signature` for La Fronz Red. Header and footer are hidden in print.
+
+## Content patterns
+
+`DescriptionList` (`.om-dl`, `--side`, `--divided`), `Card variant="link"` (the card is the single link), `EditorialList` `compact` (title + `<time>` rows) and `dated` (experience, education, certifications; logos are one text line, hidden in print), `IconTile` and `Media`, `SkillGrid` (visible label, prints inline) and `CheckList`, and `PrintHeader` (`print.css`). Brand marks come from `@lafronzt/icons/brands` (Font Awesome Free, CC BY 4.0: keep the notices, marks are trademarks); generic icons come from `@lafronzt/icons`.

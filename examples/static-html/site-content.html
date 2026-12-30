@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-theme="editorial">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Content patterns · Orchestral Modernism (static HTML)</title>
+    <link rel="stylesheet" href="./om/fonts.css" />
+    <link rel="stylesheet" href="./om/orchestral.css" />
+    <link rel="stylesheet" href="./om/print.css" />
+  </head>
+  <body class="om-print">
+    <a class="om-skip-link" href="#main">Skip to content</a>
+    <main class="om-container" id="main" tabindex="-1">
+      <!-- Hidden on screen, first thing on the printed page. -->
+      <header class="om-print-header">
+        <div class="om-print-header__identity">
+          <strong class="om-print-header__name">Tyler La Fronz</strong>
+          <a class="om-print-header__site" href="https://example.com/">example.com</a>
+        </div>
+        <p class="om-print-header__role">Platform Engineer &amp; Cloud Architect</p>
+        <p class="om-print-header__summary">
+          I build reliable cloud infrastructure and developer platforms.
+        </p>
+      </header>
+
+      <h1 class="om-display">Content patterns</h1>
+
+      <section class="om-section" aria-labelledby="exp-h">
+        <h2 class="om-section__title" id="exp-h">Professional Experience</h2>
+        <ul class="om-editorial-list om-editorial-list--dated" role="list">
+          <li class="om-editorial-list__item om-print-keep">
+            <p class="om-editorial-list__meta om-caption">
+              <time datetime="2021-03">Mar 2021</time> – <span>Present</span>
+            </p>
+            <div class="om-editorial-list__body">
+              <h3 class="om-editorial-list__title">
+                Senior Platform Engineer<span class="om-editorial-list__print-date">
+                  | Mar 2021 - Present</span
+                >
+              </h3>
+              <p class="om-editorial-list__org">
+                <a href="https://example.com/acme"
+                  ><span class="om-editorial-list__logo" aria-hidden="true"
+                    ><svg viewBox="0 0 24 24"><rect width="24" height="24" /></svg></span
+                  >Acme Cloud</a
+                >
+              </p>
+              <p class="om-editorial-list__summary">Led the internal developer platform.</p>
+              <ul class="om-editorial-list__bullets">
+                <li>Cut deploy time from 40 minutes to 6.</li>
+                <li>Introduced policy-as-code across 120 services.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="om-editorial-list__item om-print-keep">
+            <p class="om-editorial-list__meta om-caption">
+              <time datetime="2017-06">Jun 2017</time> – <time datetime="2021-02">Feb 2021</time>
+            </p>
+            <div class="om-editorial-list__body">
+              <h3 class="om-editorial-list__title">
+                Infrastructure Engineer<span class="om-editorial-list__print-date">
+                  | Jun 2017 - Feb 2021</span
+                >
+              </h3>
+              <p class="om-editorial-list__org">Globex Media</p>
+              <p class="om-editorial-list__summary">Ran the build and release pipeline.</p>
+              <ul class="om-editorial-list__bullets">
+                <li>Moved 40 services to Kubernetes with zero downtime.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="om-editorial-list__item om-print-keep">
+            <p class="om-editorial-list__meta om-caption">
+              Certification · <time datetime="2022-05">May 2022</time>
+            </p>
+            <div class="om-editorial-list__body">
+              <h3 class="om-editorial-list__title">
+                <a href="https://example.com/verify">Professional Cloud Architect</a>
+                <span class="om-badge">Renewed</span
+                ><span class="om-editorial-list__print-date"> | May 2022 - May 2026</span>
+              </h3>
+              <p class="om-editorial-list__org">Cloud Vendor</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="om-section" aria-labelledby="skills-h" data-print-skills>
+        <h2 class="om-section__title" id="skills-h">Skills</h2>
+        <ul class="om-skill-grid" role="list" aria-label="Programming languages">
+          <li class="om-skill-grid__item">
+            <span class="om-skill-grid__content"
+              ><span class="om-skill-grid__icon" aria-hidden="true"
+                ><svg viewBox="0 0 24 24"><rect width="24" height="24" /></svg></span
+              ><span class="om-skill-grid__label">Go</span></span
+            >
+          </li>
+          <li class="om-skill-grid__item">
+            <a class="om-skill-grid__content" href="https://example.com/python"
+              ><span class="om-skill-grid__icon" aria-hidden="true"
+                ><svg viewBox="0 0 24 24"><rect width="24" height="24" /></svg></span
+              ><span class="om-skill-grid__label">Python</span></a
+            >
+          </li>
+          <li class="om-skill-grid__item">
+            <span class="om-skill-grid__content"
+              ><span class="om-skill-grid__icon" aria-hidden="true"
+                ><svg viewBox="0 0 24 24"><rect width="24" height="24" /></svg></span
+              ><span class="om-skill-grid__label">TypeScript</span></span
+            >
+          </li>
+        </ul>
+        <h3>Workflow</h3>
+        <ul class="om-check-list" role="list">
+          <li>Write the test first</li>
+          <li>Ship small changes</li>
+          <li>Review in the open</li>
+        </ul>
+      </section>
+
+      <section class="om-section" aria-labelledby="more-h" data-om-print-hide>
+        <h2 class="om-section__title" id="more-h">More</h2>
+        <h3>Latest writing</h3>
+        <ul
+          class="om-editorial-list om-editorial-list--compact"
+          role="list"
+          aria-label="Latest writing"
+        >
+          <li class="om-editorial-list__item">
+            <p class="om-editorial-list__meta"><time datetime="2026-01-12">Jan 2026</time></p>
+            <div class="om-editorial-list__body">
+              <h4 class="om-editorial-list__title"><a href="#more-h">Quiet infrastructure</a></h4>
+            </div>
+          </li>
+          <li class="om-editorial-list__item">
+            <p class="om-editorial-list__meta"><time datetime="2025-11-03">Nov 2025</time></p>
+            <div class="om-editorial-list__body">
+              <h4 class="om-editorial-list__title">
+                <a href="#more-h">Designing for the timetable</a>
+              </h4>
+            </div>
+          </li>
+        </ul>
+
+        <h3>Explore</h3>
+        <nav class="om-grid om-grid--auto" aria-label="Explore the site">
+          <a class="om-card om-card--flat om-card--link" href="#more-h"
+            ><span class="om-card__title">About</span
+            ><span class="om-card__description">Who I am, and what I care about.</span></a
+          >
+          <a class="om-card om-card--flat om-card--link" href="#more-h"
+            ><span class="om-card__title">Projects</span
+            ><span class="om-card__description">Polished things I've built.</span></a
+          >
+        </nav>
+
+        <h3>Facts and FAQ</h3>
+        <dl class="om-dl">
+          <div class="om-dl__item">
+            <dt class="om-dl__term">The problem</dt>
+            <dd class="om-dl__description">Projects looked unrelated.</dd>
+          </div>
+          <div class="om-dl__item">
+            <dt class="om-dl__term">Why I built it</dt>
+            <dd class="om-dl__description">One visual language.</dd>
+          </div>
+        </dl>
+        <dl class="om-dl om-dl--side om-dl--divided">
+          <div class="om-dl__item">
+            <dt class="om-dl__term">Do you take contract work?</dt>
+            <dd class="om-dl__description">Selectively, for platform projects.</dd>
+          </div>
+          <div class="om-dl__item">
+            <dt class="om-dl__term">Where are you based?</dt>
+            <dd class="om-dl__description">New York, NY.</dd>
+          </div>
+        </dl>
+
+        <h3>Links</h3>
+        <div class="om-stack">
+          <article class="om-media">
+            <span class="om-icon-tile" aria-hidden="true"
+              ><svg viewBox="0 0 24 24"><rect width="24" height="24" /></svg
+            ></span>
+            <div class="om-media__body">
+              <h4 class="om-media__title"><a href="#more-h">Orchestral Modernism</a></h4>
+              <p class="om-media__text">A framework-independent design system.</p>
+              <p class="om-media__actions">
+                <a href="#more-h"
+                  >Project<span class="om-visually-hidden"> Orchestral Modernism</span></a
+                ><a href="#more-h"
+                  >Source<span class="om-visually-hidden"> for Orchestral Modernism</span></a
+                >
+              </p>
+            </div>
+          </article>
+          <article class="om-media">
+            <span class="om-icon-tile" aria-hidden="true"
+              ><svg viewBox="0 0 24 24"><rect width="24" height="24" /></svg
+            ></span>
+            <div class="om-media__body">
+              <h4 class="om-media__title">Platform notes</h4>
+              <p class="om-media__text">Notes from running infrastructure.</p>
+              <p class="om-media__actions">
+                <a href="#more-h">Read<span class="om-visually-hidden"> Platform notes</span></a>
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

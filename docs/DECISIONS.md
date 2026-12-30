@@ -78,3 +78,13 @@ Trade-offs: Editorial consumers see Oxblood actions again; body text is 1px smal
 - **Print.** The component CSS hides the header and footer in `@media print`, so it works without `.om-print`.
 
 Trade-offs: the no-JavaScript header is still two rows of links at narrow widths (113px); a CSS-only collapse would need `<details>`, which cannot be reset to open at `md` without script.
+
+**ADR-024 · Content patterns and brand-mark icons.** Second batch for the Hugo résumé site: `.om-dl`, `.om-card--link`, EditorialList `compact` and `dated`, `.om-icon-tile` and `.om-media`, `.om-skill-grid` and `.om-check-list`, and `.om-print-header` (in `print.css`). Core CSS first, then React wrappers.
+
+- **Print.** Skills and workflow bullets print as one dot-separated line without icons; dated entries print in one column with the dates inline after the title and without logos, dates column or markers (the PDF text layer is the product for ATS parsers). A wide-tracked, uppercase badge splits into separate glyph runs in the PDF text layer ("R E N E W E D"), so the dated variant resets badge tracking and case in print; the e2e test extracts the PDF text with `pdftotext` and asserts reading order.
+- **Whole-card link.** The card itself is the single `<a>` (one tab stop, one focus ring, nothing nested). It has no heading; use it in a labelled `nav`.
+- **Logos.** One text line tall (`1lh`), `currentColor`, screen only. The organisation name carries the meaning.
+- **Brand marks (option B).** Font Awesome Free Brands (CC BY 4.0) is a build-time devDependency of `@lafronzt/icons`; only 20 extracted marks ship, in an opt-in `@lafronzt/icons/brands` entry with `notices-brands.txt` (the licence text, attribution and a trademark note) and a combined docs notices page. Simple Icons was rejected as the single source because it lacks LinkedIn and AWS, and mixing sources means two licences. 14 more Lucide icons were added to the curated set for the generic icons.
+- **Print accent (Proposed).** `.om-print-header`'s top rule uses the print ink; set `--om-print-accent` to tint it.
+
+Limits: the design system can match the print layout but cannot prove that a consumer's own résumé PDF stays at exactly two pages, because the consumer's print overrides decide the size. Re-run the PDF build after adopting the classes.

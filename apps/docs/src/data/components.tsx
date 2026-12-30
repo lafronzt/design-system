@@ -1,5 +1,17 @@
 import { useState, type ReactNode } from 'react';
-import { FileText, Globe, Inbox, Mail, Plus, Rocket, Settings, Trash2 } from 'lucide-react';
+import {
+  Cloud,
+  Code,
+  Database,
+  FileText,
+  Globe,
+  Inbox,
+  Mail,
+  Plus,
+  Rocket,
+  Settings,
+  Trash2,
+} from 'lucide-react';
 import {
   Accordion,
   Alert,
@@ -50,6 +62,14 @@ import {
   SiteFooter,
   SiteHeader,
   TagList,
+  CardDescription,
+  CheckList,
+  DescriptionItem,
+  DescriptionList,
+  IconTile,
+  Media,
+  PrintHeader,
+  SkillGrid,
 } from '@lafronzt/react';
 
 export type Group =
@@ -494,8 +514,22 @@ export const components: ComponentDoc[] = [
       },
       { name: 'summary', type: 'ReactNode', description: 'One or two sentences.' },
       { name: 'aside', type: 'ReactNode', description: 'Tags or status under the summary.' },
+      {
+        name: 'EditorialList variant',
+        type: "'default' | 'compact' | 'dated'",
+        default: "'default'",
+        description:
+          'compact: title and date rows (use a <time datetime> as meta). dated: date column, organisation line, bullets, and a single-column print layout with inline dates.',
+      },
+      {
+        name: 'badge, printDate, org, orgHref, orgLogo, bullets',
+        type: 'ReactNode',
+        description:
+          'Dated variant. orgLogo is one text line tall, uses currentColor and is hidden in print (the organisation name carries the meaning).',
+      },
     ],
     a11y: [
+      'Dated entries print in one column in reading order with the dates inline after the title (`Title | Mar 2021 - Present`), no logos and no markers, so the PDF text layer stays readable for ATS parsers.',
       'Each row has one link, stretched over the row, so there is one tab stop and one accessible name per entry.',
       'Give the list an `aria-label` and match `headingLevel` to the surrounding outline.',
     ],
@@ -1696,6 +1730,237 @@ export const components: ComponentDoc[] = [
         </Stack>
       );
     },
+  },
+  {
+    slug: 'description-list',
+    name: 'Description list',
+    group: 'Data display',
+    role: 'informational',
+    support: 'css-only',
+    summary: 'A <dl> for facts and FAQs, stacked or side by side.',
+    html: '<dl class="om-dl om-dl--side om-dl--divided"><div class="om-dl__item"><dt class="om-dl__term">The problem</dt><dd class="om-dl__description">…</dd></div></dl>',
+    props: [
+      {
+        name: 'variant',
+        type: "'stacked' | 'side'",
+        default: "'stacked'",
+        description:
+          'side puts the term in a column beside the description; it stacks below sm so it reflows at 320px.',
+      },
+      { name: 'divided', type: 'boolean', description: 'Hairline rules between items.' },
+      {
+        name: 'DescriptionItem term',
+        type: 'ReactNode',
+        description: 'The <dt>; children are the <dd>.',
+      },
+    ],
+    a11y: [
+      'Real <dl>, <dt> and <dd> elements; the optional div wrapper around each pair is valid HTML.',
+    ],
+    guidance: [
+      'Use stacked for narrow columns such as card facts and side for wide FAQ or specification lists.',
+    ],
+    code: `<DescriptionList variant="side" divided>\n  <DescriptionItem term="Why I built it">One visual language.</DescriptionItem>\n</DescriptionList>`,
+    Demo: () => (
+      <Stack gap="loose">
+        <DescriptionList>
+          <DescriptionItem term="The problem">Projects looked unrelated.</DescriptionItem>
+          <DescriptionItem term="Why I built it">
+            One visual language across all of them.
+          </DescriptionItem>
+        </DescriptionList>
+        <DescriptionList variant="side" divided>
+          <DescriptionItem term="Do you take contract work?">
+            Selectively, for platform projects.
+          </DescriptionItem>
+          <DescriptionItem term="Where are you based?">New York, NY.</DescriptionItem>
+        </DescriptionList>
+      </Stack>
+    ),
+  },
+  {
+    slug: 'card-link',
+    name: 'Card link',
+    group: 'Data display',
+    role: 'interactive',
+    support: 'css-only',
+    summary: 'A whole-card link: a title and a one-line description, with one focus ring.',
+    html: '<a class="om-card om-card--link" href="/about/"><span class="om-card__title">About</span><span class="om-card__description">Who I am.</span></a>',
+    props: [
+      { name: 'variant="link"', type: 'Card', description: 'With `href` the Card renders an <a>.' },
+      { name: 'CardDescription', type: 'component', description: 'The one-line description.' },
+    ],
+    a11y: [
+      'The card is the only interactive element: one tab stop, one accessible name, one focus ring. Never put another link or button inside.',
+      'It has no heading; put a group in a labelled `nav` or list.',
+    ],
+    guidance: [
+      'Use for gateway links to a few sections. Use an EditorialList for long lists of articles.',
+    ],
+    code: `<Card variant="link" href="/about/">\n  <CardTitle as="span">About</CardTitle>\n  <CardDescription as="span">Who I am.</CardDescription>\n</Card>`,
+    Demo: () => (
+      <Grid>
+        <GridItem span={6}>
+          <Card variant="link" href="#card-link">
+            <CardTitle as="span">About</CardTitle>
+            <CardDescription as="span">Who I am, and what I care about.</CardDescription>
+          </Card>
+        </GridItem>
+        <GridItem span={6}>
+          <Card variant="link" href="#card-link">
+            <CardTitle as="span">Projects</CardTitle>
+            <CardDescription as="span">Polished things I've built.</CardDescription>
+          </Card>
+        </GridItem>
+      </Grid>
+    ),
+  },
+  {
+    slug: 'media',
+    name: 'Icon tile and media',
+    group: 'Data display',
+    role: 'informational',
+    support: 'css-only',
+    summary:
+      'A square accent icon tile, and a media object: tile, title, text and actions with clear space between items.',
+    html: '<article class="om-media"><span class="om-icon-tile" aria-hidden="true">…</span><div class="om-media__body"><h3 class="om-media__title">…</h3><p class="om-media__text">…</p><p class="om-media__actions"><a href="…">Project</a></p></div></article>',
+    props: [
+      {
+        name: 'icon',
+        type: 'ReactNode',
+        description: 'Decorative icon in a tile (44px, the comfortable target size).',
+      },
+      {
+        name: 'title, headingLevel',
+        type: 'ReactNode, 2 | 3 | 4',
+        description: 'Heading text and level.',
+      },
+      {
+        name: 'actions',
+        type: 'ReactNode',
+        description: 'Link row. It wraps and never touches the next item.',
+      },
+      {
+        name: 'IconTile href',
+        type: 'string',
+        description: 'Makes the tile a link; give it an aria-label.',
+      },
+    ],
+    a11y: [
+      'A linked IconTile needs an accessible name. Decorative tiles are hidden from assistive technology.',
+    ],
+    guidance: ['Stack media items with `.om-media + .om-media` spacing, or put them in a Stack.'],
+    code: `<Media icon={<Rocket size={20} />} title="Orchestral Modernism" actions={<a href="/">Project</a>}>A design system.</Media>`,
+    Demo: () => (
+      <div>
+        <Media
+          icon={<Rocket size={20} />}
+          title="Orchestral Modernism"
+          actions={
+            <>
+              <a href="#media">Project</a>
+              <a href="#media">Write-up</a>
+            </>
+          }
+        >
+          A framework-independent design system.
+        </Media>
+        <Media
+          icon={<FileText size={20} />}
+          title="Platform notes"
+          actions={<a href="#media">Read</a>}
+        >
+          Notes from running infrastructure.
+        </Media>
+        <p>
+          <IconTile href="#media" aria-label="Personal website">
+            <Globe size={20} />
+          </IconTile>
+        </p>
+      </div>
+    ),
+  },
+  {
+    slug: 'skill-grid',
+    name: 'Skill grid',
+    group: 'Data display',
+    role: 'informational',
+    support: 'css-only',
+    summary:
+      'Icon above a visible label, optionally linked. Prints as an inline, dot-separated text list without icons.',
+    html: '<ul class="om-skill-grid" aria-label="Languages"><li class="om-skill-grid__item"><span class="om-skill-grid__content"><span class="om-skill-grid__icon" aria-hidden="true">…</span><span class="om-skill-grid__label">Go</span></span></li></ul>',
+    props: [
+      { name: 'aria-label', type: 'string', description: 'Required accessible name of the list.' },
+      {
+        name: 'items',
+        type: '{ label; icon?; href? }[]',
+        description: 'The label is always visible.',
+      },
+    ],
+    a11y: [
+      'Icons are decorative; the label is the accessible name, so no aria-label workaround is needed.',
+      'In print the icons are hidden and the labels run inline, separated by `·`.',
+    ],
+    guidance: ['Use the CheckList for process bullets such as workflow steps.'],
+    code: `<SkillGrid aria-label="Languages" items={[{ label: 'Go', icon: <Code size={24} /> }]} />`,
+    Demo: () => (
+      <SkillGrid
+        aria-label="Technologies"
+        items={[
+          { label: 'Go', icon: <Code size={32} /> },
+          { label: 'Postgres', icon: <Database size={32} />, href: '#skill-grid' },
+          { label: 'Cloud', icon: <Cloud size={32} /> },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: 'check-list',
+    name: 'Check list',
+    group: 'Data display',
+    role: 'informational',
+    support: 'css-only',
+    summary: 'Bullets with a drawn check mark. Prints as one dot-separated line.',
+    html: '<ul class="om-check-list"><li>…</li></ul>',
+    props: [{ name: 'items', type: 'ReactNode[]', description: 'The list items.' }],
+    a11y: [
+      'A real list; the check mark is a decorative pseudo-element, so screen readers hear the list as a list.',
+    ],
+    guidance: ['Use for workflow or principle bullets, not for status (use a Badge with text).'],
+    code: `<CheckList items={['Write the test first', 'Ship small changes']} />`,
+    Demo: () => (
+      <CheckList items={['Write the test first', 'Ship small changes', 'Review in the open']} />
+    ),
+  },
+  {
+    slug: 'print-header',
+    name: 'Print header',
+    group: 'Layout',
+    role: 'structural',
+    support: 'css-only',
+    summary: 'Name, site URL, role and summary at the top of a printed page. Hidden on screen.',
+    html: '<header class="om-print-header"><div class="om-print-header__identity"><strong class="om-print-header__name">Name</strong><a class="om-print-header__site" href="…">site.example</a></div><p class="om-print-header__role">…</p><p class="om-print-header__summary">…</p></header>',
+    props: [
+      { name: 'name, jobTitle, summary', type: 'ReactNode', description: 'Identity lines.' },
+      { name: 'site', type: '{ href; label }', description: 'The site URL link.' },
+    ],
+    a11y: [
+      'Hidden on screen with display: none, so it is not read twice. Load `@lafronzt/core/print.css`.',
+    ],
+    guidance: ['The top rule uses the print ink. Set `--om-print-accent` to tint it (Proposed).'],
+    code: `<PrintHeader name="Tyler La Fronz" site={{ href: '/', label: 'example.com' }} jobTitle="Platform Engineer" summary="I build reliable infrastructure." />`,
+    Demo: () => (
+      <p className="om-body-sm">
+        Visible only when printing. Use <code>{'<PrintHeader name=… />'}</code> at the top of the
+        page.
+        <PrintHeader
+          name="Tyler La Fronz"
+          site={{ href: '#print-header', label: 'example.com' }}
+          jobTitle="Platform Engineer"
+          summary="I build reliable infrastructure."
+        />
+      </p>
+    ),
   },
 ];
 
