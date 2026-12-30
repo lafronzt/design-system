@@ -3,57 +3,31 @@
   "type": {
     "family": {
       "$type": "fontFamily",
-      "heading": {
-        "$value": "{font.family.sans}"
-      },
       "display": {
         "$value": "{font.family.serif}"
       }
     },
     "h1": {
-      "weight": {
-        "$value": "{font.weight.semibold}",
-        "$type": "fontWeight"
-      },
-      "size": {
-        "$value": "{font.size.4xl}",
-        "$type": "dimension"
-      },
-      "tracking": {
-        "$value": "{font.tracking.tight}",
-        "$type": "number",
-        "$extensions": {
-          "om.unit": "em"
-        }
-      }
-    },
-    "h2": {
-      "weight": {
-        "$value": "{font.weight.semibold}",
-        "$type": "fontWeight"
-      },
-      "size": {
-        "$value": "{font.size.3xl}",
-        "$type": "dimension"
-      }
-    },
-    "h3": {
-      "weight": {
-        "$value": "{font.weight.semibold}",
-        "$type": "fontWeight"
-      },
       "size": {
         "$value": "{font.size.2xl}",
         "$type": "dimension"
       }
     },
-    "h4": {
-      "weight": {
-        "$value": "{font.weight.semibold}",
-        "$type": "fontWeight"
-      },
+    "h2": {
       "size": {
         "$value": "{font.size.xl}",
+        "$type": "dimension"
+      }
+    },
+    "h3": {
+      "size": {
+        "$value": "{font.size.lg}",
+        "$type": "dimension"
+      }
+    },
+    "h4": {
+      "size": {
+        "$value": "{font.size.base}",
         "$type": "dimension"
       }
     }

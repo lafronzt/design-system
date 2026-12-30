@@ -1,13 +1,24 @@
 {
-  "$description": "Editorial: generous, expressive, serif-led.",
+  "$description": "Editorial: generous, expressive; serif h1/h2 and display, sans everywhere else.",
   "type": {
-    "family": {
-      "$type": "fontFamily",
-      "heading": {
-        "$value": "{font.family.serif}"
+    "h1": {
+      "family": {
+        "$value": "{font.family.serif}",
+        "$type": "fontFamily"
       },
-      "display": {
-        "$value": "{font.family.serif}"
+      "weight": {
+        "$value": "{font.weight.medium}",
+        "$type": "fontWeight"
+      }
+    },
+    "h2": {
+      "family": {
+        "$value": "{font.family.serif}",
+        "$type": "fontFamily"
+      },
+      "weight": {
+        "$value": "{font.weight.medium}",
+        "$type": "fontWeight"
       }
     }
   },
