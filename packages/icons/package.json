@@ -1,7 +1,7 @@
 {
   "name": "@lafronzt/icons",
   "version": "0.3.1",
-  "description": "Curated Lucide icon set as framework-independent SVG strings.",
+  "description": "Curated Lucide icon set as framework-independent SVG strings, plus opt-in Font Awesome Free brand marks (CC BY 4.0).",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -24,11 +24,17 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./brands": {
+      "types": "./dist/brands.d.ts",
+      "default": "./dist/brands.js"
+    },
     "./notices.txt": "./dist/THIRD-PARTY-NOTICES.txt",
+    "./notices-brands.txt": "./dist/THIRD-PARTY-NOTICES-BRANDS.txt",
     "./sprite.svg": "./dist/sprite.svg",
     "./package.json": "./package.json"
   },
   "devDependencies": {
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "lucide-static": "^1.96.0"
   }
 }
