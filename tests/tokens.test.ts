@@ -128,16 +128,34 @@ describe('La Fronz Red and Oxblood (ADR-018)', () => {
           expect(t.semantic[mode].color.brand[role][k], `${mode} ${role} ${k}`).toBeTruthy();
   });
 
-  it('makes La Fronz Red the primary in every theme; Oxblood is expression only', () => {
+  it('gives each theme one dominant accent (brand guide): La Fronz default, Oxblood Editorial, Petrol Engineering, Olive Institutional', () => {
     const css = read('packages/tokens/dist/css/tokens.css');
     expect(css).toMatch(/--om-color-action-primary-bg:\s*var\(--om-color-fronz-700\)/);
-    for (const t of ['editorial', 'engineering', 'institutional']) {
-      const theme = read(`packages/tokens/dist/css/theme-${t}.css`);
-      expect(theme, t).not.toMatch(/--om-color-action-primary-bg:\s*var\(--om-color-oxblood/);
-      expect(theme, t).not.toMatch(/--om-color-text-link:\s*var\(--om-color-oxblood/);
-    }
+    const primary = (t: string) =>
+      read(`packages/tokens/dist/css/theme-${t}.css`).match(
+        /--om-color-action-primary-bg:\s*var\(--om-color-(\w+)-\d+\)/,
+      )?.[1];
+    expect(primary('editorial')).toBe('oxblood');
+    expect(primary('engineering')).toBe('petrol');
+    expect(primary('institutional')).toBe('olive');
     const editorial = read('packages/tokens/dist/css/theme-editorial.css');
+    expect(editorial).toMatch(/--om-color-text-link:\s*var\(--om-color-oxblood-700\)/);
     expect(editorial).toMatch(/--om-color-text-accent:\s*var\(--om-color-oxblood-700\)/);
+  });
+
+  it('keeps transitions within the brand guide range of 150-250ms', () => {
+    const t = JSON.parse(read('packages/tokens/dist/json/tokens.json')).primitive.motion.duration;
+    for (const k of ['fast', 'base', 'slow']) {
+      const ms = parseInt(t[k], 10);
+      expect(ms, k).toBeGreaterThanOrEqual(150);
+      expect(ms, k).toBeLessThanOrEqual(250);
+    }
+  });
+
+  it('ships optional Saira Extra Condensed for short labels only', () => {
+    const fonts = read('packages/core/dist/fonts.css');
+    expect(fonts).toContain("font-family: 'Saira Extra Condensed'");
+    expect(read('packages/core/dist/orchestral.css')).toMatch(/\.om-wayfinding/);
   });
 
   it('does not use walnut surfaces or brass actions in any theme (ADR-021)', () => {
@@ -169,20 +187,20 @@ describe('La Fronz Red and Oxblood (ADR-018)', () => {
     expect(editorial).not.toMatch(/--om-type-h3-family/);
   });
 
-  it('sets long-form prose at 17-19px with a 55-75 character measure', () => {
+  it('sets long-form prose at 16-18px with a 60-75 character measure', () => {
     const t = JSON.parse(read('packages/tokens/dist/json/tokens.json')).primitive;
     const rems = (v: string) => [...v.matchAll(/([\d.]+)rem/g)].map((m) => parseFloat(m[1]!) * 16);
-    const all = rems(t.font.size.lg); // clamp(min, preferred, max): the first and last are the bounds
+    const all = rems(t.font.size.prose); // clamp(min, preferred, max): the first and last are the bounds
     const lg = [all[0]!, all.at(-1)!];
-    expect(Math.min(...lg)).toBeGreaterThanOrEqual(17);
-    expect(Math.max(...lg)).toBeLessThanOrEqual(19);
+    expect(Math.min(...lg)).toBeGreaterThanOrEqual(16);
+    expect(Math.max(...lg)).toBeLessThanOrEqual(18);
     const css = read('packages/tokens/dist/css/base.css');
-    expect(css).toMatch(/--om-type-prose-size:\s*var\(--om-font-size-lg\)/);
+    expect(css).toMatch(/--om-type-prose-size:\s*var\(--om-font-size-prose\)/);
     // average Latin text width is ~0.5em, so characters per line ~= measure / (0.5 * size)
     const measure = rems(t.layout['measure-prose'])[0]!;
     for (const size of [Math.min(...lg), Math.max(...lg)]) {
       const cpl = measure / (0.5 * size);
-      expect(cpl).toBeGreaterThanOrEqual(55);
+      expect(cpl).toBeGreaterThanOrEqual(60);
       expect(cpl).toBeLessThanOrEqual(75);
     }
     expect(Number(t.font['line-height'].reading)).toBeGreaterThanOrEqual(1.6);

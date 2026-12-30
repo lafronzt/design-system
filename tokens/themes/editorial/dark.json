@@ -1,5 +1,5 @@
 {
-  "$description": "Editorial dark: base Carbon surfaces and La Fronz actions; Oxblood expression text and tint. No walnut, no brass actions.",
+  "$description": "Editorial dark: base Carbon surfaces; light Oxblood steps carry actions, links and expression. No walnut, no brass actions.",
   "color": {
     "$type": "color",
     "surface": {
@@ -10,6 +10,42 @@
     "text": {
       "accent": {
         "$value": "{color.oxblood.200}"
+      },
+      "link": {
+        "$value": "{color.oxblood.200}"
+      },
+      "link-hover": {
+        "$value": "{color.oxblood.100}"
+      }
+    },
+    "action": {
+      "primary": {
+        "bg": {
+          "$value": "{color.oxblood.300}"
+        },
+        "bg-hover": {
+          "$value": "{color.oxblood.200}"
+        },
+        "bg-active": {
+          "$value": "{color.oxblood.100}"
+        },
+        "fg": {
+          "$value": "{color.neutral.950}"
+        }
+      },
+      "secondary": {
+        "fg": {
+          "$value": "{color.oxblood.200}"
+        },
+        "border": {
+          "$value": "{color.oxblood.200}"
+        },
+        "bg-hover": {
+          "$value": "{color.oxblood.900}"
+        },
+        "bg-active": {
+          "$value": "{color.oxblood.800}"
+        }
       }
     }
   }

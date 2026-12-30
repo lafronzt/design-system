@@ -124,6 +124,13 @@
     color: var(--om-color-text-secondary);
   }
 
+  /* Wayfinding: optional condensed label for short section names. Never for sentences or long prose. */
+  .om-wayfinding {
+    font: var(--om-type-wayfinding-weight) var(--om-type-wayfinding-size) /
+      var(--om-type-wayfinding-leading) var(--om-type-wayfinding-family);
+    letter-spacing: var(--om-type-wayfinding-tracking);
+  }
+
   :where(code, kbd, samp, pre, .om-code) {
     font-family: var(--om-type-code-family);
     font-size: var(--om-type-code-size);

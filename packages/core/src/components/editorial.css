@@ -1,6 +1,6 @@
 @layer om.components {
   /* ---------- Prose: long-form reading text (articles, essays, documentation). ----------
-     Fluid 17-19px; about 60-70 characters per line; left-aligned, never justified. */
+     Fluid 16-18px; about 60-75 characters per line; left-aligned, never justified. */
   .om-prose {
     max-inline-size: var(--om-layout-measure-prose);
     font-family: var(--om-type-prose-family);

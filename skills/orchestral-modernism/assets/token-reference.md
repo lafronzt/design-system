@@ -212,8 +212,13 @@
 | `--om-type-overline-weight` | `600` |
 | `--om-type-prose-family` | `'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif` |
 | `--om-type-prose-leading` | `1.7` |
-| `--om-type-prose-size` | `clamp(1.0625rem, 1.014rem + 0.217vw, 1.1875rem)` |
+| `--om-type-prose-size` | `clamp(1rem, 0.951rem + 0.217vw, 1.125rem)` |
 | `--om-type-prose-weight` | `400` |
+| `--om-type-wayfinding-family` | `'Saira Extra Condensed', 'IBM Plex Sans Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif` |
+| `--om-type-wayfinding-leading` | `1.25` |
+| `--om-type-wayfinding-size` | `1rem` |
+| `--om-type-wayfinding-tracking` | `0.02em` |
+| `--om-type-wayfinding-weight` | `500` |
 
 ### Type families
 
@@ -221,6 +226,7 @@
 |---|---|
 | `--om-type-family-body` | `'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif` |
 | `--om-type-family-code` | `'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace` |
+| `--om-type-family-condensed` | `'Saira Extra Condensed', 'IBM Plex Sans Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif` |
 | `--om-type-family-display` | `'Fraunces Variable', Fraunces, 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif` |
 | `--om-type-family-editorial` | `'Fraunces Variable', Fraunces, 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif` |
 | `--om-type-family-heading` | `'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif` |
@@ -260,8 +266,8 @@
 
 | Variable | Value (light / dark if different) |
 |---|---|
-| `--om-transition-duration-expressive` | `320ms` |
-| `--om-transition-duration-micro` | `120ms` |
+| `--om-transition-duration-expressive` | `250ms` |
+| `--om-transition-duration-micro` | `150ms` |
 | `--om-transition-duration-standard` | `200ms` |
 | `--om-transition-easing-enter` | `cubic-bezier(0, 0, 0, 1)` |
 | `--om-transition-easing-exit` | `cubic-bezier(0.4, 0, 1, 1)` |
@@ -331,6 +337,7 @@
 | `--om-font-size-7xl` | `clamp(4rem, 2.63rem + 6.087vw, 7.5rem)` |
 | `--om-font-size-base` | `1rem` |
 | `--om-font-size-lg` | `clamp(1.0625rem, 1.014rem + 0.217vw, 1.1875rem)` |
+| `--om-font-size-prose` | `clamp(1rem, 0.951rem + 0.217vw, 1.125rem)` |
 | `--om-font-size-sm` | `0.875rem` |
 | `--om-font-size-xl` | `clamp(1.1875rem, 1.114rem + 0.326vw, 1.375rem)` |
 | `--om-font-size-xs` | `0.8125rem` |
@@ -378,12 +385,12 @@
 | `--om-layout-container-content` | `72rem` |
 | `--om-layout-container-narrow` | `48rem` |
 | `--om-layout-container-wide` | `90rem` |
-| `--om-layout-measure-prose` | `38rem` |
+| `--om-layout-measure-prose` | `36rem` |
 | `--om-motion-duration-base` | `200ms` |
 | `--om-motion-duration-deliberate` | `480ms` |
-| `--om-motion-duration-fast` | `120ms` |
+| `--om-motion-duration-fast` | `150ms` |
 | `--om-motion-duration-instant` | `0ms` |
-| `--om-motion-duration-slow` | `320ms` |
+| `--om-motion-duration-slow` | `250ms` |
 | `--om-motion-easing-enter` | `cubic-bezier(0, 0, 0, 1)` |
 | `--om-motion-easing-exit` | `cubic-bezier(0.4, 0, 1, 1)` |
 | `--om-motion-easing-standard` | `cubic-bezier(0.2, 0, 0, 1)` |

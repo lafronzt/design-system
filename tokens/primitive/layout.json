@@ -2,8 +2,8 @@
   "layout": {
     "$type": "dimension",
     "measure-prose": {
-      "$value": "38rem",
-      "$description": "Reading measure: about 60-70 characters at the prose size (17-19px). Never wider than 75."
+      "$value": "36rem",
+      "$description": "Reading measure: about 60-75 characters at the prose size (16-18px)."
     },
     "container-narrow": {
       "$value": "48rem"

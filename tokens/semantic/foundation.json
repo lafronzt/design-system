@@ -20,6 +20,10 @@
       "editorial": {
         "$value": "{font.family.serif}",
         "$description": "Fraunces: reserved for meaningful editorial headings and major brand moments."
+      },
+      "condensed": {
+        "$value": "{font.family.condensed}",
+        "$description": "Saira Extra Condensed: short section labels, selected navigation and wayfinding. Never long prose."
       }
     },
     "display": {
@@ -398,13 +402,13 @@
       }
     },
     "prose": {
-      "$description": "Long-form article text (use .om-prose). Fluid 17px to 19px; about 60-70 characters per line.",
+      "$description": "Long-form article text (use .om-prose). Fluid 16px to 18px; about 60-75 characters per line.",
       "family": {
         "$value": "{type.family.body}",
         "$type": "fontFamily"
       },
       "size": {
-        "$value": "{font.size.lg}",
+        "$value": "{font.size.prose}",
         "$type": "dimension"
       },
       "weight": {
@@ -414,6 +418,32 @@
       "leading": {
         "$value": "{font.line-height.reading}",
         "$type": "number"
+      }
+    },
+    "wayfinding": {
+      "$description": "Optional condensed label for short section names and wayfinding (use .om-wayfinding).",
+      "family": {
+        "$value": "{type.family.condensed}",
+        "$type": "fontFamily"
+      },
+      "size": {
+        "$value": "{font.size.base}",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": "{font.weight.medium}",
+        "$type": "fontWeight"
+      },
+      "leading": {
+        "$value": "{font.line-height.snug}",
+        "$type": "number"
+      },
+      "tracking": {
+        "$value": "{font.tracking.wide}",
+        "$type": "number",
+        "$extensions": {
+          "om.unit": "em"
+        }
       }
     }
   },

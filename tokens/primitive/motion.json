@@ -6,16 +6,17 @@
         "$value": "0ms"
       },
       "fast": {
-        "$value": "120ms"
+        "$value": "150ms"
       },
       "base": {
         "$value": "200ms"
       },
       "slow": {
-        "$value": "320ms"
+        "$value": "250ms"
       },
       "deliberate": {
-        "$value": "480ms"
+        "$value": "480ms",
+        "$description": "Base for looping indicators only (spinner, progress, shimmer); not a transition duration. Brand guide: transitions are 150-250ms."
       }
     },
     "easing": {

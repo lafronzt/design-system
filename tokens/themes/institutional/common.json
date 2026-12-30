@@ -13,7 +13,7 @@
     },
     "body": {
       "size": {
-        "$value": "{font.size.lg}",
+        "$value": "{font.size.prose}",
         "$type": "dimension"
       }
     }

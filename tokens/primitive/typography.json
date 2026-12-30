@@ -10,6 +10,10 @@
       },
       "mono": {
         "$value": "'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+      },
+      "condensed": {
+        "$value": "'Saira Extra Condensed', 'IBM Plex Sans Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif",
+        "$description": "Optional. Short labels and wayfinding only; never long prose."
       }
     },
     "weight": {
@@ -54,6 +58,15 @@
             "min": "1.0625rem"
           }
         }
+      },
+      "prose": {
+        "$value": "1.125rem",
+        "$extensions": {
+          "om.fluid": {
+            "min": "1rem"
+          }
+        },
+        "$description": "Long-form reading text: fluid 16px to 18px (brand guide)."
       },
       "xl": {
         "$value": "1.375rem",

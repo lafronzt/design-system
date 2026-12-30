@@ -116,9 +116,19 @@ for (const w of [400, 500])
     w,
     'normal',
   );
+// Optional condensed display (wayfinding labels only): Saira Extra Condensed, SIL OFL 1.1
+for (const w of [500, 600])
+  add(
+    '@fontsource/saira-extra-condensed',
+    `saira-extra-condensed-latin-${w}-normal.woff2`,
+    `saira-extra-condensed-${w}.woff2`,
+    'Saira Extra Condensed',
+    w,
+    'normal',
+  );
 writeFileSync(
   resolve(DIST, 'fonts.css'),
-  `/* Self-hosted fonts. Fraunces © The Fraunces Project Authors; IBM Plex © IBM Corp. Both SIL OFL 1.1 — see fonts/LICENSE-*.txt */\n${faces.join('\n')}\n`,
+  `/* Self-hosted fonts. Fraunces © The Fraunces Project Authors; IBM Plex © IBM Corp.; Saira Extra Condensed © The Saira Project Authors. All SIL OFL 1.1 — see fonts/LICENSE-*.txt */\n${faces.join('\n')}\n`,
 );
 copyFileSync(
   resolve(pkgDir('@fontsource-variable/fraunces'), 'LICENSE'),
@@ -128,6 +138,10 @@ copyFileSync(
   resolve(pkgDir('@fontsource/ibm-plex-sans'), 'LICENSE'),
   resolve(DIST, 'fonts/LICENSE-IBMPlex.txt'),
 );
+copyFileSync(
+  resolve(pkgDir('@fontsource/saira-extra-condensed'), 'LICENSE'),
+  resolve(DIST, 'fonts/LICENSE-Saira.txt'),
+);
 mkdirSync(resolve(ROOT, 'brand/licenses'), { recursive: true });
 copyFileSync(
   resolve(DIST, 'fonts/LICENSE-Fraunces.txt'),
@@ -136,5 +150,9 @@ copyFileSync(
 copyFileSync(
   resolve(DIST, 'fonts/LICENSE-IBMPlex.txt'),
   resolve(ROOT, 'brand/licenses/OFL-IBMPlex.txt'),
+);
+copyFileSync(
+  resolve(DIST, 'fonts/LICENSE-Saira.txt'),
+  resolve(ROOT, 'brand/licenses/OFL-Saira.txt'),
 );
 console.log(`core: orchestral.css + styles.css + fonts.css (${faces.length} faces)`);
