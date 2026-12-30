@@ -23,7 +23,7 @@ Nine primitives. **La Fronz Red is the signature. Oxblood is the expression.**
 
 Each hue has a 50–950 ramp derived by OKLab mixing (anchors exact). Status and chart-only hues (success, warning, danger, info, plum, terracotta) are derived and not brand colours.
 
-## Two reds _(roles Fixed; token mapping Proposed)_
+## Two reds _(roles Fixed; token mapping Approved)_
 
 | Aspect  | La Fronz Red `#740000`                                       | Oxblood `#681F2D`                                          |
 | ------- | ------------------------------------------------------------ | ---------------------------------------------------------- |
