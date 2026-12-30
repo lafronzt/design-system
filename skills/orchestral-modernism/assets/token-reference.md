@@ -162,37 +162,37 @@
 | `--om-type-code-weight` | `400` |
 | `--om-type-display-family` | `'Fraunces Variable', Fraunces, 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif` |
 | `--om-type-display-leading` | `1` |
-| `--om-type-display-size` | `clamp(4rem, 2.63rem + 6.087vw, 7.5rem)` |
+| `--om-type-display-size` | `clamp(2.5rem, 1.913rem + 2.609vw, 4rem)` |
 | `--om-type-display-tracking` | `-0.03em` |
 | `--om-type-display-weight` | `500` |
-| `--om-type-h1-family` | `'Fraunces Variable', Fraunces, 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif` |
+| `--om-type-h1-family` | `'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif` |
 | `--om-type-h1-leading` | `1.1` |
-| `--om-type-h1-size` | `clamp(2.5rem, 1.913rem + 2.609vw, 4rem)` |
+| `--om-type-h1-size` | `clamp(1.625rem, 1.38rem + 1.087vw, 2.25rem)` |
 | `--om-type-h1-tracking` | `-0.015em` |
-| `--om-type-h1-weight` | `500` |
-| `--om-type-h2-family` | `'Fraunces Variable', Fraunces, 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif` |
+| `--om-type-h1-weight` | `600` |
+| `--om-type-h2-family` | `'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif` |
 | `--om-type-h2-leading` | `1.1` |
-| `--om-type-h2-size` | `clamp(2rem, 1.609rem + 1.739vw, 3rem)` |
+| `--om-type-h2-size` | `clamp(1.375rem, 1.228rem + 0.652vw, 1.75rem)` |
 | `--om-type-h2-tracking` | `-0.015em` |
-| `--om-type-h2-weight` | `500` |
-| `--om-type-h3-family` | `'Fraunces Variable', Fraunces, 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif` |
+| `--om-type-h2-weight` | `600` |
+| `--om-type-h3-family` | `'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif` |
 | `--om-type-h3-leading` | `1.25` |
-| `--om-type-h3-size` | `clamp(1.625rem, 1.38rem + 1.087vw, 2.25rem)` |
+| `--om-type-h3-size` | `clamp(1.1875rem, 1.114rem + 0.326vw, 1.375rem)` |
 | `--om-type-h3-tracking` | `-0.015em` |
-| `--om-type-h3-weight` | `500` |
-| `--om-type-h4-family` | `'Fraunces Variable', Fraunces, 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif` |
+| `--om-type-h3-weight` | `600` |
+| `--om-type-h4-family` | `'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif` |
 | `--om-type-h4-leading` | `1.25` |
-| `--om-type-h4-size` | `clamp(1.375rem, 1.228rem + 0.652vw, 1.75rem)` |
+| `--om-type-h4-size` | `clamp(1.0625rem, 1.014rem + 0.217vw, 1.1875rem)` |
 | `--om-type-h4-tracking` | `0em` |
-| `--om-type-h4-weight` | `500` |
-| `--om-type-h5-family` | `'Fraunces Variable', Fraunces, 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif` |
+| `--om-type-h4-weight` | `600` |
+| `--om-type-h5-family` | `'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif` |
 | `--om-type-h5-leading` | `1.25` |
-| `--om-type-h5-size` | `clamp(1.1875rem, 1.114rem + 0.326vw, 1.375rem)` |
+| `--om-type-h5-size` | `1rem` |
 | `--om-type-h5-tracking` | `0em` |
 | `--om-type-h5-weight` | `600` |
-| `--om-type-h6-family` | `'Fraunces Variable', Fraunces, 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif` |
+| `--om-type-h6-family` | `'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif` |
 | `--om-type-h6-leading` | `1.25` |
-| `--om-type-h6-size` | `clamp(1.0625rem, 1.014rem + 0.217vw, 1.1875rem)` |
+| `--om-type-h6-size` | `0.875rem` |
 | `--om-type-h6-tracking` | `0em` |
 | `--om-type-h6-weight` | `600` |
 | `--om-type-label-family` | `'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif` |
@@ -210,6 +210,10 @@
 | `--om-type-overline-size` | `0.8125rem` |
 | `--om-type-overline-tracking` | `0.14em` |
 | `--om-type-overline-weight` | `600` |
+| `--om-type-prose-family` | `'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif` |
+| `--om-type-prose-leading` | `1.7` |
+| `--om-type-prose-size` | `clamp(1.0625rem, 1.014rem + 0.217vw, 1.1875rem)` |
+| `--om-type-prose-weight` | `400` |
 
 ### Type families
 
@@ -218,7 +222,8 @@
 | `--om-type-family-body` | `'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif` |
 | `--om-type-family-code` | `'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace` |
 | `--om-type-family-display` | `'Fraunces Variable', Fraunces, 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif` |
-| `--om-type-family-heading` | `'Fraunces Variable', Fraunces, 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif` |
+| `--om-type-family-editorial` | `'Fraunces Variable', Fraunces, 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif` |
+| `--om-type-family-heading` | `'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif` |
 | `--om-type-family-ui` | `'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif` |
 
 ### Density (themes override)
@@ -313,6 +318,7 @@
 | `--om-font-line-height-loose` | `1.8` |
 | `--om-font-line-height-none` | `1` |
 | `--om-font-line-height-normal` | `1.5` |
+| `--om-font-line-height-reading` | `1.7` |
 | `--om-font-line-height-relaxed` | `1.65` |
 | `--om-font-line-height-snug` | `1.25` |
 | `--om-font-line-height-tight` | `1.1` |
@@ -372,7 +378,7 @@
 | `--om-layout-container-content` | `72rem` |
 | `--om-layout-container-narrow` | `48rem` |
 | `--om-layout-container-wide` | `90rem` |
-| `--om-layout-measure-prose` | `40rem` |
+| `--om-layout-measure-prose` | `38rem` |
 | `--om-motion-duration-base` | `200ms` |
 | `--om-motion-duration-deliberate` | `480ms` |
 | `--om-motion-duration-fast` | `120ms` |

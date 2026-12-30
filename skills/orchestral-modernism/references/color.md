@@ -19,7 +19,7 @@ text-* on every surface; link on surfaces; action fg on bg (all states); status 
 
 ## Rules
 
-- Antique Brass (2.76:1 on Parchment) is not text on light; ok on dark grounds, for rules, large display accents, decorative edges. `--om-color-text-accent` already adapts per theme/mode.
+- Antique Brass (2.76:1 on Parchment) is decorative only: rules, hairlines, small marks and decorative edges. It is not text, a link colour or a button fill in any theme or mode.
 - Never compute colours with opacity over unknown backgrounds for text.
 - Dark mode raises surfaces by lightness (page → raised → overlay); no heavy shadows.
 - Never use colour alone for state; pair with icon/text/shape.

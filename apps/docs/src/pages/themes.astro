@@ -5,7 +5,7 @@ const themes = [
     key: 'editorial',
     name: 'Editorial',
     use: 'tylerlafronz.com, portfolio, essays, résumé, talks',
-    how: 'Oxblood and parchment (walnut in dark). Fraunces headings, generous whitespace, expressive composition. La Fronz Red stays available for signature elements.',
+    how: 'Parchment and Carbon with La Fronz Red actions; Oxblood for editorial expression. Fraunces for h1, h2 and display only, editorial lists, generous whitespace.',
   },
   {
     key: 'engineering',
@@ -146,9 +146,9 @@ const themes = [
 /* tokens recompute wherever the attributes appear, so you can scope a region */
 <section data-theme="institutional" data-mode="light">…</section>`}</code></pre>
       <p class="prose">
-        Omit <code>data-mode</code> to follow the operating system. Components read <code
-          >--om-color-*</code
-        >, <code>--om-density-*</code>, <code>--om-shape-*</code> — never theme names.
+        Light is the default. Set <code>data-mode="system"</code> to follow the operating system. Components
+        read <code>--om-color-*</code>, <code>--om-density-*</code>, <code>--om-shape-*</code> — never
+        theme names.
       </p>
     </section>
   </div>

@@ -4,6 +4,15 @@ All notable changes are recorded here. Versions follow [Semantic Versioning](htt
 
 ## 0.1.0 — unreleased (initial release candidate)
 
+### Readability and visual balance (ADR-021)
+- **Changed (breaking, pre-release)** light is the default mode. Omitting `data-mode` is now light; `data-mode="system"` follows the OS. `applyPreference({mode:'system'})` sets `data-mode="system"`.
+- **Changed** La Fronz Red is the primary in every theme; Editorial no longer pins actions and links to Oxblood. Oxblood is expression (kickers, tints, `.om-feature`).
+- **Changed** dark mode is Carbon, not Walnut; Editorial and Engineering dark no longer use Brass for links or actions. Brass is decorative only.
+- **Changed** headings use IBM Plex Sans; Fraunces is reserved for display, Editorial h1/h2, Institutional h1, pull quotes. Display 40→64px (was 64→120), h1 26→36px.
+- **Added** `.om-prose` / `Prose` (fluid 17–19px, line height 1.7, 38rem measure), `.om-editorial-list` / `EditorialList`, `.om-feature` / `Feature`, tokens `type.prose.*`, `type.family.editorial`, `color.brand.expression.surface(-fg)`, `font.line-height.reading`.
+- **Changed** `layout.measure-prose` 40rem → 38rem.
+- **Docs:** portfolio example uses editorial lists and one feature panel; brand typography/colour/philosophy, skill and agent templates updated.
+
 ### Colour-system change: La Fronz Red
 - **Added** La Fronz Red `#740000` as a ninth brand primitive (`--om-brand-la-fronz-red`, ramp `--om-color-fronz-*`). *La Fronz Red is the signature. Oxblood is the expression.*
 - **Added** semantic `color.brand.signature.*` and `color.brand.expression.*` (bg, bg-hover, bg-active, fg, text, subtle, border), available in every theme and mode, and Badge tones `signature` and `expression`.

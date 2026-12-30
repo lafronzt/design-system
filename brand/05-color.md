@@ -13,13 +13,13 @@ Nine primitives. **La Fronz Red is the signature. Oxblood is the expression.**
 | --------------- | --------- | ------------------------------------------------------------------------------------------------------ |
 | La Fronz Red    | `#740000` | Canonical primary brand colour; personal and professional identity (the signature of TylerLaFronz.com) |
 | Parchment       | `#F6F0E5` | Page ground (light)                                                                                    |
-| Oxblood         | `#681F2D` | Editorial expression: primary, links, emphasis in the Editorial theme                                  |
+| Oxblood         | `#681F2D` | Editorial expression: kickers, tinted panels and one feature surface per view (not primary actions)    |
 | Carbon          | `#231F20` | Text (light), ground (dark)                                                                            |
-| Antique Brass   | `#B58A4B` | Rules, accents, dark-mode actions                                                                      |
+| Antique Brass   | `#B58A4B` | Restrained decorative accents: rules, hairlines, small marks. Never a dominant interactive colour      |
 | Heritage Olive  | `#4D573A` | Institutional primary, sequential data                                                                 |
 | Midnight Petrol | `#253C47` | Engineering primary and dark ground                                                                    |
 | Warm Stone      | `#D9CCB8` | Hairlines, quiet surfaces                                                                              |
-| Dark Walnut     | `#2F271F` | Editorial dark ground                                                                                  |
+| Dark Walnut     | `#2F271F` | Reserved (no theme uses it as a surface); use sparingly for illustration or print                      |
 
 Each hue has a 50–950 ramp derived by OKLab mixing (anchors exact). Status and chart-only hues (success, warning, danger, info, plum, terracotta) are derived and not brand colours.
 
@@ -33,12 +33,12 @@ Each hue has a 50–950 ramp derived by OKLab mixing (anchors exact). Status and
 
 Default brand colour by identity:
 
-| Identity                                             | Colour          |
-| ---------------------------------------------------- | --------------- |
-| Personal and professional (default, no `data-theme`) | La Fronz Red    |
-| Editorial                                            | Oxblood         |
-| Engineering                                          | Midnight Petrol |
-| Institutional                                        | Heritage Olive  |
+| Identity                                             | Colour                                          |
+| ---------------------------------------------------- | ----------------------------------------------- |
+| Personal and professional (default, no `data-theme`) | La Fronz Red                                    |
+| Editorial                                            | Oxblood (expression); actions stay La Fronz Red |
+| Engineering                                          | Midnight Petrol                                 |
+| Institutional                                        | Heritage Olive                                  |
 
 Both reds are available in **every** theme and mode through the semantic `color.brand.signature.*` and `color.brand.expression.*` groups (`bg`, `bg-hover`, `bg-active`, `fg`, `text`, `subtle`, `border`), so any theme can show either red without new components or themes. Dark mode uses lighter ramp steps (La Fronz 200/300, Oxblood 200/300) because the 700 steps are too dark on dark grounds.
 
@@ -60,3 +60,10 @@ Both reds are available in **every** theme and mode through the semantic `color.
 ## Verification
 
 `pnpm tokens:contrast` computes WCAG 2.2 ratios for every declared foreground/background pair in all themes and modes (see `tokens/contrast-pairs.json`). Add a pair there whenever a component introduces a combination.
+
+## Readability refinement (ADR-021)
+
+- **Light is the default.** Warm Parchment ground, Carbon text. Dark mode is available and persists when chosen; following the OS is an explicit "System" choice.
+- **La Fronz Red is the primary in every theme** for actions and links. Oxblood is expression: kickers, tinted panels and a single deep Oxblood feature surface (`.om-feature`, `color.brand.expression.surface`).
+- **Dark mode is Carbon, not walnut.** Surfaces are neutral warm near-black; actions use light La Fronz steps. Engineering dark uses light Petrol steps for links and actions.
+- **Brass is decorative.** Rules, hairlines and small marks. Not buttons, not links.
