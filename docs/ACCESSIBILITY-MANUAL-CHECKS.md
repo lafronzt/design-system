@@ -31,8 +31,16 @@ Automated tooling (axe-core, contrast validation, keyboard scripts) finds a subs
 - [ ] Touch: targets comfortable on a phone; no hover-only functionality.
 - [ ] Content: plain language, clear errors, consistent navigation, sensible link text.
 
+## Editorial patterns
+
+- [ ] With JavaScript off, the carousel remains a labelled, keyboard-scrollable region with all content reachable.
+- [ ] With enhancement enabled, check native swipe, physical arrow keys and Previous/Next at both ends. Confirm focus stays visible on card links and the visible range is announced without moving focus.
+- [ ] At 320 CSS px, carousel cards and filter labels stay within the page. Check selected, focus and disabled states in light and dark.
+- [ ] Check that topics are announced as one radio group and optional tags as a separate group. Series navigation announces the current article and each destination.
+
 ## Documents and media
 
+- [ ] Print the résumé and article at the intended page size. Select and copy the exported text, check page breaks around headings and dates, and confirm essential links and credits remain.
 - [ ] PDFs/résumé exports are tagged, have title/language, reading order verified.
 - [ ] Images have meaningful alt text or are marked decorative; video has captions.
 

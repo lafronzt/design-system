@@ -14,7 +14,7 @@ const version = JSON.parse(
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-for (const f of ['orchestral.css', 'styles.css', 'fonts.css'])
+for (const f of ['orchestral.css', 'styles.css', 'fonts.css', 'carousel.js', 'print.css'])
   cpSync(resolve(SRC, f), resolve(OUT, f));
 cpSync(resolve(SRC, 'fonts'), resolve(OUT, 'fonts'), { recursive: true });
 writeFileSync(

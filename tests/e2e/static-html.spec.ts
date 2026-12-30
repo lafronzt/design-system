@@ -64,6 +64,8 @@ test.describe('canonical origin', () => {
 test.describe('core CSS published at /om/', () => {
   for (const [path, type, needle] of [
     ['/om/orchestral.css', /text\/css/, '--om-color-brand-signature-bg'],
+    ['/om/carousel.js', /javascript/, 'enhanceCarousel'],
+    ['/om/print.css', /text\/css/, '@media print'],
     ['/om/fonts.css', /text\/css/, '@font-face'],
     ['/om/README.txt', /text\/plain/, 'Orchestral Modernism core CSS'],
   ] as const)

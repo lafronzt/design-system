@@ -24,7 +24,7 @@ const require = createRequire(resolve(CORE, 'package.json'));
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(resolve(DIST, 'fonts'), { recursive: true });
 
-// Media queries cannot read custom properties, so breakpoints are inlined from the token source at build time.
+// Media and container query conditions cannot read custom properties.
 const bp = JSON.parse(readFileSync(tokensJson, 'utf8')).primitive.breakpoint;
 const inlineBreakpoints = (css) =>
   css.replace(/\(--om-bp-([a-z0-9]+)\)/g, (m, k) => {
@@ -57,6 +57,9 @@ writeFileSync(
   banner +
     inlineBreakpoints(read('layers.css') + '\n' + readFileSync(tokensCss, 'utf8') + '\n' + styles),
 );
+
+for (const file of ['carousel.js', 'carousel.d.ts', 'print.css'])
+  copyFileSync(resolve(SRC, file), resolve(DIST, file));
 
 // ---- Fonts (SIL OFL 1.1) ----
 const LATIN =

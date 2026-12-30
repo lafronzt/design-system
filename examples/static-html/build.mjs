@@ -8,5 +8,10 @@ const core = dirname(require.resolve('@lafronzt/core/package.json'));
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 cpSync(resolve(core, 'dist'), 'dist/om', { recursive: true });
-copyFileSync('index.html', 'dist/index.html');
+for (const example of ['index.html', 'editorial-patterns.html'])
+  copyFileSync(example, resolve('dist', example));
+copyFileSync(
+  resolve('../../reviews/evidence/infrastructure-desktop-dark.jpg'),
+  resolve('dist', 'dashboard-study.jpg'),
+);
 console.log('static-html → dist/');

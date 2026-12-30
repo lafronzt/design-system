@@ -10,3 +10,10 @@ Framework-independent CSS for Orchestral Modernism: cascade layers (`om.reset`, 
 ```
 
 `orchestral.css` bundles tokens and styles; `styles.css` is styles only; `fonts.css` declares the font faces. No JavaScript is required for the CSS-only components (buttons, forms, cards, tables, native `<dialog>`, `<details>`). Complex widgets (menus, tabs, tooltips) need the React wrappers or your own behaviour.
+
+## Editorial patterns
+
+Core includes carousel, grouped filter, figure, article metadata and series styles. Import
+`enhanceCarousel` from `@lafronzt/core/carousel` only when you want carousel buttons and range text.
+Use `@lafronzt/core/print.css` and opt in with `<body class="om-print">` for printable articles and résumés.
+See [editorial recipes](https://brand.lafronz.com/editorial-recipes) for HTML and Hugo integration.

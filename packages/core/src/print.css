@@ -1,0 +1,63 @@
+/* Load after orchestral.css on pages that opt in to printing. */
+@layer om.utilities {
+  @media screen {
+    .om-print-only {
+      display: none;
+    }
+  }
+
+  @media print {
+    .om-print {
+      /* Use the system ink color on the light print canvas in either screen mode. */
+      --om-print-ink: ButtonText;
+
+      color-scheme: light;
+    }
+
+    .om-print,
+    .om-print :where(*) {
+      color: var(--om-print-ink);
+      background-color: transparent;
+      box-shadow: none;
+    }
+
+    .om-print :is(.om-shell, .om-grid, .om-editorial-list__item) {
+      display: block;
+      min-block-size: 0;
+    }
+
+    .om-print :is(.om-shell__header, .om-shell__nav) {
+      position: static;
+    }
+
+    .om-print :is([data-om-print-hide], .om-skip-link) {
+      display: none;
+    }
+
+    .om-print :is(.om-container, .om-prose) {
+      max-inline-size: none;
+      padding-inline: 0;
+    }
+
+    .om-print .om-stack {
+      gap: var(--om-space-4);
+    }
+
+    .om-print :is(a[href], .om-link) {
+      text-decoration: underline;
+    }
+
+    .om-print :is(h1, h2, h3, h4) {
+      break-after: avoid;
+    }
+
+    .om-print :is(figure, .om-print-keep) {
+      break-inside: avoid;
+    }
+
+    .om-print :is(p, li) {
+      orphans: 3;
+      widows: 3;
+    }
+  }
+}

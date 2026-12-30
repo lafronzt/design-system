@@ -17,6 +17,7 @@ const repo = defineCollection({
       'docs/LIMITATIONS.md',
       'docs/RELEASING.md',
       'docs/DEPLOYMENT.md',
+      'docs/EDITORIAL-RECIPES.md',
     ],
     base: '../..',
   }),

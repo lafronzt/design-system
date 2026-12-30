@@ -78,6 +78,7 @@ import { Button, Alert } from '@lafronzt/react';
 import { cssVar, tokens } from '@lafronzt/tokens';
 import { themeInitScript, THEMES } from '@lafronzt/themes';
 import { icon } from '@lafronzt/icons';
+import { enhanceCarousel } from '@lafronzt/core/carousel';
 import { createRequire } from 'node:module'; import { readFileSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 const html = renderToString(h('div', null, h(Button, { variant: 'secondary' }, 'Hi'), h(Alert, { tone: 'danger', title: 'T' }, 'x')));
@@ -86,12 +87,13 @@ if (cssVar('color.surface.page') !== 'var(--om-color-surface-page)') throw new E
 if (tokens.primitive.brand.oxblood.toUpperCase() !== '#681F2D') throw new Error('brand value drift');
 if (tokens.primitive.brand['la-fronz-red'].toUpperCase() !== '#740000') throw new Error('La Fronz Red drift');
 if (THEMES.length !== 3 || !themeInitScript().includes('om-preference')) throw new Error('themes failed');
+if (typeof enhanceCarousel !== 'function') throw new Error('carousel export missing');
 if (!icon('check').includes('<svg')) throw new Error('icons failed');
 const notices = readFileSync(require.resolve('@lafronzt/icons/notices.txt'), 'utf8');
 if (!notices.includes('Lucide') || !notices.includes('Cole Bemis')) throw new Error('missing icon notices');
 const interchange = JSON.parse(readFileSync(require.resolve('@lafronzt/tokens/dtcg/editorial-light.tokens.json'), 'utf8'));
 if (interchange.brand.oxblood.$value.colorSpace !== 'srgb') throw new Error('DTCG color must use an sRGB object');
-for (const f of ['@lafronzt/core/orchestral.css', '@lafronzt/core/fonts.css', '@lafronzt/tokens/css', '@lafronzt/tailwind/theme.css', '@lafronzt/themes/css/editorial.css']) {
+for (const f of ['@lafronzt/core/orchestral.css', '@lafronzt/core/fonts.css', '@lafronzt/core/print.css', '@lafronzt/tokens/css', '@lafronzt/tailwind/theme.css', '@lafronzt/themes/css/editorial.css']) {
   if (readFileSync(require.resolve(f), 'utf8').length < 100) throw new Error('empty ' + f);
 }
 console.log('consumer OK');

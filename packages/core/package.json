@@ -26,6 +26,15 @@
     "./css": "./dist/orchestral.css",
     "./orchestral.css": "./dist/orchestral.css",
     "./styles.css": "./dist/styles.css",
+    "./carousel": {
+      "types": "./dist/carousel.d.ts",
+      "default": "./dist/carousel.js"
+    },
+    "./carousel.js": {
+      "types": "./dist/carousel.d.ts",
+      "default": "./dist/carousel.js"
+    },
+    "./print.css": "./dist/print.css",
     "./fonts.css": "./dist/fonts.css",
     "./fonts/*": "./dist/fonts/*",
     "./src/*": "./src/*",

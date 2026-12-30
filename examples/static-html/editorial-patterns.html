@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en" data-theme="editorial">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Editorial patterns · Orchestral Modernism</title>
+    <link rel="stylesheet" href="./om/fonts.css" />
+    <link rel="stylesheet" href="./om/orchestral.css" />
+    <link rel="stylesheet" href="./om/print.css" />
+  </head>
+  <body class="om-print">
+    <div class="om-shell">
+      <a class="om-skip-link" href="#main">Skip to content</a>
+      <header class="om-shell__header" data-om-print-hide>
+        <div class="om-container om-cluster om-cluster--between">
+          <a class="om-link" href="./">Orchestral Modernism</a>
+          <nav aria-label="On this page">
+            <ul class="om-nav om-nav--horizontal" role="list">
+              <li><a class="om-nav__link" href="#projects">Projects</a></li>
+              <li><a class="om-nav__link" href="#article">Article</a></li>
+              <li><a class="om-nav__link" href="#experience">Experience</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+      <main class="om-shell__main" id="main" tabindex="-1">
+        <div class="om-container om-stack om-stack--section">
+          <header class="om-stack" data-om-print-hide>
+            <h1>Editorial patterns</h1>
+            <p class="om-prose">
+              A portfolio, article and résumé built with semantic HTML and Core.
+            </p>
+          </header>
+
+          <section class="om-stack" aria-labelledby="projects" data-om-print-hide>
+            <h2 id="projects">Featured projects</h2>
+            <div class="om-carousel" data-om-carousel>
+              <div
+                class="om-carousel__track"
+                id="project-track"
+                tabindex="0"
+                role="region"
+                aria-label="Featured project cards"
+                aria-roledescription="carousel"
+              >
+                <article class="om-card om-carousel__slide om-stack om-stack--tight">
+                  <h3>Station atlas</h3>
+                  <p>A guide to transferring between rail lines.</p>
+                  <a class="om-link" href="#field-notes">
+                    Read the notes<span class="om-visually-hidden"> on Station atlas</span>
+                  </a>
+                </article>
+                <article class="om-card om-carousel__slide om-stack om-stack--tight">
+                  <h3>Night service</h3>
+                  <p>A status board for operators covering the late shift.</p>
+                </article>
+                <article class="om-card om-carousel__slide om-stack om-stack--tight">
+                  <h3>Neighbourhood ledger</h3>
+                  <p>A table for comparing local public services.</p>
+                </article>
+                <article class="om-card om-carousel__slide om-stack om-stack--tight">
+                  <h3>Workshop index</h3>
+                  <p>A catalogue of tools and the people who maintain them.</p>
+                </article>
+                <article class="om-card om-carousel__slide om-stack om-stack--tight">
+                  <h3>Signal library</h3>
+                  <p>A reference for operational status and wayfinding.</p>
+                </article>
+                <article class="om-card om-carousel__slide om-stack om-stack--tight">
+                  <h3>Platform notes</h3>
+                  <p>A collection of field observations.</p>
+                  <a class="om-link" href="#article">
+                    Read the article<span class="om-visually-hidden"> on Platform notes</span>
+                  </a>
+                </article>
+              </div>
+              <div class="om-carousel__controls" hidden>
+                <button
+                  class="om-button om-button--secondary"
+                  type="button"
+                  aria-controls="project-track"
+                  data-om-carousel-prev
+                >
+                  Previous
+                </button>
+                <button
+                  class="om-button om-button--secondary"
+                  type="button"
+                  aria-controls="project-track"
+                  data-om-carousel-next
+                >
+                  Next
+                </button>
+                <p class="om-carousel__position" role="status" aria-atomic="true"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="om-stack" aria-labelledby="filters" data-om-print-hide>
+            <h2 id="filters">Explore by topic</h2>
+            <p class="om-prose">Sample controls for a site’s own filtering logic.</p>
+            <fieldset class="om-filter-group">
+              <legend class="om-field__label">Topic</legend>
+              <label class="om-filter-option"
+                ><input type="radio" name="topic" value="" checked /> All</label
+              >
+              <label class="om-filter-option">
+                <input type="radio" name="topic" value="engineering" /> Engineering
+              </label>
+              <label class="om-filter-option"
+                ><input type="radio" name="topic" value="civic" /> Civic</label
+              >
+            </fieldset>
+            <fieldset class="om-filter-group">
+              <legend class="om-field__label">Tags (optional)</legend>
+              <label class="om-filter-option"
+                ><input type="checkbox" name="tag" value="maps" /> Maps</label
+              >
+              <label class="om-filter-option"
+                ><input type="checkbox" name="tag" value="data" /> Open data</label
+              >
+            </fieldset>
+          </section>
+
+          <article id="article" class="om-stack">
+            <header class="om-stack om-stack--tight">
+              <p class="om-overline">Field notes</p>
+              <h2>Designing for the timetable</h2>
+              <p class="om-article-meta">
+                <span>By the editorial team</span>
+                <span>Published <time datetime="2026-02-12">12 February 2026</time></span>
+                <span>Updated <time datetime="2026-04-04">4 April 2026</time></span>
+              </p>
+            </header>
+            <nav class="om-series" aria-labelledby="series-title" data-om-print-hide>
+              <h3 class="om-h4" id="series-title">A short study of railway information</h3>
+              <ol class="om-series__list">
+                <li><a class="om-link" href="#reading-order">Reading order</a></li>
+                <li><span aria-current="page">Designing for the timetable</span></li>
+                <li><a class="om-link" href="#field-notes">Notes from the platform</a></li>
+              </ol>
+            </nav>
+            <div class="om-prose">
+              <p>
+                A passenger makes several decisions before a train arrives. They check the direction
+                of travel, look for a departure time, and decide whether to wait or transfer. A good
+                timetable presents the answers in that order.
+              </p>
+              <figure class="om-figure om-figure--lead">
+                <img
+                  src="./dashboard-study.jpg"
+                  width="1440"
+                  height="1000"
+                  alt="Service health dashboard with a row of four metrics above a regional latency chart"
+                />
+                <figcaption class="om-figure__caption">
+                  An early dashboard study uses aligned metrics and direct chart labels.
+                  <span>Credit: Orchestral Modernism.</span>
+                </figcaption>
+              </figure>
+              <h3 id="reading-order">Reading order</h3>
+              <p>
+                Put shared information in a consistent column. Align numbers so readers can compare
+                them at a glance. Use explicit labels for service changes and leave a clear path
+                from a notice to the next available departure.
+              </p>
+              <h3 id="field-notes">Notes from the platform</h3>
+              <p>
+                Review the information in the place it will be used. Measure whether a heading is
+                legible at a distance and ask someone unfamiliar with the route to find a transfer.
+                Record where they hesitate before changing the layout.
+              </p>
+            </div>
+            <nav class="om-article-pager" aria-label="Article navigation" data-om-print-hide>
+              <a class="om-article-pager__link om-link" href="#reading-order" rel="prev">
+                <span class="om-caption">Previous in series</span> Reading order
+              </a>
+              <a class="om-article-pager__link om-link" href="#field-notes" rel="next">
+                <span class="om-caption">Next in series</span> Notes from the platform
+              </a>
+            </nav>
+            <aside class="om-stack" aria-labelledby="related" data-om-print-hide>
+              <h3 id="related">Related reading</h3>
+              <ul class="om-editorial-list" role="list">
+                <li class="om-editorial-list__item">
+                  <p class="om-editorial-list__meta om-overline">Reference</p>
+                  <div class="om-editorial-list__body">
+                    <h4 class="om-editorial-list__title">
+                      <a href="#projects">Featured project notes</a>
+                    </h4>
+                    <p class="om-editorial-list__summary">
+                      Examples of the same approach in other tools.
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </aside>
+          </article>
+
+          <section class="om-stack" aria-labelledby="experience">
+            <h2 id="experience">Experience and education</h2>
+            <ul class="om-editorial-list" role="list">
+              <li class="om-editorial-list__item om-print-keep">
+                <p class="om-editorial-list__meta om-caption">
+                  <time datetime="2022-01">January 2022</time> – present
+                </p>
+                <div class="om-editorial-list__body">
+                  <h3 class="om-editorial-list__title">Platform engineer</h3>
+                  <p>Station Studio</p>
+                  <p class="om-editorial-list__summary">
+                    Maintained the publishing platform and planned service migrations. Built a
+                    standard operating guide and reviewed recovery procedures with on-call staff.
+                  </p>
+                </div>
+              </li>
+              <li class="om-editorial-list__item om-print-keep">
+                <p class="om-editorial-list__meta om-caption">
+                  <time datetime="2019-09">September 2019</time> –
+                  <time datetime="2021-12">December 2021</time>
+                </p>
+                <div class="om-editorial-list__body">
+                  <h3 class="om-editorial-list__title">Systems analyst</h3>
+                  <p>Transit Works</p>
+                  <p class="om-editorial-list__summary">
+                    Mapped reporting data, documented its sources and built a shared dashboard for
+                    the planning team. Coordinated routine updates and their accessibility review.
+                  </p>
+                </div>
+              </li>
+              <li class="om-editorial-list__item om-print-keep">
+                <p class="om-editorial-list__meta om-caption"><time datetime="2019">2019</time></p>
+                <div class="om-editorial-list__body">
+                  <h3 class="om-editorial-list__title">Information systems</h3>
+                  <p>City Technical College</p>
+                  <p class="om-editorial-list__summary">
+                    Coursework in systems design and public information.
+                  </p>
+                </div>
+              </li>
+              <li class="om-editorial-list__item om-print-keep">
+                <p class="om-editorial-list__meta om-caption">
+                  Issued <time datetime="2024-06">June 2024</time>
+                </p>
+                <div class="om-editorial-list__body">
+                  <h3 class="om-editorial-list__title">Service reliability certificate</h3>
+                  <dl>
+                    <dt>Issuer</dt>
+                    <dd>Station Studio</dd>
+                    <dt>Credential ID</dt>
+                    <dd>EXAMPLE-2024</dd>
+                  </dl>
+                </div>
+              </li>
+            </ul>
+            <p class="om-print-only">Editorial patterns · Orchestral Modernism</p>
+          </section>
+        </div>
+      </main>
+      <footer class="om-shell__footer" data-om-print-hide>
+        <div class="om-container">
+          <a class="om-link" href="./">All static examples</a>
+        </div>
+      </footer>
+    </div>
+    <script type="module">
+      import { enhanceCarousel } from './om/carousel.js';
+      document.querySelectorAll('[data-om-carousel]').forEach((carousel) => {
+        enhanceCarousel(carousel);
+      });
+    </script>
+  </body>
+</html>
