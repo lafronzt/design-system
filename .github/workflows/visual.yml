@@ -1,5 +1,5 @@
 name: Visual regression
-# Baselines are Chromium-only and generated on Linux (see docs/DECISIONS.md ADR-011).
+# Uses the Linux Chromium baselines (see docs/DECISIONS.md ADR-011).
 # Run "Update visual snapshots" to regenerate them deliberately; never auto-accept diffs.
 on:
   workflow_call:
@@ -9,7 +9,7 @@ permissions: { contents: read }
 
 jobs:
   visual:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       # actions/checkout cannot fetch SHA-256 repositories (it runs a SHA-1 `git init`), so check out manually.
       - name: Checkout (SHA-256 repository)

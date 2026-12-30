@@ -82,6 +82,24 @@ const shots: {
   },
 ];
 
+test('home headline keeps whole words at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/');
+  await settle(page);
+  const wrapped = await page.locator('#hero > span').evaluateAll((clauses) =>
+    clauses.flatMap((clause) => {
+      const text = clause.firstChild!;
+      return [...(text.textContent ?? '').matchAll(/\S+/g)].flatMap((word) => {
+        const range = document.createRange();
+        range.setStart(text, word.index);
+        range.setEnd(text, word.index + word[0].length);
+        return range.getClientRects().length > 1 ? [word[0]] : [];
+      });
+    }),
+  );
+  expect(wrapped).toEqual([]);
+});
+
 for (const s of shots) {
   test(`visual: ${s.name}`, async ({ page }) => {
     await page.setViewportSize(VIEWPORTS[s.vp]);

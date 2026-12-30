@@ -1,10 +1,15 @@
 /* Documentation-only styles. Tokens only; unlayered so they win over the system where needed. */
 .docs-hero {
+  container-type: inline-size;
   padding-block: var(--om-density-section) var(--om-space-16);
 }
 
 .docs-hero__title {
-  max-inline-size: 13ch;
+  font-size: min(var(--om-type-display-size), 11cqi);
+}
+
+.docs-hero__title > span {
+  display: block;
 }
 
 .docs-wordmark {
@@ -81,6 +86,10 @@
 
   .docs-mobile-nav {
     padding-block: var(--om-space-2);
+  }
+
+  .docs-hero__title {
+    font-size: min(var(--om-type-display-size), 18cqi);
   }
 
   .docs-hero {

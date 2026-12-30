@@ -5,8 +5,8 @@ const STATIC = 4175;
 
 export default defineConfig({
   testDir: 'tests/e2e',
-  // Baselines are Chromium-only and platform-agnostic by design (see docs/DECISIONS.md ADR-011).
-  snapshotPathTemplate: '{testDir}/__screenshots__/{testFilePath}/{arg}{ext}',
+  // Chromium uses platform font rendering. Keep native development and CI baselines separate.
+  snapshotPathTemplate: '{testDir}/__screenshots__/{testFilePath}/{platform}/{arg}{ext}',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

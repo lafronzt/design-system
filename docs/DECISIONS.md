@@ -22,7 +22,7 @@ Format: ID · decision · why · trade-off. Provisional branding decisions live 
 
 **ADR-010 · Lucide for icons.** `lucide-react` in React; `@lafronzt/icons` exposes a curated static SVG set for non-React consumers.
 
-**ADR-011 · Visual regression is Chromium-only, locally generated baselines.** Cross-OS text rendering differs; CI should regenerate baselines on Linux via the `update-snapshots` workflow. See limitations.
+**ADR-011 · Chromium visual baselines are platform-specific.** Keep Linux CI and macOS developer snapshots in separate directories because Chromium renders fonts differently across platforms. The visual check and Linux snapshot workflow both use Ubuntu 24.04. Review snapshot changes before adopting them.
 
 **ADR-012 · Grid is one column below `md`.** The 12-column grid with 32px gutters cannot fit a 320–375px viewport (11 gutters alone are 352px), which caused horizontal overflow found by the reflow tests. `.om-grid` is single-column by default and 12-column from `md`; use `--om-span-md` / `--om-span-lg` for spans. `.om-grid--auto` is unaffected.
 

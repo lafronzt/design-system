@@ -25,7 +25,7 @@ Updated at the end of each phase. This is the honest list; nothing here is hidde
 
 ## Testing
 
-- **Visual regression is Chromium-only** with ten baselines, generated on macOS. Linux CI will likely differ in text rendering: regenerate them with the _Update visual snapshots_ workflow and review before committing (ADR-011). Until then the Visual workflow is expected to fail on its first run.
+- **Visual regression is Chromium-only**, with separate Linux and macOS baselines. Use the _Update visual snapshots_ workflow for Linux captures and review changes before committing (ADR-011).
 - No Firefox or WebKit coverage. No real-device testing.
 - jsdom component tests cannot assert layout, focus visuals or real screen-reader output.
 
