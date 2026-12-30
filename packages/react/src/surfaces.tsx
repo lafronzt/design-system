@@ -13,23 +13,30 @@ import { IconButton } from './actions.js';
 /* ---------- Card ---------- */
 export interface CardProps extends ComponentPropsWithoutRef<'div'> {
   as?: ElementType;
-  variant?: 'default' | 'accent' | 'flat';
+  variant?: 'default' | 'accent' | 'flat' | 'link';
   interactive?: boolean;
+  /** variant="link": the whole card is this one link (an <a>); do not put other links or buttons inside. */
+  href?: string;
+  rel?: string;
+  target?: string;
 }
 /** One surface level. Do not nest cards inside cards. */
 export const Card = forwardRef<HTMLDivElement, CardProps>(
-  ({ as: As = 'div', variant = 'default', interactive, className, ...p }, ref) => (
-    <As
-      ref={ref}
-      className={cx(
-        'om-card',
-        variant !== 'default' && `om-card--${variant}`,
-        interactive && 'om-card--interactive',
-        className,
-      )}
-      {...p}
-    />
-  ),
+  ({ as, variant = 'default', interactive, className, ...p }, ref) => {
+    const As: ElementType = as ?? (variant === 'link' && p.href ? 'a' : 'div');
+    return (
+      <As
+        ref={ref}
+        className={cx(
+          'om-card',
+          variant !== 'default' && `om-card--${variant}`,
+          interactive && 'om-card--interactive',
+          className,
+        )}
+        {...p}
+      />
+    );
+  },
 );
 Card.displayName = 'Card';
 export const CardTitle = ({
@@ -38,6 +45,13 @@ export const CardTitle = ({
   ...p
 }: ComponentPropsWithoutRef<'h3'> & { as?: ElementType }) => (
   <As className={cx('om-card__title', className)} {...p} />
+);
+export const CardDescription = ({
+  as: As = 'p',
+  className,
+  ...p
+}: ComponentPropsWithoutRef<'p'> & { as?: ElementType }) => (
+  <As className={cx('om-card__description', className)} {...p} />
 );
 export const CardFooter = ({ className, ...p }: ComponentPropsWithoutRef<'div'>) => (
   <div className={cx('om-card__footer', className)} {...p} />
