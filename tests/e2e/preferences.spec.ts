@@ -184,13 +184,13 @@ test.describe('brand reds (ADR-018)', () => {
         expect(await page.getByRole('heading', { name: 'Two reds' }).count()).toBe(1);
       });
 
-  test('La Fronz Red is the primary in Editorial and un-themed; Oxblood stays expression', async ({
+  test('Oxblood is the dominant accent in Editorial; La Fronz Red is the un-themed primary', async ({
     page,
   }) => {
     await setPreference(page, 'editorial', 'light');
     await page.goto('/components/button');
     await settle(page);
-    expect(await read(page, '--om-color-action-primary-bg')).toBe(rgb('#740000'));
+    expect(await read(page, '--om-color-action-primary-bg')).toBe(rgb('#681F2D'));
     expect(await read(page, '--om-color-text-accent')).toBe(rgb('#681F2D'));
     await page.evaluate(() => {
       document.documentElement.removeAttribute('data-theme');
@@ -201,7 +201,7 @@ test.describe('brand reds (ADR-018)', () => {
 });
 
 test.describe('readability (ADR-021)', () => {
-  test('primary action is La Fronz Red in Editorial light, and display type is restrained', async ({
+  test('primary action is Oxblood in Editorial light, and display type is restrained', async ({
     page,
   }) => {
     await setPreference(page, 'editorial', 'light');
@@ -210,7 +210,7 @@ test.describe('readability (ADR-021)', () => {
     const primary = await page
       .getByRole('button', { name: 'Get in touch' })
       .evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(primary).toBe(rgb('#740000'));
+    expect(primary).toBe(rgb('#681F2D'));
     const display = await page
       .locator('.om-display')
       .first()
@@ -232,10 +232,10 @@ test.describe('readability (ADR-021)', () => {
     expect(await family('.om-editorial-list__title')).toMatch(/IBM Plex Sans/);
   });
 
-  test('prose is 17-19px with 55-75 characters per line', async ({ page }) => {
+  test('prose is 16-18px with 60-75 characters per line', async ({ page }) => {
     for (const [width, min, max] of [
-      [390, 17, 19],
-      [1280, 17, 19],
+      [390, 16, 18],
+      [1280, 16, 18],
     ] as const) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/components/prose');
@@ -255,7 +255,7 @@ test.describe('readability (ADR-021)', () => {
       expect(m.size).toBeLessThanOrEqual(max);
       expect(m.leading).toBeGreaterThanOrEqual(1.6);
       if (width >= 1280) {
-        expect(m.cpl).toBeGreaterThanOrEqual(55);
+        expect(m.cpl).toBeGreaterThanOrEqual(60);
         expect(m.cpl).toBeLessThanOrEqual(80);
       }
     }

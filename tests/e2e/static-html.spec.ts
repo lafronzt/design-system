@@ -16,7 +16,7 @@ test.describe('core CSS consumed without React or a bundler', () => {
       .locator('.om-button')
       .first()
       .evaluate((e) => getComputedStyle(e).backgroundColor);
-    expect(bg).toBe('rgb(116, 0, 0)'); // La Fronz Red #740000 via tokens → semantic → component
+    expect(bg).toBe('rgb(104, 31, 45)'); // Editorial dominant accent, Oxblood #681F2D via tokens → semantic → component
     expect(
       await page.evaluate(
         () => getComputedStyle(document.querySelector('.om-display')!).fontFamily,
