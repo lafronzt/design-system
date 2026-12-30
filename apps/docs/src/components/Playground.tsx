@@ -173,34 +173,19 @@ const specs: Record<string, Spec> = {
 const defaults = (s: Spec): Values =>
   Object.fromEntries(s.controls.map((c) => [c.name, c.default]));
 
-function codeFor(key: string, s: Spec, v: Values): string {
-  const d = defaults(s);
-  const attrs = s.controls
-    .filter(
-      (c) =>
-        c.name !== 'children' && v[c.name] !== d[c.name] && v[c.name] !== '' && v[c.name] !== false,
-    )
-    .map((c) => {
-      const val = v[c.name];
-      return typeof val === 'string'
-        ? `${c.name}="${val}"`
-        : `${c.name}={${val === true ? 'true' : val}}`;
-    });
-  // Required attributes with default values still shown for components where they are the content
-  const must =
-    key === 'Metric'
-      ? s.controls
-          .filter((c) => !attrs.some((a) => a.startsWith(`${c.name}=`)))
-          .map((c) => `${c.name}="${v[c.name]}"`)
-      : [];
-  const all = [...must, ...attrs].join(' ');
-  const body = s.controls.find((c) => c.name === 'children');
-  const open = `<${s.tag}${all ? ' ' + all : ''}`;
+function codeFor(key: string, spec: Spec, values: Values): string {
+  const prop = (name: string) => `${name}={${JSON.stringify(values[name])}}`;
+  const attrs = spec.controls
+    .filter(({ name }) => name !== 'children' && !(key === 'Card' && name === 'title'))
+    .map(({ name }) => prop(name));
+  const open = `<${spec.tag}${attrs.length ? ' ' + attrs.join(' ') : ''}`;
   if (key === 'FormField') return `${open}>\n  <Input type="email" />\n</FormField>`;
-  if (key === 'Card')
-    return `${open}>\n  <CardTitle as="h3">${v.title}</CardTitle>\n  <p>…</p>\n</Card>`;
-  if (key === 'Alert') return `<Alert tone="${v.tone}" title="${v.title}">${v.children}</Alert>`;
-  return body ? `${open}>${v.children}</${s.tag}>` : `${open} />`;
+  if (key === 'Card') {
+    return `${open}>\n  <CardTitle as="h3">{${JSON.stringify(values.title)}}</CardTitle>\n  <p>Why railway signage still teaches us about hierarchy.</p>\n</Card>`;
+  }
+  return 'children' in values
+    ? `${open}>{${JSON.stringify(values.children)}}</${spec.tag}>`
+    : `${open} />`;
 }
 
 export default function Playground() {

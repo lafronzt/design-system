@@ -117,11 +117,11 @@
     color: var(--om-color-text-secondary);
   }
 
-  .om-stat__delta[data-trend='up'] {
+  .om-stat__delta[data-tone='success'] {
     color: var(--om-color-status-success-fg);
   }
 
-  .om-stat__delta[data-trend='down'] {
+  .om-stat__delta[data-tone='danger'] {
     color: var(--om-color-status-danger-fg);
   }
 
@@ -156,6 +156,18 @@
     background: var(--om-progress-fill);
     transition: transform var(--om-transition-duration-expressive)
       var(--om-transition-easing-standard);
+  }
+
+  .om-progress__indicator[data-state='indeterminate'] {
+    inline-size: 30%;
+    animation: om-progress-indeterminate calc(var(--om-motion-duration-deliberate) * 2) ease-in-out
+      infinite alternate;
+  }
+
+  @keyframes om-progress-indeterminate {
+    to {
+      transform: translateX(230%);
+    }
   }
 
   /* ---------- Skeleton, spinner, loading, empty ---------- */

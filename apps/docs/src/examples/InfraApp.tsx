@@ -135,6 +135,44 @@ export default function InfraApp() {
   const latest = (s: { values: number[] }) => s.values.at(-1)!;
   const spark = walk(5 + tick, 24, 70, 12, 10);
 
+  const chart = (
+    <Stack>
+      <LineChart
+        title="p95 latency by region"
+        unit="ms"
+        xLabels={xLabels}
+        series={series}
+        description={`Three series over the last ${range}. Latest values: ${series.map((s) => `${s.name} ${Math.round(latest(s))} milliseconds`).join('; ')}.`}
+      />
+      {showTable && (
+        <Table caption={`p95 latency (ms) by region, last ${range}`} compact>
+          <thead>
+            <tr>
+              <th scope="col">Time</th>
+              {series.map((s) => (
+                <th key={s.name} scope="col" className="om-num">
+                  {s.name}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {xLabels.map((l, i) => (
+              <tr key={l}>
+                <th scope="row">{l}</th>
+                {series.map((s) => (
+                  <td key={s.name} className="om-num">
+                    {Math.round(s.values[i]!)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      )}
+    </Stack>
+  );
+
   return (
     <Container size="wide">
       <Stack>
@@ -251,45 +289,9 @@ export default function InfraApp() {
             items={(Object.keys(ranges) as RangeKey[]).map((r) => ({
               value: r,
               label: `Last ${r}`,
-              content: null,
+              content: r === range ? chart : null,
             }))}
           />
-          <LineChart
-            title="p95 latency by region"
-            unit="ms"
-            xLabels={xLabels}
-            series={series}
-            description={`Three series over the last ${range}. Latest values: ${series.map((s) => `${s.name} ${Math.round(latest(s))} milliseconds`).join('; ')}.`}
-          />
-          {showTable && (
-            <Table
-              caption={`p95 latency (ms) by region, last ${range}, most recent 6 points`}
-              compact
-            >
-              <thead>
-                <tr>
-                  <th scope="col">Time</th>
-                  {series.map((s) => (
-                    <th key={s.name} scope="col" className="om-num">
-                      {s.name}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {xLabels.slice(-6).map((l, i) => (
-                  <tr key={l}>
-                    <th scope="row">{l}</th>
-                    {series.map((s) => (
-                      <td key={s.name} className="om-num">
-                        {Math.round(s.values.slice(-6)[i]!)}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
-          )}
         </section>
 
         <section className="om-stack" aria-labelledby="svc-h">

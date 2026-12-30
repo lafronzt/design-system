@@ -22,8 +22,8 @@ import { cx } from './utils.js';
 export interface FieldControlProps {
   id: string;
   'aria-describedby'?: string;
-  'aria-invalid'?: true;
-  'aria-required'?: true;
+  'aria-invalid'?: InputHTMLAttributes<HTMLInputElement>['aria-invalid'];
+  'aria-required'?: InputHTMLAttributes<HTMLInputElement>['aria-required'];
 }
 export interface FormFieldProps {
   label: ReactNode;
@@ -38,14 +38,16 @@ export interface FormFieldProps {
 /** Wires label, hint and error to a control via id / aria-describedby / aria-invalid. */
 export function FormField({ label, hint, error, required, className, children }: FormFieldProps) {
   const uid = useId();
-  const id = `${uid}-control`;
+  const childProps = isValidElement(children) ? children.props : undefined;
+  const id = childProps?.id ?? `${uid}-control`;
   const hintId = hint ? `${uid}-hint` : undefined;
   const errorId = error ? `${uid}-error` : undefined;
   const props: FieldControlProps = {
     id,
-    'aria-describedby': [hintId, errorId].filter(Boolean).join(' ') || undefined,
-    'aria-invalid': error ? true : undefined,
-    'aria-required': required ? true : undefined,
+    'aria-describedby':
+      [childProps?.['aria-describedby'], hintId, errorId].filter(Boolean).join(' ') || undefined,
+    'aria-invalid': error ? true : childProps?.['aria-invalid'],
+    'aria-required': required ? true : childProps?.['aria-required'],
   };
   return (
     <div className={cx('om-field', className)}>
@@ -112,13 +114,18 @@ export interface SelectProps {
   disabled?: boolean;
   id?: string;
   name?: string;
+  required?: boolean;
+  /** Target inside the active theme scope when it differs from the document. */
+  portalContainer?: HTMLElement | null;
   'aria-label'?: string;
   'aria-describedby'?: string;
-  'aria-invalid'?: boolean;
+  'aria-invalid'?: FieldControlProps['aria-invalid'];
+  'aria-required'?: FieldControlProps['aria-required'];
   className?: string;
 }
 export function Select({ options, placeholder, className, id, ...rest }: SelectProps) {
-  const { value, defaultValue, onValueChange, disabled, name, ...aria } = rest;
+  const { value, defaultValue, onValueChange, disabled, name, required, portalContainer, ...aria } =
+    rest;
   return (
     <RxSelect.Root
       value={value}
@@ -126,6 +133,7 @@ export function Select({ options, placeholder, className, id, ...rest }: SelectP
       onValueChange={onValueChange}
       disabled={disabled}
       name={name}
+      required={required}
     >
       <RxSelect.Trigger
         id={id}
@@ -137,7 +145,7 @@ export function Select({ options, placeholder, className, id, ...rest }: SelectP
           <ChevronDown size={16} aria-hidden="true" />
         </RxSelect.Icon>
       </RxSelect.Trigger>
-      <RxSelect.Portal>
+      <RxSelect.Portal container={portalContainer}>
         <RxSelect.Content className="om-select__content" position="popper" sideOffset={4}>
           <RxSelect.Viewport>
             {options.map((o) => (

@@ -70,17 +70,20 @@ export interface IconButtonProps extends Omit<
 }
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
   ({ label, icon, variant = 'ghost', size = 'md', className, type = 'button', ...p }, ref) => (
-    <button
+    <Button
       ref={ref}
       type={type}
       aria-label={label}
-      className={buttonClass(variant, size, cx('om-button--icon', className))}
+      variant={variant}
+      size={size}
+      className={cx('om-button--icon', className)}
+      leadingIcon={
+        <span aria-hidden="true" style={{ display: 'contents' }}>
+          {icon}
+        </span>
+      }
       {...p}
-    >
-      <span aria-hidden="true" style={{ display: 'contents' }}>
-        {icon}
-      </span>
-    </button>
+    />
   ),
 );
 IconButton.displayName = 'IconButton';

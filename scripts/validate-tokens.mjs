@@ -138,6 +138,7 @@ const diff = (a, b) => [...a].filter((x) => !b.has(x));
 {
   const l = keys('semantic/color.light.json');
   const d = keys('semantic/color.dark.json');
+  const semantic = new Set([...l, ...keys('semantic/foundation.json')]);
   for (const k of diff(l, d))
     err(resolve(TOK, 'semantic/color.dark.json'), `missing ${k} (present in light)`);
   for (const k of diff(d, l))
@@ -147,8 +148,7 @@ const diff = (a, b) => [...a].filter((x) => !b.has(x));
     const td = keys(`themes/${theme}/dark.json`);
     // Light overrides are scoped with :not([data-mode="dark"]), so a theme may override one mode only.
     for (const k of [...tl, ...td, ...keys(`themes/${theme}/common.json`)])
-      if (!l.has(k) && !known.has(k))
-        err(resolve(TOK, `themes/${theme}`), `override ${k} has no base token`);
+      if (!semantic.has(k)) err(resolve(TOK, `themes/${theme}`), `override ${k} has no base token`);
     for (const k of [...tl, ...td])
       if (!l.has(k))
         err(resolve(TOK, `themes/${theme}`), `colour override ${k} not in base colour set`);

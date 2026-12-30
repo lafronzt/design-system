@@ -12,7 +12,7 @@ These guidelines describe the personal identity of Tyler La Fronz and the visual
 
 ## Status of decisions
 
-Everything here is **provisional until approved by Tyler**. Items are tagged:
+The original brief fixes the foundation. Proposed executions remain provisional until Tyler approves them. Items are tagged:
 
 | Tag          | Meaning                                                                                     |
 | ------------ | ------------------------------------------------------------------------------------------- |

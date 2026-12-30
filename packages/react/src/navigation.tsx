@@ -169,7 +169,15 @@ export function Pagination({
         {...common}
         href={disabled ? undefined : hrefFor(p)}
         onClick={(e) => {
-          if (onPageChange && !disabled) {
+          if (
+            onPageChange &&
+            !disabled &&
+            e.button === 0 &&
+            !e.altKey &&
+            !e.ctrlKey &&
+            !e.metaKey &&
+            !e.shiftKey
+          ) {
             e.preventDefault();
             onPageChange(p);
           }
@@ -182,7 +190,7 @@ export function Pagination({
         type="button"
         {...common}
         style={{ background: 'none' }}
-        disabled={disabled}
+        disabled={disabled || !onPageChange}
         onClick={() => onPageChange?.(p)}
       >
         {content}

@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useId,
   type ComponentPropsWithoutRef,
   type CSSProperties,
   type ReactNode,
@@ -22,34 +23,51 @@ export interface TableProps extends ComponentPropsWithoutRef<'table'> {
 /** Scroll region is focusable so keyboard users can pan wide tables. Use <th scope> and className="om-num" on numeric cells. */
 export const Table = forwardRef<HTMLTableElement, TableProps>(
   (
-    { caption, hover, striped, compact, stickyHeader, hideCaption, className, children, ...p },
+    {
+      caption,
+      hover,
+      striped,
+      compact,
+      stickyHeader,
+      hideCaption,
+      wrapLabel,
+      className,
+      children,
+      ...p
+    },
     ref,
-  ) => (
-    <div
-      className="om-table-wrap"
-      // Scrollable regions must be keyboard-focusable (axe: scrollable-region-focusable); role=region + name makes it a valid stop.
-      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-      tabIndex={0}
-      role="region"
-      aria-label={typeof caption === 'string' ? caption : undefined}
-    >
-      <table
-        ref={ref}
-        className={cx(
-          'om-table',
-          hover && 'om-table--hover',
-          striped && 'om-table--striped',
-          compact && 'om-table--compact',
-          stickyHeader && 'om-table--sticky',
-          className,
-        )}
-        {...p}
+  ) => {
+    const captionId = useId();
+    return (
+      <div
+        className="om-table-wrap"
+        // Scrollable regions must be keyboard-focusable (axe: scrollable-region-focusable); role=region + name makes it a valid stop.
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        tabIndex={0}
+        role="region"
+        aria-label={wrapLabel}
+        aria-labelledby={wrapLabel ? undefined : captionId}
       >
-        <caption className={hideCaption ? 'om-visually-hidden' : undefined}>{caption}</caption>
-        {children}
-      </table>
-    </div>
-  ),
+        <table
+          ref={ref}
+          className={cx(
+            'om-table',
+            hover && 'om-table--hover',
+            striped && 'om-table--striped',
+            compact && 'om-table--compact',
+            stickyHeader && 'om-table--sticky',
+            className,
+          )}
+          {...p}
+        >
+          <caption id={captionId} className={hideCaption ? 'om-visually-hidden' : undefined}>
+            {caption}
+          </caption>
+          {children}
+        </table>
+      </div>
+    );
+  },
 );
 Table.displayName = 'Table';
 
@@ -61,6 +79,7 @@ export interface MetricProps extends ComponentPropsWithoutRef<'div'> {
   /** Text description of change. Include the direction in words; the arrow is decoration. */
   delta?: ReactNode;
   trend?: 'up' | 'down' | 'flat';
+  deltaTone?: 'success' | 'danger' | 'neutral';
 }
 export const Metric = ({
   label,
@@ -68,6 +87,7 @@ export const Metric = ({
   unit,
   delta,
   trend = 'flat',
+  deltaTone = trend === 'up' ? 'success' : trend === 'down' ? 'danger' : 'neutral',
   className,
   ...p
 }: MetricProps) => (
@@ -78,7 +98,7 @@ export const Metric = ({
       {unit && <span className="om-stat__unit">{unit}</span>}
     </p>
     {delta && (
-      <p className="om-stat__delta" data-trend={trend}>
+      <p className="om-stat__delta" data-trend={trend} data-tone={deltaTone}>
         <span aria-hidden="true">{trend === 'up' ? '▲ ' : trend === 'down' ? '▼ ' : ''}</span>
         {delta}
       </p>
@@ -91,25 +111,37 @@ export interface ProgressProps extends Omit<
   ComponentPropsWithoutRef<typeof RxProgress.Root>,
   'value'
 > {
-  /** 0–100; null/undefined renders indeterminate. */
+  /** 0 through max (100 by default); null/undefined renders indeterminate. */
   value?: number | null;
   label: string;
 }
 export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
-  ({ value, label, className, ...p }, ref) => (
-    <RxProgress.Root
-      ref={ref}
-      value={value ?? null}
-      aria-label={label}
-      className={cx('om-progress', className)}
-      {...p}
-    >
-      <RxProgress.Indicator
-        className="om-progress__indicator"
-        style={{ transform: `translateX(-${100 - (value ?? 100)}%)` } as CSSProperties}
-      />
-    </RxProgress.Root>
-  ),
+  ({ value, max = 100, label, className, ...p }, ref) => {
+    const limit = Number.isFinite(max) && max > 0 ? max : 100;
+    const current =
+      typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= limit
+        ? value
+        : null;
+    return (
+      <RxProgress.Root
+        ref={ref}
+        value={current}
+        max={limit}
+        aria-label={label}
+        className={cx('om-progress', className)}
+        {...p}
+      >
+        <RxProgress.Indicator
+          className="om-progress__indicator"
+          style={
+            current === null
+              ? undefined
+              : { transform: `translateX(-${100 - (current / limit) * 100}%)` }
+          }
+        />
+      </RxProgress.Root>
+    );
+  },
 );
 Progress.displayName = 'Progress';
 

@@ -4,11 +4,11 @@ Format: ID · decision · why · trade-off. Provisional branding decisions live 
 
 **ADR-001 · pnpm workspaces, no Turborepo.** Six publishable packages plus the docs app and examples, with a linear build graph; `pnpm -r` handles topological order. Turborepo's value is remote caching and task graphs at scale; neither applies yet. Revisit if CI build time exceeds ~5 minutes.
 
-**ADR-002 · Style Dictionary 5 for token generation.** Maintained, DTCG-native, supports reference-preserving CSS output (`outputReferences`). Source of truth is `tokens/**/*.json`; `packages/*/dist` is generated and ignored by git.
+**ADR-002 · Style Dictionary resolves web tokens and feeds typed DTCG exports.** The source dialect in `tokens/**/*.json` carries web-oriented units and fluid extensions. The build preserves CSS aliases for runtime themes and writes complete, resolved DTCG 2025.10 files for each family and mode. Interchange consumers get typed values and optional CSS metadata. The web build keeps its fluid sizing and existing CSS/JS APIs.
 
 **ADR-003 · Fluid type via `$extensions`.** DTCG `dimension` cannot express `clamp()`. Tokens store the desktop size as `$value` and the mobile size in `$extensions["om.fluid"]`; a custom transform emits `clamp()`.
 
-**ADR-004 · Themes are semantic-token overrides.** Three themes × two modes are selected by `data-theme` / `data-mode` attributes. Components only read semantic/component tokens. A validator enforces light/dark parity of the _base_ semantic tokens; a theme may override only one mode, so per-theme parity is deliberately not required (the contrast report still checks every theme × mode).
+**ADR-004 · Themes are semantic-token overrides.** Three themes × two modes are selected by `data-theme` / `data-mode` attributes. Components only read semantic/component tokens. Overlay wrappers accept a portal container in the active theme scope for embedded applications. A validator enforces light/dark parity of the _base_ semantic tokens; a theme may override only one mode, so per-theme parity is deliberately not required (the contrast report still checks every theme × mode).
 
 **ADR-005 · Core is CSS-first.** `@lafronzt/core` ships layered CSS (`@layer om.reset, om.tokens, om.base, om.layout, om.components, om.utilities`) with BEM-style `.om-*` classes. React adds behaviour via Radix primitives (`radix-ui`), not a re-implementation of accessibility logic. Non-React consumers get CSS-only components (native `<dialog>`, `<details>`, form controls); behaviour-heavy ones (tabs, menus, tooltips) require a headless library or React.
 

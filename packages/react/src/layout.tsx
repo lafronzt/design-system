@@ -108,6 +108,8 @@ export interface PageShellProps extends ComponentPropsWithoutRef<'div'> {
   footer?: ReactNode;
   /** Label for skip link target. The main element gets id="main". */
   skipLabel?: string;
+  /** Override when the document reserves the default main landmark ID. */
+  mainId?: string;
 }
 /** Responsive page frame: sticky header, optional sidebar (≥lg) and aside (≥xl), footer, skip link. */
 export function PageShell({
@@ -116,6 +118,7 @@ export function PageShell({
   aside,
   footer,
   skipLabel = 'Skip to content',
+  mainId = 'main',
   className,
   children,
   ...p
@@ -124,18 +127,18 @@ export function PageShell({
     <div
       className={cx(
         'om-shell',
-        !!nav && 'om-shell--sidebar',
+        !!nav && 'om-shell--sidebar om-shell--stack-nav',
         !!aside && 'om-shell--aside',
         className,
       )}
       {...p}
     >
-      <a className="om-skip-link" href="#main">
+      <a className="om-skip-link" href={`#${mainId}`}>
         {skipLabel}
       </a>
       {header && <header className="om-shell__header">{header}</header>}
       {nav && <div className="om-shell__nav">{nav}</div>}
-      <main id="main" className="om-shell__main" tabIndex={-1}>
+      <main id={mainId} className="om-shell__main" tabIndex={-1}>
         {children}
       </main>
       {aside && <aside className="om-shell__aside">{aside}</aside>}

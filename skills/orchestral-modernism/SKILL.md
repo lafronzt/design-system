@@ -40,10 +40,12 @@ Mode is independent: `data-mode="light|dark"`, or omit it to follow the OS. Set 
 
 ## Minimal setup
 
+For plain HTML, copy `fonts.css`, `fonts/` and `orchestral.css` from the installed core package’s `dist/` directory into your site’s public `vendor/om/` directory. Serve them under those URLs.
+
 ```html
 <html lang="en" data-theme="engineering">
-  <link rel="stylesheet" href="@lafronzt/core/fonts.css" />
-  <link rel="stylesheet" href="@lafronzt/core/orchestral.css" />
+  <link rel="stylesheet" href="/vendor/om/fonts.css" />
+  <link rel="stylesheet" href="/vendor/om/orchestral.css" />
 </html>
 ```
 
@@ -53,7 +55,7 @@ Tailwind v4 (optional): also `@import "@lafronzt/tailwind/theme.css";` → `bg-s
 ## Hard rules
 
 - No hex/rgb/hsl, no raw px/rem for colour, spacing, radius, shadow or font-size in consuming code. Use tokens.
-- Antique Brass is **never small text on light surfaces** (2.76:1). Use `--om-color-text-accent` (it adapts).
+- Antique Brass is decorative on Parchment (2.76:1). Use `--om-color-text-accent` for meaningful text.
 - Radii only 2/4/8px (`--om-radius-*`); no pill buttons; no nested cards; shadows only on overlays.
 - Links in running text stay underlined. Status = icon + text, never colour alone.
 - One `h1` per page; sentence case; verbs on buttons.

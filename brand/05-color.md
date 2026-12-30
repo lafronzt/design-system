@@ -52,7 +52,7 @@ Both reds are available in **every** theme and mode through the semantic `color.
 
 ## Rules
 
-- **Antique Brass is not small text on light surfaces.** It measures 2.76:1 on Parchment (below the 4.5:1 text minimum). Use it for rules, large display accents, icons with labels, and as text/actions on dark grounds. A contrast test enforces this.
+- **Antique Brass on Parchment is decorative.** The 2.76:1 pairing falls below the 3:1 thresholds for large text and meaningful graphics. Use the semantic accent-text or foreground role for meaningful content.
 - Colour is never the only signal: status uses icon + text; charts use direct labels, markers or patterns.
 - Hover/active states shift one ramp step; focus uses a 2px ring at ≥3:1 against adjacent colours.
 - Dark mode is not inverted light mode: surfaces rise by lightness, shadows are replaced by borders and lighter grounds.

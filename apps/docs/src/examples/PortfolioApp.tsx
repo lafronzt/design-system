@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import {
   Alert,
   Badge,
@@ -169,14 +168,12 @@ export default function PortfolioApp() {
                       </p>
                       <CardTitle as="h3">{w.title}</CardTitle>
                       <p>{w.blurb}</p>
-                      <Link href="#work" aria-label={`${w.title}: view project (sample link)`}>
-                        View project{' '}
-                        <ArrowUpRight
-                          size={16}
-                          aria-hidden="true"
-                          style={{ verticalAlign: 'text-bottom' }}
-                        />
-                      </Link>
+                      {w.id === 'nyc' && (
+                        <Link href="https://www.nyc-affordability.com/">
+                          View NYC Affordability
+                        </Link>
+                      )}
+                      {w.id === 'ds' && <Link href="/">Explore Orchestral Modernism</Link>}
                     </Card>
                   ))}
                 </Grid>
@@ -217,11 +214,7 @@ export default function PortfolioApp() {
                       }}
                     >
                       <article className="om-stack om-stack--tight">
-                        <h3 className="om-h3">
-                          <Link href="#writing" style={{ textDecoration: 'none' }}>
-                            {w.title}
-                          </Link>
-                        </h3>
+                        <h3 className="om-h3">{w.title}</h3>
                         <p className="om-caption">
                           <time dateTime={w.date}>{fmt.format(new Date(w.date))}</time> · {w.mins}{' '}
                           min read · <Badge tone="neutral">Sample</Badge>

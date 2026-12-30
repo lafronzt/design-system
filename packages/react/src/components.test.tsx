@@ -72,6 +72,15 @@ describe('actions', () => {
     expect(screen.getByRole('button', { name: 'Close' })).toHaveClass('om-button--icon');
   });
 
+  it('blocks activation of a busy icon button', async () => {
+    const onClick = vi.fn();
+    render(<IconButton label="Copy" loading icon={<span />} onClick={onClick} />);
+    const button = screen.getByRole('button', { name: 'Copy' });
+    expect(button).toHaveAttribute('aria-busy', 'true');
+    await userEvent.click(button);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
   it('external Link adds rel and a screen-reader hint', () => {
     render(
       <Link external href="https://example.com">
@@ -95,6 +104,20 @@ describe('forms', () => {
     expect(input).toHaveAttribute('aria-invalid', 'true');
     expect(input).toHaveAccessibleDescription('We never share it Enter a valid address');
     expect(input).toHaveAttribute('aria-required', 'true');
+  });
+
+  it('FormField retains an existing control ID and description', () => {
+    render(
+      <>
+        <p id="external-hint">Previous value</p>
+        <FormField label="Email" hint="Use your work address">
+          <Input id="email" aria-describedby="external-hint" />
+        </FormField>
+      </>,
+    );
+    const input = screen.getByLabelText('Email');
+    expect(input).toHaveAttribute('id', 'email');
+    expect(input).toHaveAccessibleDescription('Previous value Use your work address');
   });
 
   it('FormField supports render props', () => {
@@ -165,6 +188,25 @@ describe('overlays', () => {
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
+  });
+
+  it('mounts a dialog inside its supplied theme portal', async () => {
+    const scope = document.createElement('div');
+    scope.dataset.theme = 'engineering';
+    document.body.append(scope);
+    try {
+      render(
+        <Dialog
+          portalContainer={scope}
+          trigger={<Button>Open scoped dialog</Button>}
+          title="Confirm"
+        />,
+      );
+      await userEvent.click(screen.getByRole('button', { name: 'Open scoped dialog' }));
+      expect(within(scope).getByRole('dialog', { name: 'Confirm' })).toBeVisible();
+    } finally {
+      scope.remove();
+    }
   });
 
   it('Tooltip shows on keyboard focus', async () => {
@@ -280,6 +322,25 @@ describe('data & feedback', () => {
     );
     expect(screen.getByRole('region', { name: 'Services' })).toHaveAttribute('tabindex', '0');
     expect(screen.getByRole('table', { name: 'Services' })).toBeInTheDocument();
+  });
+
+  it('names a scrolling table with rich caption content or a separate region label', () => {
+    const caption = <strong>Results</strong>;
+    const { rerender } = render(<Table caption={caption} />);
+    expect(screen.getByRole('region', { name: 'Results' })).toBeVisible();
+    rerender(<Table caption={caption} wrapLabel="Scrollable results" />);
+    expect(screen.getByRole('region', { name: 'Scrollable results' })).toBeVisible();
+    expect(screen.getByRole('table', { name: 'Results' })).not.toHaveAttribute('wraplabel');
+  });
+
+  it('scales progress to its max and distinguishes indeterminate progress', () => {
+    const { rerender } = render(<Progress label="Upload" value={5} max={10} />);
+    const progress = screen.getByRole('progressbar', { name: 'Upload' });
+    expect(progress).toHaveAttribute('aria-valuemax', '10');
+    expect(progress.firstChild).toHaveStyle({ transform: 'translateX(-50%)' });
+    rerender(<Progress label="Upload" />);
+    expect(progress).not.toHaveAttribute('aria-valuenow');
+    expect(progress.firstChild).toHaveAttribute('data-state', 'indeterminate');
   });
 
   it('Progress reports its value', () => {

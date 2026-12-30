@@ -10,7 +10,8 @@ const { c } = Astro.props;
 const idx = components.findIndex((x) => x.slug === c.slug);
 const prev = components[idx - 1];
 const next = components[idx + 1];
-const reactImport = `import { ${c.name.replace(/[^A-Za-z]/g, '')} } from '@lafronzt/react';`;
+const exportName = c.slug === 'page-shell' ? 'PageShell' : c.name.replace(/[^A-Za-z]/g, '');
+const reactImport = `import { ${exportName} } from '@lafronzt/react';`;
 ---
 
 <Base title={c.name} description={c.summary}>
@@ -73,7 +74,7 @@ const reactImport = `import { ${c.name.replace(/[^A-Za-z]/g, '')} } from '@lafro
     <section class="om-stack" aria-labelledby="api-h">
       <h2 id="api-h" class="om-h3">API</h2>
       <p class="om-caption">
-        <code>{reactImport}</code> — all components also accept the underlying element's native props.
+        <code>{reactImport}</code>
       </p>
       <div class="om-table-wrap" tabindex="0" role="region" aria-label={`${c.name} props`}>
         <table class="om-table">

@@ -8,7 +8,8 @@ Automated tooling (axe-core, contrast validation, keyboard scripts) finds a subs
 - [ ] Focus indicator visible on every element, in all themes and both modes.
 - [ ] Enter/Space activate buttons; Space toggles checkbox/switch; arrows move within radio groups, tabs, menus; Esc closes dialogs/menus/tooltips.
 - [ ] Focus returns to the trigger after a dialog or menu closes; focus moves into new content (dialogs) deliberately.
-- [ ] Skip link works and lands on `main`.
+- [ ] Skip link works and lands on `main`. At phone and tablet widths, PageShell navigation remains available and the sticky header keeps focused targets visible.
+- [ ] In embedded themes, open each overlay and confirm its colors, focus order and Escape behavior within the intended scope.
 
 ## Screen readers (VoiceOver + NVDA or JAWS minimum)
 
@@ -16,7 +17,8 @@ Automated tooling (axe-core, contrast validation, keyboard scripts) finds a subs
 - [ ] Controls announce name, role, state (expanded, selected, checked, invalid, busy).
 - [ ] Errors are announced and associated with fields; status/alert messages are announced once.
 - [ ] Tables announce caption, headers and sort state; charts expose a text alternative or data table.
-- [ ] Icons are either hidden or named appropriately.
+- [ ] Icons are either hidden or named appropriately. A busy icon button keeps its accessible name.
+- [ ] Progress announces the correct value and maximum, or indeterminate state. Calculator edits announce the short result and the dashboard range tab leads to the corresponding chart and full table.
 
 ## Visual and cognitive
 

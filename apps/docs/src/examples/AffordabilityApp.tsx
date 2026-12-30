@@ -26,7 +26,7 @@ const pct = (n: number) => `${n.toFixed(1)}%`;
 const parse = (s: string) =>
   s.trim() === ''
     ? null
-    : /^\d{1,9}$/.test(s.trim().replace(/,/g, ''))
+    : /^(?:\d{1,9}|\d{1,3}(?:,\d{3}){1,2})$/.test(s.trim())
       ? Number(s.replace(/,/g, ''))
       : NaN;
 
@@ -59,6 +59,7 @@ export default function AffordabilityApp() {
     });
     if (n.income === null) e.income = 'Enter your household income before taxes.';
     else if (n.income === 0) e.income = 'Income must be greater than zero.';
+    if (n.rent === null) e.rent = 'Enter your monthly rent, or 0 if you do not pay rent.';
     if (n.size === null || Number.isNaN(n.size) || (n.size ?? 0) < 1 || (n.size ?? 0) > 12)
       e.size = 'Enter a household size from 1 to 12.';
     return e;
@@ -67,7 +68,7 @@ export default function AffordabilityApp() {
 
   const model = (rentMultiplier: number) => {
     const income = n.income as number;
-    const rent = ((n.rent ?? 0) as number) * rentMultiplier;
+    const rent = (n.rent as number) * rentMultiplier;
     const childcare = (n.childcare ?? 0) as number;
     const essentials = (n.essentials ?? 0) as number;
     const monthly = income / 12;
@@ -128,11 +129,9 @@ export default function AffordabilityApp() {
             />
           </header>
 
-          <Alert tone="info" title="What this is — and isn't">
-            This is a simple, illustrative model built to demonstrate a civic-tool layout. It uses
-            only the numbers you enter and the commonly cited 30% and 50% rent-to-income guidelines.
-            It does <strong>not</strong> apply taxes, benefits, or any city, state or federal
-            program thresholds, and is not advice about eligibility.
+          <Alert tone="info" title="How this estimate works">
+            The estimate uses your entries and the 30% and 50% rent-to-income guidelines. It uses
+            gross income and excludes taxes, benefits, and program eligibility rules.
           </Alert>
 
           <Grid>
@@ -152,7 +151,7 @@ export default function AffordabilityApp() {
                   'Annual household income, before taxes',
                   'All earners combined, whole dollars.',
                 )}
-                {field('rent', 'Monthly rent', 'Rent you pay each month.')}
+                {field('rent', 'Monthly rent', 'Rent you pay each month. Enter 0 if none.')}
                 {field('childcare', 'Monthly childcare', 'Enter 0 if none.')}
                 {field(
                   'essentials',
@@ -163,13 +162,18 @@ export default function AffordabilityApp() {
             </GridItem>
 
             <GridItem md={7}>
-              <section className="om-stack" aria-labelledby={`${uid}-r`} aria-live="polite">
+              <section className="om-stack" aria-labelledby={`${uid}-r`}>
                 <h2 id={`${uid}-r`} className="om-h4">
                   Your results
                 </h2>
+                <p className="om-visually-hidden" role="status">
+                  {m
+                    ? `Rent is ${pct(m.share)} of gross income.`
+                    : 'Complete the highlighted fields to see results.'}
+                </p>
                 {!m ? (
-                  <Alert tone="warning" title="Complete the form to see results">
-                    Fix the highlighted fields on the left.
+                  <Alert tone="warning" role="group" title="Complete the form to see results">
+                    Review the highlighted fields in the household form.
                   </Alert>
                 ) : (
                   <>

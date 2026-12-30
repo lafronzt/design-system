@@ -37,6 +37,52 @@ test.describe('keyboard and focus', () => {
     }
   });
 
+  test('PageShell stack navigation remains keyboard-accessible at 320px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 720 });
+    await page.setContent(`
+      <div class="om-shell om-shell--sidebar om-shell--stack-nav">
+        <a class="om-skip-link" href="#content">Skip to content</a>
+        <header class="om-shell__header">Example</header>
+        <div class="om-shell__nav">
+          <nav aria-label="Primary"><a href="#content">Documentation</a></nav>
+        </div>
+        <main class="om-shell__main" id="content" tabindex="-1">Main content</main>
+      </div>
+    `);
+    await page.addStyleTag({ path: 'packages/core/dist/orchestral.css' });
+    const skip = page.getByRole('link', { name: 'Skip to content' });
+    await page.keyboard.press('Tab');
+    await expect(skip).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('link', { name: 'Documentation' })).toBeFocused();
+    await skip.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('main')).toBeFocused();
+  });
+
+  test('civic calculator separates required rent from an explicit zero', async ({ page }) => {
+    await page.goto('/examples/affordability');
+    await settle(page);
+    const rent = page.getByLabel('Monthly rent');
+    await rent.fill('');
+    await expect(rent).toHaveAttribute('aria-invalid', 'true');
+    await rent.fill(',1,200');
+    await expect(rent).toHaveAttribute('aria-invalid', 'true');
+    await rent.fill('0');
+    await expect(rent).not.toHaveAttribute('aria-invalid');
+    await expect(page.getByText('Within guideline', { exact: true })).toBeVisible();
+  });
+
+  test('dashboard range panel contains the chart and its full data table', async ({ page }) => {
+    await page.goto('/examples/infrastructure');
+    await settle(page);
+    await page.getByRole('tab', { name: 'Last 24h' }).click();
+    const panel = page.getByRole('tabpanel', { name: 'Last 24h' });
+    await expect(panel.getByRole('img', { name: /p95 latency by region/ })).toBeVisible();
+    await page.getByRole('switch', { name: 'Show data table' }).click();
+    await expect(panel.getByRole('table').getByRole('row')).toHaveCount(49);
+  });
+
   test('dialog: opens, traps focus, closes with Escape, returns focus', async ({ page }) => {
     await page.goto('/components/dialog');
     await settle(page);

@@ -54,4 +54,4 @@ Not yet verified end to end: the workflow has not been run, and GitHub's package
 
 1. Create the GitHub repo and an npm automation token (`NPM_TOKEN` repository secret). Enable provenance (`id-token: write`).
 2. Enable `.github/workflows/release.yml` (it is guarded by `if: vars.RELEASE_ENABLED == 'true'`).
-3. Merge the "Version Packages" PR created by the Changesets action; the workflow publishes.
+3. Merge the "Version Packages" PR created by the Changesets action. The release workflow requires quality, accessibility, and visual jobs for that same commit, then verifies the packed packages before publishing.

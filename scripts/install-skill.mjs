@@ -6,6 +6,8 @@ import {
   cpSync,
   existsSync,
   mkdirSync,
+  mkdtempSync,
+  renameSync,
   readdirSync,
   readFileSync,
   rmSync,
@@ -120,21 +122,41 @@ async function confirm(q) {
 
 const readManifest = (dir) => {
   try {
-    return JSON.parse(readFileSync(join(dir, MANIFEST), 'utf8'));
+    const path = join(dir, MANIFEST);
+    if (!lstatSync(path).isFile()) return null;
+    const manifest = JSON.parse(readFileSync(path, 'utf8'));
+    if (
+      manifest?.name !== NAME ||
+      !/^\d+\.\d+\.\d+$/.test(manifest.version) ||
+      !manifest.files ||
+      typeof manifest.files !== 'object' ||
+      Array.isArray(manifest.files) ||
+      !Object.hasOwn(manifest.files, 'SKILL.md') ||
+      Object.entries(manifest.files).some(
+        ([file, hash]) =>
+          file
+            .split(/[\\/]/)
+            .some((part) => !part || part === '.' || part === '..' || part === MANIFEST) ||
+          resolve(dir, file) !== join(dir, file) ||
+          typeof hash !== 'string' ||
+          !/^[a-f0-9]{64}$/.test(hash),
+      )
+    )
+      return null;
+    return manifest;
   } catch {
     return null;
   }
 };
-const drift = (dir, m) => {
-  const now = hashes(dir);
+const drift = (now, expected) => {
   const mod = [];
   const missing = [];
   const extra = [];
-  for (const [f, h] of Object.entries(m.files)) {
-    if (!(f in now)) missing.push(f);
+  for (const [f, h] of Object.entries(expected)) {
+    if (!Object.hasOwn(now, f)) missing.push(f);
     else if (now[f] !== h) mod.push(f);
   }
-  for (const f of Object.keys(now)) if (!(f in m.files)) extra.push(f);
+  for (const f of Object.keys(now)) if (!Object.hasOwn(expected, f)) extra.push(f);
   return { mod, missing, extra, clean: !mod.length && !missing.length && !extra.length };
 };
 const cmpVer = (a, b) => {
@@ -143,37 +165,61 @@ const cmpVer = (a, b) => {
   return 0;
 };
 
-function copyIn(dir) {
+function copyIn(dir, sourceHashes, exists) {
   if (DRY) {
-    console.log(`  [dry-run] would write ${listFiles(SOURCE).length} files to ${dir}`);
+    console.log(`  [dry-run] would write ${Object.keys(sourceHashes).length} files to ${dir}`);
     return;
   }
-  mkdirSync(dir, { recursive: true });
-  for (const f of listFiles(SOURCE)) {
-    const to = join(dir, f);
-    mkdirSync(dirname(to), { recursive: true });
-    cpSync(join(SOURCE, f), to);
+  mkdirSync(dirname(dir), { recursive: true });
+  const stage = mkdtempSync(join(dirname(dir), '.om-install-'));
+  const next = join(stage, 'next');
+  const previous = join(stage, 'previous');
+  try {
+    for (const f of Object.keys(sourceHashes)) {
+      const to = join(next, f);
+      mkdirSync(dirname(to), { recursive: true });
+      cpSync(join(SOURCE, f), to);
+    }
+    writeFileSync(
+      join(next, MANIFEST),
+      JSON.stringify(
+        {
+          name: NAME,
+          version: skillVersion(),
+          installedAt: new Date().toISOString(),
+          source: SOURCE,
+          files: hashes(next),
+        },
+        null,
+        2,
+      ) + '\n',
+    );
+    if (exists) renameSync(dir, previous);
+    try {
+      renameSync(next, dir);
+    } catch (error) {
+      if (exists) {
+        try {
+          renameSync(previous, dir);
+        } catch {
+          fail(`Could not restore the previous installation. It is preserved at ${previous}.`);
+        }
+      }
+      throw error;
+    }
+  } finally {
+    rmSync(stage, { recursive: true, force: true });
   }
-  writeFileSync(
-    join(dir, MANIFEST),
-    JSON.stringify(
-      {
-        name: NAME,
-        version: skillVersion(),
-        installedAt: new Date().toISOString(),
-        source: SOURCE,
-        files: hashes(SOURCE),
-      },
-      null,
-      2,
-    ) + '\n',
-  );
 }
 
 async function install(update) {
   let code = 0;
+  const sourceHashes = hashes(SOURCE);
   for (const t of targets()) {
     console.log(`\n${t.agent} → ${t.dir}`);
+    if (lstatSync(t.dir, { throwIfNoEntry: false })?.isSymbolicLink()) {
+      fail(`refusing to process symlink: ${t.dir}`);
+    }
     const exists = existsSync(t.dir);
     const m = exists ? readManifest(t.dir) : null;
     if (exists && !m) {
@@ -183,9 +229,10 @@ async function install(update) {
         code = 1;
         continue;
       }
-      if (!DRY) rmSync(t.dir, { recursive: true, force: true });
     } else if (exists && m) {
-      const d = drift(t.dir, m);
+      const current = hashes(t.dir);
+      const d = drift(current, m.files);
+      const sourceMatch = drift(current, sourceHashes).clean;
       const c = cmpVer(skillVersion(), m.version);
       if (!update) {
         console.log(`  Already installed (v${m.version}). Use "update" to upgrade.`);
@@ -193,7 +240,7 @@ async function install(update) {
           console.log(`  Local modifications: ${[...d.mod, ...d.missing, ...d.extra].join(', ')}`);
         continue;
       }
-      if (c === 0 && d.clean) {
+      if (c === 0 && d.clean && sourceMatch) {
         console.log(`  Already up to date (v${m.version}).`);
         continue;
       }
@@ -216,13 +263,12 @@ async function install(update) {
         code = 1;
         continue;
       }
-      if (!DRY) rmSync(t.dir, { recursive: true, force: true });
     } else if (update) {
       console.log('  Not installed; run "install" first.');
       code = 1;
       continue;
     }
-    copyIn(t.dir);
+    copyIn(t.dir, sourceHashes, exists);
     console.log(`  ${DRY ? 'would install' : 'installed'} v${skillVersion()}`);
   }
   process.exit(code);
@@ -230,6 +276,7 @@ async function install(update) {
 
 function status(verifyOnly) {
   let bad = false;
+  const sourceHashes = hashes(SOURCE);
   for (const t of targets()) {
     const m = existsSync(t.dir) ? readManifest(t.dir) : null;
     if (!existsSync(t.dir)) {
@@ -242,14 +289,22 @@ function status(verifyOnly) {
       bad = true;
       continue;
     }
-    const d = drift(t.dir, m);
+    const current = hashes(t.dir);
+    const d = drift(current, m.files);
+    const sourceMatch = drift(current, sourceHashes).clean;
     const rel = cmpVer(m.version, skillVersion());
     const tag =
-      rel < 0 ? `outdated (source v${skillVersion()})` : rel > 0 ? 'newer than source' : 'current';
+      rel < 0
+        ? `outdated (source v${skillVersion()})`
+        : rel > 0
+          ? 'newer than source'
+          : sourceMatch
+            ? 'current'
+            : 'differs from source';
     console.log(
       `${t.agent.padEnd(7)} v${m.version} ${tag}${d.clean ? '' : `, MODIFIED: ${[...d.mod, ...d.missing, ...d.extra].join(', ')}`}  ${t.dir}`,
     );
-    if (rel !== 0 || !d.clean) bad = true;
+    if (rel !== 0 || !d.clean || !sourceMatch) bad = true;
   }
   process.exit(verifyOnly && bad ? 1 : 0);
 }
@@ -262,6 +317,7 @@ async function uninstall() {
       console.log('  not installed.');
       continue;
     }
+    if (lstatSync(t.dir).isSymbolicLink()) fail(`refusing to process symlink: ${t.dir}`);
     const m = readManifest(t.dir);
     if (!m || m.name !== NAME) {
       console.log(
@@ -270,7 +326,7 @@ async function uninstall() {
       code = 1;
       continue;
     }
-    const d = drift(t.dir, m);
+    const d = drift(hashes(t.dir), m.files);
     if (
       !d.clean &&
       !(await confirm(
@@ -306,6 +362,8 @@ async function uninstall() {
 async function agentsMd() {
   if (scope !== 'project')
     fail('agents-md only applies to --scope project (it edits ./AGENTS.md).');
+  if (!['editorial', 'engineering', 'institutional'].includes(theme))
+    fail(`unknown theme "${theme}"`);
   const tpl = join(SOURCE, 'assets/agents-templates', `${theme}.md`);
   if (!existsSync(tpl)) fail(`unknown theme "${theme}"`);
   const block = `${MARK_START}\n${readFileSync(tpl, 'utf8').trim()}\n${MARK_END}\n`;

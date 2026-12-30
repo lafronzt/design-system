@@ -85,6 +85,8 @@ export const Alert = ({ tone = 'info', title, className, children, role, ...p }:
 
 /* ---------- Dialog ---------- */
 export interface DialogProps {
+  /** Target inside the active theme scope when it differs from the document. */
+  portalContainer?: HTMLElement | null;
   trigger?: ReactNode;
   title: ReactNode;
   description?: ReactNode;
@@ -95,11 +97,19 @@ export interface DialogProps {
   /** Buttons rendered right-aligned; wrap dismissing ones in <DialogClose asChild>. */
   actions?: ReactNode;
 }
-export function Dialog({ trigger, title, description, children, actions, ...root }: DialogProps) {
+export function Dialog({
+  trigger,
+  title,
+  description,
+  children,
+  actions,
+  portalContainer,
+  ...root
+}: DialogProps) {
   return (
     <RxDialog.Root {...root}>
       {trigger && <RxDialog.Trigger asChild>{trigger}</RxDialog.Trigger>}
-      <RxDialog.Portal>
+      <RxDialog.Portal container={portalContainer}>
         <RxDialog.Overlay className="om-dialog__overlay" />
         <RxDialog.Content
           className="om-dialog__content"
@@ -131,18 +141,26 @@ export const DialogClose = RxDialog.Close;
 /* ---------- Tooltip ---------- */
 export const TooltipProvider = RxTooltip.Provider;
 export interface TooltipProps {
+  /** Target inside the active theme scope when it differs from the document. */
+  portalContainer?: HTMLElement | null;
   content: ReactNode;
   children: ReactNode;
   side?: 'top' | 'right' | 'bottom' | 'left';
   delayDuration?: number;
 }
 /** Supplementary text only. Never put essential information or interactive content in a tooltip. */
-export function Tooltip({ content, children, side = 'top', delayDuration = 300 }: TooltipProps) {
+export function Tooltip({
+  content,
+  children,
+  side = 'top',
+  delayDuration = 300,
+  portalContainer,
+}: TooltipProps) {
   return (
     <RxTooltip.Provider delayDuration={delayDuration}>
       <RxTooltip.Root>
         <RxTooltip.Trigger asChild>{children}</RxTooltip.Trigger>
-        <RxTooltip.Portal>
+        <RxTooltip.Portal container={portalContainer}>
           <RxTooltip.Content className="om-tooltip" side={side} sideOffset={6}>
             {content}
             <RxTooltip.Arrow className="om-tooltip__arrow" />
@@ -164,16 +182,24 @@ export interface MenuItemSpec {
   separatorBefore?: boolean;
 }
 export interface DropdownMenuProps {
+  /** Target inside the active theme scope when it differs from the document. */
+  portalContainer?: HTMLElement | null;
   trigger: ReactNode;
   label?: string;
   items: MenuItemSpec[];
   align?: 'start' | 'center' | 'end';
 }
-export function DropdownMenu({ trigger, label, items, align = 'start' }: DropdownMenuProps) {
+export function DropdownMenu({
+  trigger,
+  label,
+  items,
+  align = 'start',
+  portalContainer,
+}: DropdownMenuProps) {
   return (
     <RxMenu.Root>
       <RxMenu.Trigger asChild>{trigger}</RxMenu.Trigger>
-      <RxMenu.Portal>
+      <RxMenu.Portal container={portalContainer}>
         <RxMenu.Content className="om-menu__content" align={align} sideOffset={4}>
           {label && <RxMenu.Label className="om-menu__label">{label}</RxMenu.Label>}
           {items.map((it, i) => (
