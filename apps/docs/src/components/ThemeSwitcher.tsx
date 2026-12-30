@@ -17,7 +17,7 @@ const labels: Record<ThemeName, string> = {
 /** Header control: theme + mode. `lockedTheme` pins the theme on pages that demonstrate one theme (examples). */
 export default function ThemeSwitcher({ lockedTheme }: { lockedTheme?: ThemeName }) {
   const [theme, setTheme] = useState<ThemeName>(lockedTheme ?? 'editorial');
-  const [mode, setMode] = useState<ModePreference>('system');
+  const [mode, setMode] = useState<ModePreference>('light');
 
   // Reading localStorage must happen after hydration (it doesn't exist during SSR), so state is set in an effect on purpose.
   /* eslint-disable react-hooks/set-state-in-effect */

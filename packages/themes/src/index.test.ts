@@ -17,13 +17,13 @@ const memory = () => {
 };
 
 describe('theme runtime', () => {
-  it('applies theme and mode attributes; "system" removes data-mode', () => {
+  it('applies theme and mode attributes; "system" is an explicit data-mode', () => {
     const el = document.createElement('div');
     applyPreference({ theme: 'engineering', mode: 'dark' }, el);
     expect(el.dataset.theme).toBe('engineering');
     expect(el.dataset.mode).toBe('dark');
     applyPreference({ theme: 'engineering', mode: 'system' }, el);
-    expect(el.hasAttribute('data-mode')).toBe(false);
+    expect(el.dataset.mode).toBe('system');
   });
 
   it('round-trips and validates stored preferences', () => {

@@ -152,7 +152,7 @@ export async function build() {
   parts.foundation = rule(':root', rootStatic);
   parts.baseLight = rule(':root, [data-mode="light"]', colorLight);
   parts.baseDark = rule('[data-mode="dark"]', colorDark);
-  parts.baseAuto = media(rule(':root:not([data-mode])', colorDark));
+  parts.baseAuto = media(rule(':root[data-mode="system"]', colorDark));
   parts.derived = rule(RECOMPUTE, derived);
 
   const themeCss = {};
@@ -173,7 +173,7 @@ export async function build() {
       rule(sel, c) +
       rule(`${sel}:not([data-mode="dark"])`, l) +
       rule(`${sel}[data-mode="dark"]`, d) +
-      media(rule(`${sel}:not([data-mode])`, d));
+      media(rule(`${sel}[data-mode="system"]`, d));
   }
 
   const layer = (body) => `@layer om.tokens {\n${body}}\n`;

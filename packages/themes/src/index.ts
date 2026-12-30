@@ -2,13 +2,14 @@
  * Runtime helpers for Orchestral Modernism themes. Framework-independent, no dependencies.
  *
  * Contract: set `data-theme` and `data-mode` on the same element (usually <html>).
- * `data-mode` may be omitted to follow the OS `prefers-color-scheme`.
+ * Light is the default: with no `data-mode`, the light palette applies. Dark is opt-in via
+ * `data-mode="dark"`; `data-mode="system"` follows the OS `prefers-color-scheme`.
  */
 export const THEMES = ['editorial', 'engineering', 'institutional'] as const;
 export const MODES = ['light', 'dark'] as const;
 export type ThemeName = (typeof THEMES)[number];
 export type ColorMode = (typeof MODES)[number];
-/** 'system' removes data-mode so the OS preference applies. */
+/** 'system' sets data-mode="system" so the OS preference applies. */
 export type ModePreference = ColorMode | 'system';
 
 export interface ThemePreference {
@@ -17,6 +18,8 @@ export interface ThemePreference {
 }
 
 export const DEFAULT_THEME: ThemeName = 'editorial';
+/** Light is the default mode; dark and OS-following are explicit choices. */
+export const DEFAULT_MODE: ModePreference = 'light';
 export const STORAGE_KEY = 'om-preference';
 
 export const isTheme = (v: unknown): v is ThemeName => THEMES.includes(v as ThemeName);
@@ -29,8 +32,7 @@ export function applyPreference(
   el: HTMLElement = document.documentElement,
 ): void {
   el.setAttribute('data-theme', pref.theme);
-  if (pref.mode === 'system') el.removeAttribute('data-mode');
-  else el.setAttribute('data-mode', pref.mode);
+  el.setAttribute('data-mode', pref.mode);
 }
 
 export function readStoredPreference(
@@ -76,5 +78,5 @@ export function resolveMode(
  * Stays tiny and defensive: any failure leaves the defaults in place.
  */
 export function themeInitScript(defaultTheme: ThemeName = DEFAULT_THEME): string {
-  return `(function(){try{var d=document.documentElement,p=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||'null'),t=${JSON.stringify(THEMES)};d.setAttribute('data-theme',p&&t.indexOf(p.theme)>-1?p.theme:${JSON.stringify(defaultTheme)});if(p&&(p.mode==='light'||p.mode==='dark'))d.setAttribute('data-mode',p.mode)}catch(e){document.documentElement.setAttribute('data-theme',${JSON.stringify(defaultTheme)})}})();`;
+  return `(function(){try{var d=document.documentElement,p=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||'null'),t=${JSON.stringify(THEMES)};d.setAttribute('data-theme',p&&t.indexOf(p.theme)>-1?p.theme:${JSON.stringify(defaultTheme)});if(p&&(p.mode==='light'||p.mode==='dark'||p.mode==='system'))d.setAttribute('data-mode',p.mode)}catch(e){document.documentElement.setAttribute('data-theme',${JSON.stringify(defaultTheme)})}})();`;
 }
