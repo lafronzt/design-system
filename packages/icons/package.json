@@ -1,6 +1,6 @@
 {
   "name": "@lafronzt/icons",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Curated Lucide icon set as framework-independent SVG strings.",
   "license": "MIT",
   "type": "module",
