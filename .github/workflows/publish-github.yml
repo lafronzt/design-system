@@ -1,6 +1,7 @@
-name: Publish to GitHub Packages (private)
-# Manual and opt-in. Publishes the six @lafronzt/* packages to this repository's private GitHub Packages
-# npm registry and creates a private GitHub Release with the tarballs attached. Nothing runs on push.
+name: Publish to GitHub Packages (public)
+# Manual and opt-in. Publishes the six @lafronzt/* packages as public packages to the GitHub Packages npm
+# registry and creates a GitHub Release with the tarballs attached. Nothing runs on push.
+# The GitHub npm registry requires a token (read:packages) to install, even for public packages.
 # To enable:
 #   1. Repository variable: PUBLISH_ENABLED = 'true'
 #   2. Run this workflow from the Actions tab.
@@ -49,28 +50,23 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: '@lafronzt'
       - run: pnpm install --frozen-lockfile
+      - name: Set public access in the release manifests
+        run: |
+          for package in tokens themes core icons react tailwind; do
+            npm pkg set --prefix "packages/$package" publishConfig.access=public
+          done
       - name: Build release artifacts
         run: pnpm build:packages
       - name: Verify the packages install and work from a clean project
         run: pnpm verify:packages
 
-      - name: Publish packages (private GitHub Packages registry)
-        run: pnpm --recursive --filter "./packages/*" publish --no-git-checks --access restricted
+      - name: Publish packages (GitHub Packages registry)
+        run: pnpm --recursive --filter "./packages/*" publish --no-git-checks --registry https://npm.pkg.github.com --access public
 
-      - name: Verify every package is private
-        run: |
-          set -u
-          owner="${GITHUB_REPOSITORY_OWNER}"
-          bad=0
-          for p in tokens themes core icons react tailwind; do
-            vis=$(gh api "/users/${owner}/packages/npm/${p}" --jq .visibility 2>/dev/null || echo "unreadable")
-            echo "@${owner}/${p}: ${vis}"
-            if [ "$vis" = "public" ]; then bad=1; fi
-          done
-          if [ "$bad" = "1" ]; then echo "::error::A package is public. Change it in the package settings (Danger Zone → Change visibility) and review what was exposed."; exit 1; fi
-          echo "::notice::No package reported as public. 'unreadable' means the token cannot read package metadata; check visibility in the package settings."
+      - name: Verify packages are public
+        run: bash scripts/verify-public-github-packages.sh
 
-      - name: Create private GitHub Release with tarballs
+      - name: Create GitHub Release with tarballs
         run: |
           version=$(node -p "require('./packages/tokens/package.json').version")
           mkdir -p "$RUNNER_TEMP/packs"

@@ -23,17 +23,19 @@ Keep `skills/orchestral-modernism/SKILL.md` `metadata.version` equal to the toke
 2. `pnpm verify:packages` — builds, packs, and installs tarballs into the example consumer.
 3. Review `npm pack --dry-run` output per package (no secrets, no source maps you don't want).
 
-## Private release on GitHub Packages (opt-in)
+## Public release on GitHub Packages (opt-in)
 
-`.github/workflows/publish-github.yml` publishes the six `@lafronzt/*` packages to this repository's **private** GitHub Packages npm registry and creates a GitHub Release with the tarballs attached. It never runs automatically.
+`.github/workflows/publish-github.yml` publishes the six `@lafronzt/*` packages as **public** packages to the GitHub Packages npm registry and creates a GitHub Release with the tarballs attached. It never runs automatically.
 
-1. Set the repository variable `PUBLISH_ENABLED=true`. No secrets are needed: the workflow's `GITHUB_TOKEN` can publish packages for this repository.
-2. Bump versions (`pnpm changeset`, `pnpm version-packages`), merge, then run the workflow from the Actions tab.
-3. After the first publish, open each package under the repository's Packages and confirm it is linked to this repository and private. The workflow's final check fails if a package reports as public.
+1. Set the repository variable `PUBLISH_ENABLED=true`. The workflow uses its own `GITHUB_TOKEN`.
+2. Bump versions (`pnpm changeset`, `pnpm version-packages`), merge, then dispatch the workflow from the Actions tab.
+3. The workflow's final step fails if any package does not report as public.
 
-The workflow passes `--access restricted`, so it overrides `publishConfig.access: public` (kept for a later npmjs release). Re-publishing an existing version is skipped by the registry.
+The runner sets `publishConfig.access=public`, passes `--access public` and targets the GitHub npm registry explicitly. Re-publishing an existing version is skipped by the registry. GitHub does not allow a public package to become private again, so treat every published version as permanently public.
 
-### Consuming private packages in another project
+The GitHub npm registry requires authentication to install, even for public packages. For anonymous installs use the separate npmjs workflow.
+
+### Consuming the packages in another project
 
 Create a classic personal access token with `read:packages` and add this to the consumer's `.npmrc` (do not commit the token):
 
@@ -43,8 +45,6 @@ Create a classic personal access token with `read:packages` and add this to the 
 ```
 
 Then `pnpm add @lafronzt/react @lafronzt/core @lafronzt/themes`. In GitHub Actions of another repository, `GITHUB_TOKEN` can only read these packages if that repository is added under the package's _Manage Actions access_; otherwise use a PAT secret.
-
-Not yet verified end to end: the workflow has not been run, and GitHub's package visibility behaviour for a first publish from a private repository should be checked in the package settings.
 
 ### Core CSS without a package manager
 
