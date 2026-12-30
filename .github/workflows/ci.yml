@@ -68,6 +68,8 @@ jobs:
         with: { node-version-file: .nvmrc, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
+      - name: Poppler (pdfinfo, pdftotext) for the print PDF text-layer test
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: pnpm build
       - name: axe × themes × modes × viewports, keyboard, reflow, reduced motion
         run: pnpm exec playwright test --grep-invert "visual:"
