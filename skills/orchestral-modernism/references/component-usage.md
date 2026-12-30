@@ -29,3 +29,7 @@ Import styles once; React components apply the same `.om-*` classes that plain H
 Non-React: CSS-only components are Button, Link, form controls, Card, Badge, Alert, Table, Metric, Progress, Skeleton, Empty, Nav, Breadcrumbs, Pagination, Accordion (`<details>`), Dialog (`<dialog>`). Tabs/Menu/Tooltip/Select-listbox need React (Radix) or your own headless implementation.
 
 Decorative vs interactive: only elements that do something get button/link styling; decorative flourishes (rules, overlines, accent bars) are non-focusable and `aria-hidden` when they have content.
+
+## Site chrome (Hugo and plain HTML)
+
+`SiteHeader` / `.om-site-header` (accent rule, wordmark, `.om-nav`; `enhanceSiteHeader` adds the narrow-screen toggle), `SiteFooter`, `Section`, `PageHeader`, `Hero`, `EntryCard` (`om-card om-entry-card`), `TagList` (`.om-tag-list`, non-interactive) and `LinkList` (`.om-link-list--icons|inline|tiles`, `rel="me"` preserved). All work without JavaScript. The rule colour defaults to Oxblood (Proposed); add `--signature` for La Fronz Red. Header and footer are hidden in print.

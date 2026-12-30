@@ -14,3 +14,9 @@ order: 8
 - **Shadows and radii:** shadows only on overlays; radii 2/4/8px; pills only for avatars and status dots.
 - **Motion:** 150–250ms, standard easing, opacity/transform only; always honour reduced motion.
 - **Density:** Editorial 24–32px section gaps scale to 96px; Engineering control height 32px; Institutional 44px controls.
+
+## Site chrome _(Proposed)_
+
+- **Signature rule:** the header's top rule and the hero's short rule use the accent-rule width. The colour is the token `site.rule.color`, which defaults to **Oxblood** (the Editorial expression). La Fronz Red is available with the `--signature` modifier or by overriding the token. _Proposed_, awaiting Tyler's approval; follows the guide's "one dominant red per composition".
+- **Header:** one compact row on every screen. Below `md`, once JavaScript has run, the links sit behind a labelled Menu toggle; without JavaScript every link stays visible.
+- **Footer and print:** contact, profiles, one support link and copyright. The header, footer, hero actions and portrait are omitted in print.

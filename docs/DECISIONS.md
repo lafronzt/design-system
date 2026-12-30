@@ -69,3 +69,12 @@ Trade-offs: authors who want OS-following dark must opt in; the docs' 120px hero
 - **Wordmark.** A one-colour typographic wordmark; the Brass rule was removed from the SVG, the docs header and `brand/03`.
 
 Trade-offs: Editorial consumers see Oxblood actions again; body text is 1px smaller than the ADR-021 range; the Linux visual baselines must be regenerated (ADR-011).
+
+**ADR-023 · Site chrome components (header, footer, section, page header, hero, entry card, tag list, link list).** Requested for the Hugo résumé site (`lafronzt/resume`), where they replaced ad hoc `.site-*`, `.home-hero*`, `.project-card*`, `.chips` and `.social-*` CSS. Core CSS first (`components/site.css`, `components/entry.css`), then thin React wrappers (`site.tsx`); core stays React-free.
+
+- **Header toggle.** All links are visible without JavaScript. `enhanceSiteHeader` (`@lafronzt/core/site-header`, same pattern as the carousel) un-hides a labelled `aria-expanded` button below `md`; Escape closes the menu and restores focus. The menu opens in normal flow, not as an overlay, so no focus trap is needed. Measured header height at 390px: 65px enhanced (was 165px), 113px without JavaScript; 68px at 1280px.
+- **Entry card extends Card** (`om-card om-entry-card`, optional `om-card--accent`, `om-carousel__slide`); `TagList` replaces `.chips` and is non-interactive (use the filter group for filtering); `LinkList` icons reuse the ghost icon button.
+- **Rule colour.** `site.rule.color` defaults to Oxblood and `site.rule.signature` is La Fronz Red (`--signature` modifiers). _Proposed_ (`brand/08-composition.md`).
+- **Print.** The component CSS hides the header and footer in `@media print`, so it works without `.om-print`.
+
+Trade-offs: the no-JavaScript header is still two rows of links at narrow widths (113px); a CSS-only collapse would need `<details>`, which cannot be reset to open at `md` without script.
