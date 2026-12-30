@@ -28,12 +28,6 @@
   line-height: 1;
 }
 
-.docs-wordmark__rule {
-  inline-size: var(--om-space-12);
-  block-size: var(--om-border-width-regular);
-  background: var(--om-color-border-accent);
-}
-
 .docs-header {
   display: flex;
   align-items: center;
