@@ -4,16 +4,16 @@ import {
   Alert,
   Badge,
   Button,
-  Card,
-  CardTitle,
   Cluster,
   Container,
   Divider,
+  EditorialList,
+  EditorialListItem,
+  Feature,
   FormField,
   Grid,
   GridItem,
   Input,
-  Link,
   Stack,
   Switch,
   Textarea,
@@ -161,25 +161,29 @@ export default function PortfolioApp() {
                 </Stack>
               </GridItem>
               <GridItem md={8}>
-                <Grid columns="auto">
+                <EditorialList aria-label="Projects">
                   {shown.map((w) => (
-                    <Card key={w.id} variant="accent" interactive>
-                      <p className="om-overline">
-                        {w.kind} · {w.year}
-                      </p>
-                      <CardTitle as="h3">{w.title}</CardTitle>
-                      <p>{w.blurb}</p>
-                      <Link href="#work" aria-label={`${w.title}: view project (sample link)`}>
-                        View project{' '}
-                        <ArrowUpRight
-                          size={16}
-                          aria-hidden="true"
-                          style={{ verticalAlign: 'text-bottom' }}
-                        />
-                      </Link>
-                    </Card>
+                    <EditorialListItem
+                      key={w.id}
+                      meta={`${w.kind} · ${w.year}`}
+                      title={
+                        <a href="#work" aria-label={`${w.title} (sample link)`}>
+                          {w.title}
+                          <ArrowUpRight
+                            size={20}
+                            aria-hidden="true"
+                            style={{
+                              display: 'inline-block',
+                              marginInlineStart: 'var(--om-space-2)',
+                              verticalAlign: 'text-bottom',
+                            }}
+                          />
+                        </a>
+                      }
+                      summary={w.blurb}
+                    />
                   ))}
-                </Grid>
+                </EditorialList>
               </GridItem>
             </Grid>
           </section>
@@ -206,30 +210,34 @@ export default function PortfolioApp() {
                 </Stack>
               </GridItem>
               <GridItem md={8}>
-                <ol style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-                  {writing.map((w) => (
-                    <li
-                      key={w.title}
-                      style={{
-                        borderBlockEnd:
-                          'var(--om-shape-rule-width) solid var(--om-color-border-subtle)',
-                        paddingBlock: 'var(--om-space-5)',
-                      }}
-                    >
-                      <article className="om-stack om-stack--tight">
-                        <h3 className="om-h3">
-                          <Link href="#writing" style={{ textDecoration: 'none' }}>
-                            {w.title}
-                          </Link>
-                        </h3>
-                        <p className="om-caption">
-                          <time dateTime={w.date}>{fmt.format(new Date(w.date))}</time> · {w.mins}{' '}
-                          min read · <Badge tone="neutral">Sample</Badge>
-                        </p>
-                      </article>
-                    </li>
-                  ))}
-                </ol>
+                <Stack>
+                  <Feature aria-labelledby="featured-essay">
+                    <p className="om-overline">Featured essay</p>
+                    <h3 id="featured-essay" className="om-h2">
+                      <a href="#writing">{writing[0]!.title}</a>
+                    </h3>
+                    <p>
+                      <time dateTime={writing[0]!.date}>
+                        {fmt.format(new Date(writing[0]!.date))}
+                      </time>{' '}
+                      · {writing[0]!.mins} min read · Sample
+                    </p>
+                  </Feature>
+                  <EditorialList aria-label="More essays">
+                    {writing.slice(1).map((w) => (
+                      <EditorialListItem
+                        key={w.title}
+                        meta={<time dateTime={w.date}>{fmt.format(new Date(w.date))}</time>}
+                        title={<a href="#writing">{w.title}</a>}
+                        aside={
+                          <>
+                            {w.mins} min read · <Badge tone="neutral">Sample</Badge>
+                          </>
+                        }
+                      />
+                    ))}
+                  </EditorialList>
+                </Stack>
               </GridItem>
             </Grid>
           </section>

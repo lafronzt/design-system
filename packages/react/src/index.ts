@@ -4,4 +4,5 @@ export * from './forms.js';
 export * from './surfaces.js';
 export * from './navigation.js';
 export * from './data.js';
+export * from './editorial.js';
 export { cx } from './utils.js';
