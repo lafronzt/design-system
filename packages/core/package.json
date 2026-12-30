@@ -1,6 +1,6 @@
 {
   "name": "@lafronzt/core",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Framework-independent Orchestral Modernism CSS: layers, base styles, layout, and components.",
   "license": "MIT",
   "type": "module",

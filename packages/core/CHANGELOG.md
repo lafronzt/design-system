@@ -1,5 +1,11 @@
 # @lafronzt/core
 
+## 0.3.1
+
+### Patch Changes
+
+- 99cb80f: Align with the Orchestral Modernism Brand Guide v0.1.0: Oxblood is Editorial's dominant accent, prose and Institutional body are fluid 16-18px with a 36rem measure, transitions are 150-250ms, optional Saira Extra Condensed (`.om-wayfinding`), and a single-colour wordmark.
+
 ## 0.3.0
 
 ### Minor Changes
