@@ -14,6 +14,8 @@ import { IconButton } from './actions.js';
 export interface CardProps extends ComponentPropsWithoutRef<'div'> {
   as?: ElementType;
   variant?: 'default' | 'accent' | 'flat' | 'link';
+  /** Tighter padding and gap. Combine with any variant. */
+  compact?: boolean;
   interactive?: boolean;
   /** variant="link": the whole card is this one link (an <a>); do not put other links or buttons inside. */
   href?: string;
@@ -22,7 +24,7 @@ export interface CardProps extends ComponentPropsWithoutRef<'div'> {
 }
 /** One surface level. Do not nest cards inside cards. */
 export const Card = forwardRef<HTMLDivElement, CardProps>(
-  ({ as, variant = 'default', interactive, className, ...p }, ref) => {
+  ({ as, variant = 'default', compact, interactive, className, ...p }, ref) => {
     const As: ElementType = as ?? (variant === 'link' && p.href ? 'a' : 'div');
     return (
       <As
@@ -30,6 +32,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
         className={cx(
           'om-card',
           variant !== 'default' && `om-card--${variant}`,
+          compact && 'om-card--compact',
           interactive && 'om-card--interactive',
           className,
         )}

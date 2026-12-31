@@ -257,24 +257,32 @@
     font-weight: var(--om-font-weight-semibold);
   }
 
-  /* Narrow screens (Proposed): actions stack full width instead of wrapping unevenly, and the
-     portrait shows above the heading. Only the visual order changes; in the DOM the portrait
-     stays after the copy, so assistive technology reads the heading first. */
+  /* Narrow screens (Proposed). Actions form a two-column grid: the first spans both columns and
+     the rest share the next row; a lone last action spans both, so there is never an empty
+     column (one, two, three or more actions). The portrait shows above the copy; only the visual
+     order changes, so in the DOM the copy (and the heading) still comes first, and the portrait
+     is neither linked nor focusable. */
   .om-hero__actions {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--om-space-2) var(--om-space-3);
   }
 
-  .om-hero__actions > .om-button {
+  .om-hero__actions > * {
     justify-content: center;
+    text-align: center;
+  }
+
+  .om-hero__actions > :first-child,
+  .om-hero__actions > :last-child:nth-child(even) {
+    grid-column: 1 / -1;
   }
 
   .om-hero__portrait {
     order: -1;
     justify-self: start;
-    inline-size: min(100%, var(--om-space-32));
+    inline-size: var(--om-space-32);
+    max-inline-size: 100%;
   }
 
   .om-hero__portrait img {
@@ -290,12 +298,19 @@
     }
 
     .om-hero__actions {
+      display: flex;
       flex-flow: row wrap;
       align-items: center;
     }
 
-    .om-hero__actions > .om-button {
+    .om-hero__actions > * {
       justify-content: initial;
+      text-align: start;
+    }
+
+    .om-hero__actions > :first-child,
+    .om-hero__actions > :last-child:nth-child(even) {
+      grid-column: auto;
     }
 
     .om-hero__portrait {

@@ -10,6 +10,16 @@
     border-radius: var(--om-card-radius);
   }
 
+  /* Compact: tighter padding and gap, and no child margins. */
+  .om-card--compact {
+    gap: var(--om-space-2);
+    padding: var(--om-space-3);
+  }
+
+  .om-card--compact > * {
+    margin: 0;
+  }
+
   .om-card--accent {
     border-block-start: var(--om-shape-accent-width) solid var(--om-card-accent-border);
   }
