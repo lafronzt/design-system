@@ -151,4 +151,98 @@ test.describe('content patterns (static HTML)', () => {
     expect(text.indexOf('Tyler La Fronz')).toBeLessThan(text.indexOf('Professional Experience'));
     expect(text).not.toContain('Latest writing');
   });
+
+  // Colour helpers injected into the page (body is transparent, so resolve the real page surface).
+  const ratioFn = `(a, b) => {
+    const lum = (c) => {
+      const m = c.match(/[\\d.]+/g).map(Number).slice(0, 3).map((v) => {
+        v /= 255;
+        return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2];
+    };
+    const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+    return (x + 0.05) / (y + 0.05);
+  }`;
+  const surfacesFn = `() => {
+    const probe = document.createElement('div');
+    document.body.append(probe);
+    const bg = (v) => {
+      probe.style.backgroundColor = 'var(' + v + ')';
+      return getComputedStyle(probe).backgroundColor;
+    };
+    const out = { page: bg('--om-color-surface-page'), raised: bg('--om-color-surface-raised') };
+    probe.remove();
+    return out;
+  }`;
+
+  for (const theme of THEMES) {
+    for (const mode of MODES) {
+      test(`clickable cards have a clearly visible edge (>= 3:1): ${theme}/${mode}`, async ({
+        page,
+      }) => {
+        await page.goto(url);
+        await page.evaluate(
+          ([t, m]) => {
+            document.documentElement.dataset.theme = t;
+            document.documentElement.dataset.mode = m;
+          },
+          [theme, mode],
+        );
+        await settle(page);
+        // Let any border-color transition finish before reading computed colours.
+        await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+        const r = await page.evaluate(
+          ([fn, sfn]) => {
+            const ratio = eval(fn) as (a: string, b: string) => number;
+            const surfaces = eval(sfn) as () => { page: string; raised: string };
+            const card = document.querySelector('a.om-card--link')!;
+            const cs = getComputedStyle(card);
+            const body = surfaces().page;
+            return {
+              onPage: ratio(cs.borderTopColor, body),
+              onCard: ratio(cs.borderTopColor, surfaces().raised),
+            };
+          },
+          [ratioFn, surfacesFn],
+        );
+        expect(r.onPage).toBeGreaterThanOrEqual(3);
+        expect(r.onCard).toBeGreaterThanOrEqual(3);
+      });
+
+      test(`neutral badges are quiet but keep 4.5:1 text: ${theme}/${mode}`, async ({ page }) => {
+        await page.goto(url);
+        await page.evaluate(
+          ([t, m]) => {
+            document.documentElement.dataset.theme = t;
+            document.documentElement.dataset.mode = m;
+          },
+          [theme, mode],
+        );
+        await settle(page);
+        // Let any border-color transition finish before reading computed colours.
+        await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+        const r = await page.evaluate(
+          ([fn, sfn]) => {
+            const ratio = eval(fn) as (a: string, b: string) => number;
+            const surfaces = eval(sfn) as () => { page: string; raised: string };
+            const el = document.querySelector('.om-badge')!;
+            const cs = getComputedStyle(el);
+            const page = surfaces().page;
+            return {
+              text: ratio(cs.color, cs.backgroundColor),
+              borderOnFill: ratio(cs.borderTopColor, cs.backgroundColor),
+              borderOnPage: ratio(cs.borderTopColor, page),
+            };
+          },
+          [ratioFn, surfacesFn],
+        );
+        expect(r.text).toBeGreaterThanOrEqual(4.5);
+        if (mode === 'dark') {
+          // Quiet in dark: the border is no longer the bright default edge.
+          expect(r.borderOnPage, JSON.stringify(r)).toBeLessThan(2.5);
+        }
+      });
+    }
+  }
 });
