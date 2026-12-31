@@ -1,6 +1,6 @@
 {
   "name": "@lafronzt/themes",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "description": "Theme CSS and runtime helpers (editorial, engineering, institutional; light/dark).",
   "license": "MIT",
   "type": "module",

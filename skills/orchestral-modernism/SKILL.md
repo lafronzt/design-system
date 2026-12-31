@@ -4,7 +4,7 @@ description: Build or review user interfaces, pages, documents and components in
 license: MIT
 compatibility: Works offline. Needs Node 22+ only for the bundled audit script. Compatible with Codex and Claude Code (Agent Skills standard).
 metadata:
-  version: '0.4.5'
+  version: '0.4.6'
   author: Tyler La Fronz
   homepage: https://github.com/lafronzt/design-system
 ---
