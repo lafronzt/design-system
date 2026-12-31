@@ -150,3 +150,9 @@ Load `@lafronzt/core/print.css` after the core stylesheet and add `om-print` to 
 - Print the semantic page directly. Verify page breaks at your intended size and copy text from the PDF to confirm it remains selectable.
 
 **Résumé mapping** Replace the shared screen-only hiding, content-width resets and short-entry break rules in `resume-print.css` and `article-print.css`. Keep document-specific pagination, contact details, credential choices and CI PDF settings in the résumé repository.
+
+## Narrow-screen layout notes
+
+- **Carousel:** `.om-carousel__track` and `.om-carousel__controls` keep an 8px padding for focus rings and cancel it with a negative inline margin, so cards and buttons align with the heading above them. Do not add your own horizontal margin or padding to the carousel.
+- **Page top:** put the first `.om-section` directly in `.om-shell__main` (or its first `.om-container`); the shell then adds no top padding, so the space above the page title is one section gap.
+- **Hero:** below md the actions stack full width and the portrait shows above the heading (visual order only). Proposed.

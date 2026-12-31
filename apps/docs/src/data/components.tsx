@@ -1394,6 +1394,7 @@ export const components: ComponentDoc[] = [
       'Links keep a 24px minimum target; the open menu uses the full navigation item height. Hidden in print.',
     ],
     guidance: [
+      'On narrow screens the brand shrinks (and wraps) so a long name or secondary text never pushes the Menu button onto its own row.',
       'Below md the closed header is one row. From md the links are always shown.',
       'The rule colour is a token (`--om-site-rule-color`, default Oxblood, Proposed). Add `om-site-header--signature` for La Fronz Red, or override the token.',
       'In plain HTML import `enhanceSiteHeader` from `@lafronzt/core/site-header`.',
@@ -1449,6 +1450,7 @@ export const components: ComponentDoc[] = [
       'Stacks on narrow screens, two columns from md. Hidden in print.',
     ],
     guidance: [
+      'From the md breakpoint the support link and the copyright share a text baseline in the bottom row.',
       'Every slot is optional. Keep the footer short: contact, profiles, one support link, copyright.',
     ],
     code: `<SiteFooter\n  heading="Get in touch"\n  contact={<a href="mailto:hello@example.com">hello@example.com</a>}\n  legal="© 2026 Tyler La Fronz. All rights reserved."\n/>`,
@@ -1514,6 +1516,7 @@ export const components: ComponentDoc[] = [
       'One h1 per page (PageHeader). Each Section is a labelled region whose heading names it.',
     ],
     guidance: [
+      'A `.om-section` that is the first child of `.om-shell__main` (or of its first `.om-container`) supplies the whole space above the page title: the shell adds no top padding, so there is one section gap, not two.',
       'Replaces ad hoc `.site-section`, `.page-title`, `.section-title` and `.lead` classes.',
       'Adjacent sections get a hairline divider; do not add extra rules.',
     ],
@@ -1568,7 +1571,10 @@ export const components: ComponentDoc[] = [
       'The portrait sits beside the copy from 48rem and stays small on mobile. Actions and portrait are omitted in print.',
       'The rule is decorative (a pseudo-element).',
     ],
-    guidance: ['One Hero per page. Display type is a brand moment, not a heading level.'],
+    guidance: [
+      'Below md the actions stack full width and the portrait appears above the heading (visual order only; the portrait stays after the copy in the DOM, so the heading is read first). From md the portrait sits beside the copy. Proposed.',
+      'One Hero per page. Display type is a brand moment, not a heading level.',
+    ],
     code: `<Hero title="Hello" intro="I build reliable infrastructure." status={{ label: 'Currently', children: 'Platform Engineer' }} actions={<Button>View resume</Button>} />`,
     Demo: () => (
       <Hero
@@ -1728,7 +1734,10 @@ export const components: ComponentDoc[] = [
       'Icon-only links take their accessible name from `label` and keep a comfortable target.',
       'Icons are decorative and hidden from assistive technology.',
     ],
-    guidance: ['Use `me` on links to your own profiles so identity verification keeps working.'],
+    guidance: [
+      '`variant="icons"` links are square 44px targets (`--om-size-target-comfortable`) with a centered 20px icon. `variant="tiles"` links fill their grid cell, so tiles have equal widths and even gaps, and the whole tile is the target.',
+      'Use `me` on links to your own profiles so identity verification keeps working.',
+    ],
     code: `<LinkList variant="tiles" aria-label="Elsewhere" items={[{ label: 'Website', href: '/', me: true, icon: <Globe size={20} /> }]} />`,
     Demo: () => {
       const items = [

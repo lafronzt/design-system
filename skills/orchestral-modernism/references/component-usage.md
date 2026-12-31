@@ -37,3 +37,7 @@ Decorative vs interactive: only elements that do something get button/link styli
 ## Content patterns
 
 `DescriptionList` (`.om-dl`, `--side`, `--divided`), `Card variant="link"` (the card is the single link), `EditorialList` `compact` (title + `<time>` rows) and `dated` (experience, education, certifications; logos are one text line, hidden in print), `IconTile` and `Media`, `SkillGrid` (visible label, prints inline) and `CheckList`, and `PrintHeader` (`print.css`). Brand marks come from `@lafronzt/icons/brands` (Font Awesome Free, CC BY 4.0: keep the notices, marks are trademarks); generic icons come from `@lafronzt/icons`.
+
+## Narrow-screen notes
+
+Put the first `.om-section` directly in `.om-shell__main` so the page title gets one section gap. Do not add horizontal margin or padding to `.om-carousel`. Icon-only `.om-link-list--icons` links are 44px squares and `.om-link-list--tiles` links fill their cells. Below md the hero actions stack full width and the portrait shows above the heading (Proposed).
