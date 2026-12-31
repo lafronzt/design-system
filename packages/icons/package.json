@@ -1,6 +1,6 @@
 {
   "name": "@lafronzt/icons",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "description": "Curated Lucide icon set as framework-independent SVG strings, plus opt-in Font Awesome Free brand marks (CC BY 4.0).",
   "license": "MIT",
   "type": "module",
