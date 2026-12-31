@@ -109,7 +109,7 @@ test.describe('site chrome (static HTML)', () => {
     await expect(page.locator('.om-hero__portrait')).toBeHidden();
   });
 
-  test('the hero portrait sits beside the copy from 48rem and below it on mobile', async ({
+  test('the hero portrait sits beside the copy from 48rem and above it on mobile', async ({
     browser,
   }) => {
     for (const [width, beside] of [
@@ -122,7 +122,10 @@ test.describe('site chrome (static HTML)', () => {
         const copy = await page.locator('.om-hero__copy').boundingBox();
         const portrait = await page.locator('.om-hero__portrait').boundingBox();
         expect(portrait!.x > copy!.x + copy!.width - 1).toBe(beside);
-        if (!beside) expect(portrait!.width).toBeLessThanOrEqual(160);
+        if (!beside) {
+          expect(portrait!.width).toBeLessThanOrEqual(160);
+          expect(portrait!.y + portrait!.height).toBeLessThanOrEqual(copy!.y + 1);
+        }
       } finally {
         await page.close();
       }
@@ -293,6 +296,56 @@ test.describe('site chrome (static HTML)', () => {
       expect(m.scrollWidth).toBe(320);
     } finally {
       await page.close();
+    }
+  });
+
+  test('mobile hero: actions stack full width and the DOM order keeps the heading first', async ({
+    browser,
+  }) => {
+    for (const [width, stacked] of [
+      [390, true],
+      [320, true],
+      [1280, false],
+    ] as const) {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      try {
+        await page.goto(url);
+        await page.evaluate(() =>
+          document
+            .querySelector('.om-hero__actions')!
+            .insertAdjacentHTML(
+              'beforeend',
+              '<a class="om-button om-button--secondary" href="#x">Email me</a>',
+            ),
+        );
+        const m = await page.evaluate(() => {
+          const copy = document.querySelector('.om-hero__copy')!;
+          const portrait = document.querySelector('.om-hero__portrait')!;
+          const buttons = [...document.querySelectorAll('.om-hero__actions > .om-button')].map(
+            (b) => b.getBoundingClientRect(),
+          );
+          return {
+            copyWidth: copy.getBoundingClientRect().width,
+            widths: buttons.map((b) => b.width),
+            tops: buttons.map((b) => b.top),
+            portraitAfterInDom: !!(
+              copy.compareDocumentPosition(portrait) & Node.DOCUMENT_POSITION_FOLLOWING
+            ),
+            scrollWidth: document.documentElement.scrollWidth,
+          };
+        });
+        expect(m.portraitAfterInDom).toBe(true);
+        expect(m.scrollWidth).toBe(width);
+        if (stacked) {
+          for (const w of m.widths) expect(Math.abs(w - m.copyWidth)).toBeLessThanOrEqual(1);
+          for (let i = 1; i < m.tops.length; i++)
+            expect(m.tops[i]!).toBeGreaterThan(m.tops[i - 1]!);
+        } else {
+          expect(m.tops[0]).toBe(m.tops[1]);
+        }
+      } finally {
+        await page.close();
+      }
     }
   });
 });

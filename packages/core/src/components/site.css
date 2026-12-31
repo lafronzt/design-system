@@ -257,14 +257,22 @@
     font-weight: var(--om-font-weight-semibold);
   }
 
+  /* Narrow screens (Proposed): actions stack full width instead of wrapping unevenly, and the
+     portrait shows above the heading. Only the visual order changes; in the DOM the portrait
+     stays after the copy, so assistive technology reads the heading first. */
   .om-hero__actions {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
     gap: var(--om-space-2) var(--om-space-3);
   }
 
+  .om-hero__actions > .om-button {
+    justify-content: center;
+  }
+
   .om-hero__portrait {
+    order: -1;
     justify-self: start;
     inline-size: min(100%, var(--om-space-32));
   }
@@ -281,7 +289,17 @@
       grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     }
 
+    .om-hero__actions {
+      flex-flow: row wrap;
+      align-items: center;
+    }
+
+    .om-hero__actions > .om-button {
+      justify-content: initial;
+    }
+
     .om-hero__portrait {
+      order: 0;
       justify-self: end;
       inline-size: min(100%, calc(var(--om-space-32) * 2));
     }

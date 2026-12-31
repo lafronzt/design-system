@@ -29,3 +29,7 @@ order: 8
 ## Article header _(Proposed)_
 
 Topic links under an article title are quiet (secondary colour, underlined) with no `#` or comma separators and at least 24px targets. The 24px gap below the header before the series box, and 32px before the body, are proposed.
+
+## Mobile hero _(Proposed)_
+
+Below the md breakpoint the hero actions stack full width and the portrait appears above the heading (visual order only; the DOM order is copy first). From md the portrait sits beside the copy, as before.
