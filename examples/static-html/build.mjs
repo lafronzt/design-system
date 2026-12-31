@@ -14,6 +14,7 @@ for (const example of [
   'site-chrome.html',
   'site-content.html',
   'article.html',
+  'hero-mobile.html',
 ])
   copyFileSync(example, resolve('dist', example));
 copyFileSync(

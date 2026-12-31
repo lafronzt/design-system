@@ -299,10 +299,10 @@ test.describe('site chrome (static HTML)', () => {
     }
   });
 
-  test('mobile hero: actions stack full width and the DOM order keeps the heading first', async ({
+  test('mobile hero: first action spans, the rest share a row, and the DOM order keeps the heading first', async ({
     browser,
   }) => {
-    for (const [width, stacked] of [
+    for (const [width, mobile] of [
       [390, true],
       [320, true],
       [1280, false],
@@ -336,10 +336,13 @@ test.describe('site chrome (static HTML)', () => {
         });
         expect(m.portraitAfterInDom).toBe(true);
         expect(m.scrollWidth).toBe(width);
-        if (stacked) {
-          for (const w of m.widths) expect(Math.abs(w - m.copyWidth)).toBeLessThanOrEqual(1);
-          for (let i = 1; i < m.tops.length; i++)
-            expect(m.tops[i]!).toBeGreaterThan(m.tops[i - 1]!);
+        if (mobile) {
+          // View resume spans; Download PDF and Email me share the next row at half width.
+          expect(Math.abs(m.widths[0]! - m.copyWidth)).toBeLessThanOrEqual(1);
+          expect(m.tops[1]).toBe(m.tops[2]);
+          expect(m.tops[1]!).toBeGreaterThan(m.tops[0]!);
+          expect(Math.abs(m.widths[1]! - m.widths[2]!)).toBeLessThanOrEqual(1);
+          expect(m.widths[1]!).toBeLessThan(m.copyWidth);
         } else {
           expect(m.tops[0]).toBe(m.tops[1]);
         }

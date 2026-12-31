@@ -469,6 +469,12 @@ export const components: ComponentDoc[] = [
         description: 'Accent adds a 4px top rule.',
       },
       {
+        name: 'compact',
+        type: 'boolean',
+        description:
+          'Tighter padding (--om-space-3) and gap (--om-space-2) with no child margins. Combine with any variant (Proposed).',
+      },
+      {
         name: 'interactive',
         type: 'boolean',
         description:
@@ -1572,7 +1578,7 @@ export const components: ComponentDoc[] = [
       'The rule is decorative (a pseudo-element).',
     ],
     guidance: [
-      'Below md the actions stack full width and the portrait appears above the heading (visual order only; the portrait stays after the copy in the DOM, so the heading is read first). From md the portrait sits beside the copy. Proposed.',
+      'Below md the actions are a two-column grid: the first spans both columns, the rest share the next row, and a lone last action spans both, so there is never an empty column. The 128px portrait appears above the copy (visual order only; it stays after the copy in the DOM, is not linked or focusable, and the heading is read first). From md nothing changes. Proposed.',
       'One Hero per page. Display type is a brand moment, not a heading level.',
     ],
     code: `<Hero title="Hello" intro="I build reliable infrastructure." status={{ label: 'Currently', children: 'Platform Engineer' }} actions={<Button>View resume</Button>} />`,
