@@ -81,6 +81,21 @@
     inline-size: 100%;
   }
 
+  /* The stacked menu marks the current page with an inline-start accent bar, not a full-width
+     bottom rule (which reads as a section divider). Desktop keeps the underline (reset below). */
+  .om-site-header[data-enhanced] .om-site-header__nav .om-nav--horizontal .om-nav__link {
+    padding-inline: var(--om-space-3);
+    border-block-end: 0;
+    border-inline-start: var(--om-shape-accent-width) solid transparent;
+  }
+
+  .om-site-header[data-enhanced]
+    .om-site-header__nav
+    .om-nav--horizontal
+    .om-nav__link[aria-current='page'] {
+    border-inline-start-color: var(--om-nav-active-indicator);
+  }
+
   @media (--om-bp-md) {
     .om-site-header[data-enhanced] .om-site-header__brand {
       flex: 0 1 auto;
@@ -105,6 +120,19 @@
 
     .om-site-header[data-enhanced] .om-site-header__nav .om-nav__link {
       inline-size: auto;
+    }
+
+    .om-site-header[data-enhanced] .om-site-header__nav .om-nav--horizontal .om-nav__link {
+      padding-inline: var(--om-space-1);
+      border-block-end: var(--om-shape-accent-width) solid transparent;
+      border-inline-start: 0;
+    }
+
+    .om-site-header[data-enhanced]
+      .om-site-header__nav
+      .om-nav--horizontal
+      .om-nav__link[aria-current='page'] {
+      border-block-end-color: var(--om-nav-active-indicator);
     }
   }
 

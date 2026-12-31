@@ -47,6 +47,9 @@
       },
       "accent": {
         "$value": "{color.brass.400}"
+      },
+      "edge": {
+        "$value": "{color.petrol.400}"
       }
     },
     "action": {
@@ -90,6 +93,14 @@
       },
       "fg": {
         "$value": "{color.neutral.50}"
+      }
+    },
+    "tag": {
+      "bg": {
+        "$value": "{color.petrol.800}"
+      },
+      "border": {
+        "$value": "{color.petrol.700}"
       }
     }
   }

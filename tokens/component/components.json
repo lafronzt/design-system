@@ -152,6 +152,10 @@
     "accent-border": {
       "$value": "{color.border.accent}",
       "$type": "color"
+    },
+    "border-interactive": {
+      "$value": "{color.border.edge}",
+      "$type": "color"
     }
   },
   "badge": {

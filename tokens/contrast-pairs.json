@@ -304,6 +304,16 @@
       "bg": ["color.brand.expression.surface"],
       "kind": "text",
       "note": "Text on the Oxblood feature surface (.om-feature)."
+    },
+    {
+      "fg": "color.border.edge",
+      "bg": ["color.surface.page", "color.surface.raised", "color.surface.sunken"],
+      "kind": "ui"
+    },
+    {
+      "fg": "color.tag.fg",
+      "bg": ["color.tag.bg"],
+      "kind": "text"
     }
   ],
   "informational": [

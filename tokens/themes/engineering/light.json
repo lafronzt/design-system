@@ -82,6 +82,11 @@
       "fg": {
         "$value": "{color.neutral.900}"
       }
+    },
+    "tag": {
+      "bg": {
+        "$value": "{color.neutral.100}"
+      }
     }
   }
 }

@@ -62,6 +62,10 @@
       },
       "accent": {
         "$value": "{color.brass.500}"
+      },
+      "edge": {
+        "$value": "{color.neutral.500}",
+        "$description": "Visible edge of a clickable card or tile. At least 3:1 on page and raised surfaces."
       }
     },
     "action": {
@@ -336,6 +340,18 @@
           "$value": "{color.neutral.50}"
         }
       }
+    },
+    "tag": {
+      "bg": {
+        "$value": "{color.neutral.200}"
+      },
+      "border": {
+        "$value": "{color.neutral.500}"
+      },
+      "fg": {
+        "$value": "{color.neutral.900}"
+      },
+      "$description": "Neutral tag and badge: a quiet fill and border; text stays at 4.5:1 or better."
     }
   },
   "elevation": {

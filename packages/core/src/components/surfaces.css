@@ -29,6 +29,11 @@
     border-color: var(--om-color-border-subtle);
   }
 
+  /* Clickable cards need a visible edge: the neutral hairline can match the card surface in dark mode. */
+  :is(.om-card--interactive, .om-card--link) {
+    border-color: var(--om-card-border-interactive);
+  }
+
   .om-card--interactive {
     transition: border-color var(--om-transition-duration-micro)
       var(--om-transition-easing-standard);
@@ -85,9 +90,9 @@
 
   /* ---------- Badge ---------- */
   .om-badge {
-    --_bg: var(--om-color-surface-sunken);
-    --_fg: var(--om-color-text-primary);
-    --_border: var(--om-color-border-default);
+    --_bg: var(--om-color-tag-bg);
+    --_fg: var(--om-color-tag-fg);
+    --_border: var(--om-color-tag-border);
 
     display: inline-flex;
     align-items: center;
