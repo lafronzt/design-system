@@ -18,6 +18,9 @@
     scroll-snap-type: inline mandatory;
     scroll-padding-inline: var(--om-space-2);
     scroll-behavior: auto;
+
+    /* The padding is for focus rings; cancel it so slides align with the column edge. */
+    margin-inline: calc(var(--om-space-2) * -1);
   }
 
   .om-carousel__slide {
@@ -33,6 +36,7 @@
     align-items: center;
     gap: var(--om-space-2);
     padding: var(--om-space-2);
+    margin-inline: calc(var(--om-space-2) * -1);
   }
 
   .om-carousel__position {

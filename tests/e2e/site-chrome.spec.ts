@@ -266,4 +266,33 @@ test.describe('site chrome (static HTML)', () => {
       await page.close();
     }
   });
+
+  test('a long brand does not push the Menu button to its own row at 320px', async ({
+    browser,
+  }) => {
+    const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
+    try {
+      await page.goto(url);
+      await expect(page.locator('.om-site-header')).toHaveAttribute('data-enhanced', '');
+      await page.evaluate(() => {
+        document.querySelector('.om-site-header__brand')!.firstChild!.textContent =
+          'Tyler La Fronz Platform Engineering Studio ';
+      });
+      const m = await page.evaluate(() => {
+        const brand = document.querySelector('.om-site-header__brand')!.getBoundingClientRect();
+        const toggle = document.querySelector('.om-site-header__toggle')!.getBoundingClientRect();
+        return {
+          toggleTop: toggle.top,
+          brandBottom: brand.bottom,
+          toggleRight: toggle.right,
+          scrollWidth: document.documentElement.scrollWidth,
+        };
+      });
+      expect(m.toggleTop).toBeLessThan(m.brandBottom);
+      expect(m.toggleRight).toBeLessThanOrEqual(320);
+      expect(m.scrollWidth).toBe(320);
+    } finally {
+      await page.close();
+    }
+  });
 });

@@ -41,6 +41,12 @@
       var(--om-type-caption-family);
   }
 
+  /* Enhanced and narrow: the brand yields space so the Menu button stays on the brand row. */
+  .om-site-header[data-enhanced] .om-site-header__brand {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
   .om-site-header__nav {
     flex: 1 1 100%;
     min-inline-size: 0;
@@ -76,6 +82,11 @@
   }
 
   @media (--om-bp-md) {
+    .om-site-header[data-enhanced] .om-site-header__brand {
+      flex: 0 1 auto;
+      min-inline-size: auto;
+    }
+
     .om-site-header__nav,
     .om-site-header[data-enhanced] .om-site-header__nav {
       display: block;

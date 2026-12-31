@@ -147,3 +147,28 @@ test('print keeps article and résumé text and hides interactive sections', asy
   await expect(page.getByText('Credential ID')).toBeVisible();
   await expect(page.locator('figcaption')).toBeVisible();
 });
+
+for (const width of [320, 390, 1280]) {
+  test(`carousel slides and controls align with the column edge at ${width}px`, async ({
+    browser,
+  }) => {
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    try {
+      await page.goto(url);
+      const m = await page.evaluate(() => {
+        const left = (sel: string) => document.querySelector(sel)!.getBoundingClientRect().left;
+        return {
+          heading: left('#projects'),
+          slide: left('.om-carousel__slide'),
+          control: left('.om-carousel__controls > :first-child'),
+          scrollWidth: document.documentElement.scrollWidth,
+        };
+      });
+      expect(Math.abs(m.slide - m.heading)).toBeLessThanOrEqual(1);
+      expect(Math.abs(m.control - m.heading)).toBeLessThanOrEqual(1);
+      expect(m.scrollWidth).toBe(width);
+    } finally {
+      await page.close();
+    }
+  });
+}
