@@ -1,6 +1,6 @@
 {
   "name": "@lafronzt/react",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Accessible React components for Orchestral Modernism (Radix primitives + core CSS).",
   "license": "MIT",
   "type": "module",

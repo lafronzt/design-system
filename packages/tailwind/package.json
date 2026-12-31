@@ -1,6 +1,6 @@
 {
   "name": "@lafronzt/tailwind",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Optional Tailwind CSS v4 theme mapping for Orchestral Modernism tokens.",
   "license": "MIT",
   "type": "module",
